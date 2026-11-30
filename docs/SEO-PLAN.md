@@ -36,7 +36,7 @@ The site currently publishes no prices. Every page leads with the free on-site p
 2. **Search Console**: verify the domain, submit the sitemap, request indexing for `/`, `/gutter-cleaning-thousand-oaks`, `/solar-panel-cleaning-thousand-oaks`, `/free-estimate`.
 3. **Bing Webmaster Tools**: import from Search Console, then run `npm run indexnow` after each deploy.
 4. **Omega Indexer**: submit the priority pages above, then citation and backlink URLs as they go live.
-5. **Citations** with the exact same name and phone: Yelp, Angi, Bing Places, Apple Business Connect, Facebook, Nextdoor, BBB, Thumbtack, Houzz, Conejo Valley Chamber.
+5. **Citations** with the exact same name, phone and email (letstalk@coastal-cleanouts.com): Yelp, Angi, Bing Places, Apple Business Connect, Facebook, Nextdoor, BBB, Thumbtack, Houzz, Conejo Valley Chamber.
 6. **Reviews**: text a Google review link after every job; reply to every review.
 7. **Photos**: swap in real before/after job photos (same filenames in `src/assets/photos/`) as soon as you have them.
 8. **AI visibility**: in OpenSEO, track prompts such as "best gutter cleaning in Thousand Oaks" and "how much does gutter cleaning cost in Westlake Village".

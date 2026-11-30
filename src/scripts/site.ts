@@ -45,9 +45,9 @@ if (callbar && watch.length && 'IntersectionObserver' in window) {
 
 // Conversion tracking: every call / text tap
 document.addEventListener('click', (e) => {
-  const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="tel:"], a[href^="sms:"]');
+  const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="tel:"], a[href^="sms:"], a[href^="mailto:"]');
   if (!a) return;
-  const kind = a.href.startsWith('tel:') ? 'phone_call_click' : 'sms_click';
+  const kind = a.href.startsWith('tel:') ? 'phone_call_click' : a.href.startsWith('sms:') ? 'sms_click' : 'email_click';
   track(kind, { link_location: a.dataset.where || 'page', page_path: location.pathname });
 });
 

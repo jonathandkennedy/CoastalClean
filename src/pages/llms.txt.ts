@@ -7,7 +7,7 @@ export const GET: APIRoute = () => {
   const lines = [
     `# ${site.name}`,
     '',
-    `> ${site.name} is a gutter cleaning and solar panel cleaning company based in Thousand Oaks, California, serving the Conejo Valley and eastern Ventura County. Phone: ${site.phone}. Website: ${u}`,
+    `> ${site.name} is a gutter cleaning and solar panel cleaning company based in Thousand Oaks, California, serving the Conejo Valley and eastern Ventura County. Phone: ${site.phone}. Email: ${site.email}. Website: ${u}`,
     '',
     '## Key facts',
     `- Services: gutter cleaning (every gutter emptied by hand, roof valleys cleared, downspouts flushed, debris hauled away, before/after photos); solar panel cleaning (purified water, soft brushes, no walking on panels).`,
@@ -21,7 +21,7 @@ export const GET: APIRoute = () => {
           `- Gutters and solar panels can be cleaned on the same visit and quoted on one proposal.`,
         ]),
     `- Service area: ${areas.map((a) => a.label).join('; ')}.`,
-    `- Booking: call or text ${site.phone}, or ${u}/book.`,
+    `- Booking: call or text ${site.phone}, email ${site.email}, or ${u}/book.`,
     `- Instagram: ${site.instagram}`,
     '',
     '## Main pages',

@@ -13,6 +13,8 @@ export function businessSchema() {
     name: site.name,
     url: site.url + '/',
     telephone: site.phoneE164,
+    email: site.email,
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: site.phoneE164, email: site.email, areaServed: 'US-CA', availableLanguage: 'English' },
     image: `${site.url}/icon-512.png`,
     logo: `${site.url}/icon-512.png`,
     description:

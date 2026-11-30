@@ -13,6 +13,7 @@ import { breadcrumbSchema } from '../data/schema';
         <h1 style="font-size:clamp(2.4rem,5vw,4.2rem)">{showPrices ? 'Book a gutter or solar cleaning' : 'Request a free on-site proposal'}</h1>
         <p class="lede">{showPrices ? 'Send the form and we’ll text to confirm a day, a time and your price. Fastest of all: call.' : 'Send the form and we’ll text to set a time to come out. Fastest of all: call.'}</p>
         <a class="big-phone" href={site.phoneHref} data-track="call" data-where="book-page">{site.phone}</a>
+        <p class="lede">Or email <a href={site.emailHref} data-track="email" data-where="book-page">{site.email}</a></p>
         <ul class="checks">
           {showPrices
             ? <li><Icon name="checkCircle" /><div><b>Price confirmed first</b><span>From your address, a satellite view or a photo you text us.</span></div></li>

@@ -1,4 +1,4 @@
-// Single source of truth for NAP (name, area, phone) and business facts.
+// Single source of truth for NAP (name, area, phone, email) and business facts.
 // Keep these EXACTLY the same on Google Business Profile, Yelp, Angi, Bing Places, Apple, Nextdoor, etc.
 
 export const site = {
@@ -10,6 +10,8 @@ export const site = {
   phoneE164: '+18057191110',
   phoneHref: 'tel:+18057191110',
   smsHref: 'sms:+18057191110',
+  email: 'letstalk@coastal-cleanouts.com',
+  emailHref: 'mailto:letstalk@coastal-cleanouts.com',
   // Service-area business: no street address is published (matches a GBP with the address hidden).
   baseCity: 'Thousand Oaks',
   region: 'CA',

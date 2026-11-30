@@ -83,7 +83,7 @@ const action = site.formspreeId ? `https://formspree.io/f/${site.formspreeId}` :
     <div class="form__foot full">
       <button class="btn btn--sun btn--lg btn--block" type="submit" data-submit><Icon name="calendar" />{showPrices ? 'Send my booking request' : 'Request my free proposal'}</button>
       <p class="form__status" role="status" aria-live="polite" data-status></p>
-      <p class="form__small">{showPrices ? 'We text or call to confirm your time, usually the same day.' : 'We text or call to set up your free on-site visit. Approve the proposal and the work is done the same day or next day.'} Prefer to talk now? <a href={site.phoneHref} data-track="call" data-where="form">Call {site.phone}</a>.</p>
+      <p class="form__small">{showPrices ? 'We text or call to confirm your time, usually the same day.' : 'We text or call to set up your free on-site visit. Approve the proposal and the work is done the same day or next day.'} Prefer to talk now? <a href={site.phoneHref} data-track="call" data-where="form">Call {site.phone}</a> or email <a href={site.emailHref} data-track="email" data-where="form">{site.email}</a>.</p>
     </div>
   </div>
   <div class="form-done" tabindex="-1" data-done>

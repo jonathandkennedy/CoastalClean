@@ -1,6 +1,6 @@
 # coastal-cleanouts.com
 
-Website for **Coastal Cleanouts**, gutter cleaning (winter priority) and solar panel cleaning in Thousand Oaks and the Conejo Valley. Phone: **805-719-1110**.
+Website for **Coastal Cleanouts**, gutter cleaning (winter priority) and solar panel cleaning in Thousand Oaks and the Conejo Valley. Phone: **805-719-1110** · Email: **letstalk@coastal-cleanouts.com**.
 
 Static site built with [Astro](https://astro.build). 46 pages, no server needed.
 
