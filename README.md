@@ -42,4 +42,4 @@ Works on Netlify, Cloudflare Pages or Vercel (configs included). Build command `
 npm run build && npm run indexnow
 ```
 
-Submits every URL in the sitemap to IndexNow (Bing, Yandex, Seznam, Naver). The key file is `public/9a0c0df3e0aed719b7c1108a6b6a2d50.txt`. For Google, submit `https://coastal-cleanouts.com/sitemap-index.xml` in Search Console.
+Submits every URL in the sitemap to IndexNow (Bing, Yandex, Seznam, Naver). The key file is `public/847746d352a74ef4aa54ebbd5ae6829b.txt`. For Google, submit `https://coastal-cleanouts.com/sitemap-index.xml` in Search Console.
