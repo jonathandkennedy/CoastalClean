@@ -24,7 +24,8 @@ export const site = {
   // Add hours here once they are set on Google Business Profile, e.g. ['Mo-Sa 07:00-18:00'].
   openingHours: [] as string[],
   priceRange: '$$',
-  formspreeId: import.meta.env.PUBLIC_FORMSPREE_ID ?? '',
+  // Booking forms post here (https://formspree.io/f/xrpqwrzj). Override with PUBLIC_FORMSPREE_ID if you make a new form.
+  formspreeId: import.meta.env.PUBLIC_FORMSPREE_ID || 'xrpqwrzj',
   gaId: import.meta.env.PUBLIC_GA_ID ?? '',
 };
 

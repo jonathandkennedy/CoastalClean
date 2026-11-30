@@ -22,12 +22,11 @@ npm run build     # outputs dist/
 | `src/assets/photos/` | Photographs (AI-generated illustrations; replace with real job photos as you get them, same filenames). |
 | `docs/SEO-PLAN.md` | Keyword data and the launch checklist. |
 
-## Booking form (Formspree, free)
+## Booking form (Formspree)
 
-1. Create a free form at <https://formspree.io> (50 submissions/month on the free plan) and copy its ID, the part after `/f/`.
-2. Set `PUBLIC_FORMSPREE_ID=<id>` in your host's environment variables (or a local `.env`), then rebuild.
+Every booking and proposal form posts to Formspree form **`xrpqwrzj`** (https://formspree.io/f/xrpqwrzj), set in `src/config/site.ts`. In the Formspree dashboard, send notifications to letstalk@coastal-cleanouts.com. The free plan allows 50 submissions a month.
 
-Until it is set, the form still works: it opens the visitor's text-message app with the booking request already written out to 805-719-1110.
+To use a different form, set `PUBLIC_FORMSPREE_ID=<id>` in your host's environment variables. If the ID is ever removed, the forms fall back to opening a pre-written text message to 805-719-1110.
 
 ## Tracking calls
 
