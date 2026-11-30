@@ -154,17 +154,17 @@ $$<HTMLFormElement>('form[data-booking]').forEach((form) => {
     // No Formspree ID configured: hand the request to the phone's messages app, pre-written.
     if (!form.getAttribute('action')) {
       const body = [
-        `Booking request: ${fd.get('service')}`,
+        `${form.dataset.kind || 'Booking'} request: ${fd.get('service')}`,
         `Name: ${fd.get('name')}`,
         `Area: ${fd.get('area')}${fd.get('street') ? ', ' + fd.get('street') : ''}`,
-        `Home: ${fd.get('stories')}`,
-        fd.get('date') ? `Day: ${fd.get('date')} ${fd.get('time')}` : `Time: ${fd.get('time')}`,
+        fd.get('stories') ? `Home: ${fd.get('stories')}` : '',
+        fd.get('date') ? `Day: ${fd.get('date')} ${fd.get('time') || ''}` : fd.get('time') ? `Time: ${fd.get('time')}` : '',
         fd.get('estimate') ? `Estimate seen: ${fd.get('estimate')}` : '',
         fd.get('notes') ? `Notes: ${fd.get('notes')}` : '',
       ].filter(Boolean).join('\n');
       location.href = `${form.dataset.sms}?&body=${encodeURIComponent(body)}`;
       status.dataset.state = 'ok';
-      status.textContent = 'Your messages app is opening with the request filled in. Press send to book.';
+      status.textContent = 'Your messages app is opening with the request filled in. Press send and we’ll text you back.';
       track('generate_lead', { method: 'sms', service: String(fd.get('service')) });
       return;
     }

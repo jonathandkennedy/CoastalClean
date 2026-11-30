@@ -4,12 +4,14 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import Estimator from '../components/Estimator.astro';
+import ProposalCard from '../components/ProposalCard.astro';
+import Offer from '../components/Offer.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import Includes from '../components/Includes.astro';
 import Faq from '../components/Faq.astro';
 import Close from '../components/Close.astro';
 import BookingForm from '../components/BookingForm.astro';
-import { site, pricing, range } from '../config/site';
+import { site, pricing, range, showPrices, offer } from '../config/site';
 import { areas, areaBySlug, gutterPath, solarPath, region, neighborhoods, type Area } from '../data/areas';
 import { gutterFaqs, solarFaqs } from '../data/faqs';
 import { faqSchema, serviceSchema, breadcrumbSchema } from '../data/schema';
@@ -33,14 +35,15 @@ const isTO = area.slug === 'thousand-oaks';
 const ventura = area.county === 'Ventura County';
 
 const title = `${svcName} ${area.name}, CA | Coastal Cleanouts`;
+const priceOrOffer = showPrices ? `Most homes ${priceText}.` : 'Free on-site proposal, same-day or next-day work guaranteed.';
 const description = isGutter
-  ? `Gutter cleaning in ${place}: gutters emptied by hand, downspouts flushed, debris hauled away, before/after photos. Most homes ${priceText}. Call ${site.phone}.`
-  : `Solar panel cleaning in ${place} with purified water and soft brushes. Removes dust, pollen, droppings and ash. Most homes ${priceText}. Call ${site.phone}.`;
+  ? `Gutter cleaning in ${place}: gutters emptied by hand, downspouts flushed, debris hauled away, before/after photos. ${priceOrOffer} Call ${site.phone}.`
+  : `Solar panel cleaning in ${place} with purified water and soft brushes. Removes dust, pollen, droppings and ash. ${priceOrOffer} Call ${site.phone}.`;
 
 const firstSentence = (t: string) => (t.match(/^.*?[.!?](\s|$)/)?.[0] ?? t).trim();
 const answer = isGutter
-  ? `Gutter cleaning in ${place} costs ${priceText} for most homes. Coastal Cleanouts empties every gutter by hand, clears roof valleys, flushes each downspout, hauls the debris away and texts before and after photos. Book in late fall before the December–March rains, and again in spring if oaks overhang the roof.`
-  : `Solar panel cleaning in ${place} costs ${priceText} for most homes. Coastal Cleanouts washes panels with purified water and soft brushes, with no soap and no walking on the modules, and texts before and after photos. Most arrays here need it once or twice a year: late spring and early fall.`;
+  ? `${showPrices ? `Gutter cleaning in ${place} costs ${priceText} for most homes.` : `Coastal Cleanouts cleans gutters in ${place} after a free on-site proposal, and does the work the same day or next day once you approve it.`} We empty every gutter by hand, clears roof valleys, flushes each downspout, hauls the debris away and texts before and after photos. Book in late fall before the December–March rains, and again in spring if oaks overhang the roof.`
+  : `${showPrices ? `Solar panel cleaning in ${place} costs ${priceText} for most homes.` : `Coastal Cleanouts cleans solar panels in ${place} after a free on-site proposal, and does the work the same day or next day once you approve it.`} We wash panels with purified water and soft brushes, with no soap and no walking on the modules, and texts before and after photos. Most arrays here need it once or twice a year: late spring and early fall.`;
 const housing = area.housing ? firstSentence(area.housing) : '';
 const nearby = area.nearby.map((s) => areaBySlug[s]).filter(Boolean);
 const localFaq = {
@@ -66,7 +69,7 @@ const soiling = region.solarSoilingResearch;
   description={description}
   path={path}
   schema={[
-    serviceSchema({ name: `${svcName} in ${area.name}`, path, description, area: area.name, low: lo, high: hi }),
+    serviceSchema({ name: `${svcName} in ${area.name}`, path, description, area: area.name, ...(showPrices ? { low: lo, high: hi } : {}) }),
     faqSchema(faqs),
     breadcrumbSchema(crumbs),
   ]}
@@ -79,13 +82,13 @@ const soiling = region.solarSoilingResearch;
           {crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
         </ol>
         <h1 id="hero-title">{svcName} in {place}</h1>
-        <p class="lede">{isGutter ? area.angle : area.solarAngle} Most homes pay {priceText}.</p>
+        <p class="lede">{isGutter ? area.angle : area.solarAngle} {showPrices ? `Most homes pay ${priceText}.` : 'Free on-site proposal, and the work done the same day or next day.'}</p>
         <div class="btn-row" data-hide-callbar>
           <a class="btn btn--sun btn--lg" href={site.phoneHref} data-track="call" data-where="hero"><Icon name="phone" />Call {site.phone}</a>
-          <a class="btn btn--light btn--lg" href={`/book?service=${service}&area=${encodeURIComponent(place)}`}><Icon name="calendar" />Book online</a>
+          <a class="btn btn--light btn--lg" href={`/book?service=${service}&area=${encodeURIComponent(place)}`}><Icon name="calendar" />{showPrices ? 'Book online' : 'Request a free proposal'}</a>
         </div>
       </div>
-      <Estimator id="hero-est" service={service} area={place} />
+      {showPrices ? <Estimator id="hero-est" service={service} area={place} /> : <ProposalCard id="hero-prop" service={service} area={place} />}
     </div>
   </section>
 
@@ -113,7 +116,7 @@ const soiling = region.solarSoilingResearch;
         <dl class="facts">
           {area.zips.length > 0 && <div><dt>ZIP codes</dt><dd>{area.zips.join(', ')}</dd></div>}
           <div><dt>County</dt><dd>{area.county}</dd></div>
-          <div><dt>Typical {isGutter ? 'gutter' : 'solar'} price</dt><dd>{priceText}</dd></div>
+          {showPrices ? <div><dt>Typical {isGutter ? 'gutter' : 'solar'} price</dt><dd>{priceText}</dd></div> : <div><dt>Proposal</dt><dd>Free, on site</dd></div>}
           {area.landmarks.length > 0 && <div><dt>Near</dt><dd>{area.landmarks.slice(0, 3).join(', ')}</dd></div>}
         </dl>
       </div>
@@ -127,7 +130,7 @@ const soiling = region.solarSoilingResearch;
     <div class="wrap split split--top">
       <div class="stack-m">
         <h2 id="inc-title">{isGutter ? 'Every gutter cleaning includes' : 'Every solar cleaning includes'}</h2>
-        <p class="lede">{isGutter ? `The same full service on every ${area.name} home, with the price confirmed before we climb.` : `Panel-safe methods, the same on every ${area.name} roof, with the price confirmed before we start.`}</p>
+        <p class="lede">{isGutter ? `The same full service on every ${area.name} home, ${showPrices ? 'with the price confirmed before we climb' : 'written into your free proposal before we climb'}.` : `Panel-safe methods, the same on every ${area.name} roof, ${showPrices ? 'with the price confirmed before we start' : 'written into your free proposal before we start'}.`}</p>
         <div class="frame frame--wide">
           <Photo name={isGutter ? 'downspout-flush' : 'solar-cleaning'} alt={isGutter ? 'Downspout being flushed with a hose, water running clear at the outlet' : 'Solar panels being rinsed with purified water and a soft brush'} sizes="(max-width: 900px) 100vw, 45vw" />
         </div>
@@ -136,6 +139,7 @@ const soiling = region.solarSoilingResearch;
     </div>
   </section>
 
+  {showPrices ? (
   <section class="sec" aria-labelledby="price-title">
     <div class="wrap">
       <div class="sec-head sec-head--split">
@@ -171,6 +175,7 @@ const soiling = region.solarSoilingResearch;
       </ul>
     </div>
   </section>
+  ) : <Offer area={area.name} service={service} ground="sand" />}
 
   <section class="sec sec--paper" aria-labelledby="season-title">
     <div class="wrap split">
@@ -208,7 +213,7 @@ const soiling = region.solarSoilingResearch;
         <div class="area-grid">
           {neighborhoods.map((n) => (
             <a class="area-card" href={isGutter ? gutterPath(n.slug) : solarPath(n.slug)}>
-              <b>{n.name}</b><span>{n.zips.join(', ')}</span><em>{svcName} {isGutter ? n.gutterPrice.join('–').replace(/(\d+)/g, '$$$1') : n.solarPrice.join('–').replace(/(\d+)/g, '$$$1')}</em>
+              <b>{n.name}</b><span>{n.zips.join(', ')}</span><em>{showPrices ? `${svcName} ${range((isGutter ? n.gutterPrice : n.solarPrice)[0], (isGutter ? n.gutterPrice : n.solarPrice)[1], true)}` : `${svcName} in ${n.name}`}</em>
             </a>
           ))}
         </div>
@@ -220,7 +225,7 @@ const soiling = region.solarSoilingResearch;
     <div class="wrap split split--top">
       <div class="sec-head sticky-col">
         <h2 id="faq-title">{svcName} questions from {area.name}</h2>
-        <p class="lede">Answers on price, timing and method. Anything else, text {site.phone}.</p>
+        <p class="lede">Answers on {showPrices ? 'price' : 'proposals'}, timing and method. Anything else, text {site.phone}.</p>
       </div>
       <Faq items={faqs} />
     </div>
@@ -233,7 +238,7 @@ const soiling = region.solarSoilingResearch;
         <div class="area-grid">
           {nearby.map((n) => (
             <a class="area-card" href={isGutter ? gutterPath(n.slug) : solarPath(n.slug)}>
-              <b>{n.name}</b><span>{n.label}</span><em>From ${(isGutter ? n.gutterPrice : n.solarPrice)[0]}</em>
+              <b>{n.name}</b><span>{n.label}</span><em>{showPrices ? `From $${(isGutter ? n.gutterPrice : n.solarPrice)[0]}` : 'See this area'}</em>
             </a>
           ))}
           <a class="area-card" href="/service-areas"><b>All service areas</b><span>17 cities and neighborhoods</span><em>See the list</em></a>
@@ -245,8 +250,8 @@ const soiling = region.solarSoilingResearch;
   <section class="sec sec--paper" id="book" aria-labelledby="book-title">
     <div class="wrap book">
       <div class="book__call">
-        <h2 id="book-title">Book {svcName.toLowerCase()} in {area.name}</h2>
-        <p class="lede">Send the form and we’ll text to confirm a day and time. Or call and book in one conversation.</p>
+        <h2 id="book-title">{showPrices ? `Book ${svcName.toLowerCase()} in ${area.name}` : `Free ${isGutter ? 'gutter' : 'solar'} proposal in ${area.name}`}</h2>
+        <p class="lede">{showPrices ? 'Send the form and we’ll text to confirm a day and time. Or call and book in one conversation.' : 'Send the form and we’ll text to set a time to come out. Approve the proposal and the work happens the same day or next day.'}</p>
         <a class="big-phone" href={site.phoneHref} data-track="call" data-where="book-section">{site.phone}</a>
         <p class="sources">Sources for local facts on this page: {area.sources.slice(0, 4).map((s, i) => <>{i > 0 && ' · '}<a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a></>)}{isGutter ? <> · <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" rel="nofollow noopener" target="_blank">NOAA CPC</a></> : <> · <a href="https://www.nrel.gov/docs/fy17osti/67553.pdf" rel="nofollow noopener" target="_blank">NREL</a></>}</p>
       </div>
@@ -256,6 +261,6 @@ const soiling = region.solarSoilingResearch;
 
   <Close
     heading={isGutter ? `Gutters cleared in ${area.name} before the next storm.` : `Solar panels in ${area.name} cleaned before the dust settles in.`}
-    text={`Call or text ${site.phone} for a price today. We confirm the price before any work starts.`}
+    text={showPrices ? `Call or text ${site.phone} for a price today. We confirm the price before any work starts.` : `Call or text ${site.phone} for a free on-site proposal. Approve it and we do the work the same day or next day, guaranteed.`}
   />
 </Base>

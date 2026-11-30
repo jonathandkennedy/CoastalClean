@@ -1,5 +1,6 @@
 ---
 import Article from '../../layouts/Article.astro';
+import { showPrices } from '../../config/site';
 ---
 <Article
   title="9 Signs Your Gutters Need Cleaning Before the Rain | Coastal Cleanouts"
@@ -24,5 +25,5 @@ import Article from '../../layouts/Article.astro';
     <li><strong>It has been more than a year,</strong> or more than six months with oaks, sycamores or eucalyptus overhead.</li>
   </ol>
   <h2>What to do next</h2>
-  <p>A single-story home with easy access is a reasonable do-it-yourself job with a stabilized ladder. For two-story, tile or hillside homes, <a href="/gutter-cleaning-thousand-oaks">book a professional cleaning</a>; see <a href="/gutter-cleaning-cost-thousand-oaks">typical prices</a> first.</p>
+  <p>A single-story home with easy access is a reasonable do-it-yourself job with a stabilized ladder. For two-story, tile or hillside homes, <a href="/gutter-cleaning-thousand-oaks">book a professional cleaning</a>{showPrices ? <>; see <a href="/gutter-cleaning-cost-thousand-oaks">typical prices</a> first.</> : <>. The <a href="/free-estimate">on-site proposal is free</a>.</>}</p>
 </Article>

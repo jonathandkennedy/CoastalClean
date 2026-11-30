@@ -3,27 +3,30 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import Estimator from '../components/Estimator.astro';
+import ProposalCard from '../components/ProposalCard.astro';
+import Offer from '../components/Offer.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import Includes from '../components/Includes.astro';
 import Faq from '../components/Faq.astro';
 import Close from '../components/Close.astro';
 import BookingForm from '../components/BookingForm.astro';
-import { site, pricing, range } from '../config/site';
+import { site, pricing, range, showPrices, offer } from '../config/site';
 import { areas, gutterPath } from '../data/areas';
 import { gutterFaqs } from '../data/faqs';
 import { faqSchema, serviceSchema } from '../data/schema';
 
 const faqs = gutterFaqs('Thousand Oaks');
 const title = 'Coastal Cleanouts | Gutter & Solar Cleaning, Thousand Oaks';
-const description =
-  'Gutter cleaning and downspout flushing for Thousand Oaks, Westlake Village, Newbury Park, Agoura Hills, Simi Valley and Camarillo homes. Most homes $120–$220. Solar panel cleaning too. Call 805-719-1110.';
+const description = showPrices
+  ? 'Gutter cleaning and downspout flushing for Thousand Oaks, Westlake Village, Newbury Park, Agoura Hills, Simi Valley and Camarillo homes. Most homes $120–$220. Solar panel cleaning too. Call 805-719-1110.'
+  : 'Gutter cleaning and solar panel cleaning in Thousand Oaks, Westlake Village, Newbury Park, Agoura Hills, Simi Valley and Camarillo. Free on-site proposal, same-day or next-day work guaranteed. Call 805-719-1110.';
 ---
 <Base
   title={title}
   description={description}
   path="/"
   schema={[
-    serviceSchema({ name: 'Gutter cleaning in Thousand Oaks and the Conejo Valley', path: '/', description, area: 'Thousand Oaks', low: pricing.gutter[0].low, high: pricing.gutter[2].high }),
+    serviceSchema({ name: 'Gutter cleaning in Thousand Oaks and the Conejo Valley', path: '/', description, area: 'Thousand Oaks', ...(showPrices ? { low: pricing.gutter[0].low, high: pricing.gutter[2].high } : {}) }),
     faqSchema(faqs),
   ]}
 >
@@ -32,18 +35,20 @@ const description =
     <div class="wrap">
       <div data-enter>
         <h1 id="hero-title">Gutter cleaning in Thousand Oaks and the Conejo Valley</h1>
-        <p class="lede">We empty every gutter by hand, flush each downspout, haul the debris away and text you before and after photos. Most homes pay {range(pricing.gutter[1].low, pricing.gutter[1].high)}.</p>
+        {showPrices
+          ? <p class="lede">We empty every gutter by hand, flush each downspout, haul the debris away and text you before and after photos. Most homes pay {range(pricing.gutter[1].low, pricing.gutter[1].high)}.</p>
+          : <p class="lede">{offer.line}</p>}
         <div class="btn-row" data-hide-callbar>
           <a class="btn btn--sun btn--lg" href={site.phoneHref} data-track="call" data-where="hero"><Icon name="phone" />Call {site.phone}</a>
-          <a class="btn btn--light btn--lg" href="/book"><Icon name="calendar" />Book online</a>
+          <a class="btn btn--light btn--lg" href="/book"><Icon name="calendar" />{showPrices ? 'Book online' : 'Request a free proposal'}</a>
         </div>
         <ul class="hero__facts">
-          <li><Icon name="home" />One-, two- and three-story homes</li>
+          {showPrices ? <li><Icon name="home" />One-, two- and three-story homes</li> : <li><Icon name="checkCircle" />{offer.guarantee}</li>}
           <li><Icon name="solar" />Solar panel cleaning on the same visit</li>
           <li><Icon name="pin" />Westlake Village to Camarillo</li>
         </ul>
       </div>
-      <Estimator id="hero-est" />
+      {showPrices ? <Estimator id="hero-est" /> : <ProposalCard id="hero-prop" />}
     </div>
   </section>
 
@@ -55,7 +60,7 @@ const description =
       <div>
         <div class="sec-head" style="margin-bottom:28px">
           <h2 id="inc-title">What every gutter cleaning includes</h2>
-          <p class="lede">One price for the whole house, confirmed before we start, and photos of the work whether or not you were home.</p>
+          <p class="lede">{showPrices ? 'One price for the whole house, confirmed before we start, and photos of the work whether or not you were home.' : 'All of it is written into your free proposal before we start, and you get photos of the work whether or not you were home.'}</p>
         </div>
         <Includes />
       </div>
@@ -95,6 +100,7 @@ const description =
     </div>
   </section>
 
+  {showPrices ? (
   <section class="sec" id="prices" aria-labelledby="price-title">
     <div class="wrap">
       <div class="sec-head sec-head--split">
@@ -117,6 +123,7 @@ const description =
       </ul>
     </div>
   </section>
+  ) : <Offer />}
 
   <section class="sec sec--navy" aria-labelledby="solar-title">
     <div class="wrap split split--wide-media">
@@ -126,15 +133,16 @@ const description =
       <div class="stack-m">
         <h2 id="solar-title">Solar panel cleaning, same visit</h2>
         <p class="lede">From May to October the valley gets about an inch of rain in total. Dust, oak pollen, droppings and fire ash bake onto the glass, and NREL puts yearly soiling losses at up to 7% in parts of the U.S.</p>
-        <p class="lede">We wash panels with purified water and soft brushes, never walk on them, and send before and after photos. Most homes pay {range(pricing.solar.low, pricing.solar.high, true)}.</p>
+        <p class="lede">We wash panels with purified water and soft brushes, never walk on them, and send before and after photos. {showPrices ? `Most homes pay ${range(pricing.solar.low, pricing.solar.high, true)}.` : 'Add it to the same free proposal as your gutters.'}</p>
         <div class="btn-row">
-          <a class="btn btn--sun" href="/book?service=solar"><Icon name="calendar" />Book a solar cleaning</a>
+          <a class="btn btn--sun" href="/book?service=solar"><Icon name="calendar" />{showPrices ? 'Book a solar cleaning' : 'Request a solar proposal'}</a>
           <a class="link-arrow" style="color:#fff" href="/solar-panel-cleaning-thousand-oaks">See solar cleaning<Icon name="arrow" /></a>
         </div>
       </div>
     </div>
   </section>
 
+  {showPrices && (
   <section class="sec" aria-labelledby="how-title">
     <div class="wrap">
       <div class="sec-head">
@@ -149,6 +157,7 @@ const description =
       </ol>
     </div>
   </section>
+  )}
 
   <section class="sec sec--sand2" aria-labelledby="areas-title">
     <div class="wrap">
@@ -166,7 +175,7 @@ const description =
     <div class="wrap split split--top">
       <div class="sec-head" style="position:sticky;top:calc(var(--header-h) + 32px)">
         <h2 id="faq-title">Gutter cleaning questions</h2>
-        <p class="lede">Straight answers on price, timing and what we do. Something else? Text {site.phone}.</p>
+        <p class="lede">Straight answers on {showPrices ? 'price' : 'proposals'}, timing and what we do. Something else? Text {site.phone}.</p>
       </div>
       <Faq items={faqs} />
     </div>
@@ -175,8 +184,8 @@ const description =
   <section class="sec sec--paper" id="book" aria-labelledby="book-title">
     <div class="wrap book">
       <div class="book__call">
-        <h2 id="book-title">Book a gutter cleaning</h2>
-        <p class="lede">Send the form and we’ll text to confirm a day and time. Or call now and book in one conversation.</p>
+        <h2 id="book-title">{showPrices ? 'Book a gutter cleaning' : 'Request your free proposal'}</h2>
+        <p class="lede">{showPrices ? 'Send the form and we’ll text to confirm a day and time. Or call now and book in one conversation.' : 'Send the form and we’ll text to set a time to come out. Or call now and set it up in one conversation.'}</p>
         <a class="big-phone" href={site.phoneHref} data-track="call" data-where="book-section">{site.phone}</a>
         <div class="frame frame--wide"><Photo name="debris-bag" alt="Bags of oak leaves and roof debris removed from a home's gutters, ready to haul away" sizes="(max-width: 960px) 100vw, 40vw" /></div>
       </div>

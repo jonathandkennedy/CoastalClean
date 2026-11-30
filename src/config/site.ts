@@ -26,7 +26,19 @@ export const site = {
   gaId: import.meta.env.PUBLIC_GA_ID ?? '',
 };
 
-// Typical Conejo Valley price ranges (from local market data in the launch brief).
+// PRICES ARE HIDDEN. Set showPrices to true to bring back the estimator, price tables, price FAQs,
+// per-area ranges and the /gutter-cleaning-cost-thousand-oaks page. While false, every page leads with the
+// free on-site proposal and the same-day / next-day guarantee instead.
+export const showPrices = false;
+
+export const offer = {
+  proposal: 'Free on-site proposal',
+  guarantee: 'Same-day or next-day work, guaranteed',
+  line: 'We come out, look at your gutters and give you a free written proposal on the spot. Approve it and we do the work the same day or the next day, guaranteed.',
+  bundle: 'Add solar panel cleaning to the same visit and it goes on the same proposal.',
+};
+
+// Typical Conejo Valley price ranges (from local market data in the launch brief). Only shown when showPrices is true.
 // Change these to your own numbers; they feed the pricing tables, the estimator, the FAQ and schema.
 export const pricing = {
   gutter: [
@@ -41,7 +53,7 @@ export const pricing = {
 export const nav = [
   { href: '/gutter-cleaning-thousand-oaks', label: 'Gutter cleaning' },
   { href: '/solar-panel-cleaning-thousand-oaks', label: 'Solar panel cleaning' },
-  { href: '/gutter-cleaning-cost-thousand-oaks', label: 'Prices' },
+  showPrices ? { href: '/gutter-cleaning-cost-thousand-oaks', label: 'Prices' } : { href: '/free-estimate', label: 'Free proposal' },
   { href: '/service-areas', label: 'Service areas' },
   { href: '/guides', label: 'Guides' },
 ];

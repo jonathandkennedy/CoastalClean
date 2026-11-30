@@ -6,9 +6,9 @@
 |---|---|---|---|---|
 | gutter cleaning near me | 49,500 | 8 | $14.16 | Home + Google Business Profile (map pack) |
 | solar panel cleaning near me | 5,400 | 0 | $13.07 | Solar page + GBP |
-| gutter cleaning cost | 4,400 | 10 | $13.01 | /gutter-cleaning-cost-thousand-oaks |
-| gutter cleaning prices | 2,400 | 5 | $8.70 | /gutter-cleaning-cost-thousand-oaks |
-| how much does gutter cleaning cost | 2,400 | 9 | $13.15 | /gutter-cleaning-cost-thousand-oaks |
+| gutter cleaning cost | 4,400 | 10 | $13.01 | /free-estimate + cost FAQs (cost page returns when `showPrices` is on) |
+| gutter cleaning prices | 2,400 | 5 | $8.70 | same |
+| how much does gutter cleaning cost | 2,400 | 9 | $13.15 | same |
 | solar panel cleaning cost | 480 | 0 | $7.31 | Solar pages, FAQ |
 | how often should gutters be cleaned | 390 | 5 | $22.51 | Guides, FAQ |
 | gutter cleaning thousand oaks | 40 | 0 | $16.27 (high competition) | /gutter-cleaning-thousand-oaks |
@@ -17,6 +17,10 @@
 National volumes except where a city is in the query. City-name searches are small but are pure buyer intent (high CPC, high competition). Most local buyers type "near me", which Google answers from the map pack, so **Google Business Profile and reviews are the biggest lever**. The site gives the profile a fast, consistent, well-marked-up page to point at.
 
 OpenSEO project: "Coastal Cleanouts" (coastal-cleanouts.com).
+
+## Prices are hidden
+
+The site currently publishes no prices. Every page leads with the free on-site proposal and the same-day / next-day guarantee. The trade-off: "gutter cleaning cost" searches (about 9,000 a month nationally) reward pages that show numbers, so the cost questions are still answered, just without figures. Flip `showPrices` in `src/config/site.ts` to publish ranges again.
 
 ## Built into the site
 
@@ -29,7 +33,7 @@ OpenSEO project: "Coastal Cleanouts" (coastal-cleanouts.com).
 ## Launch checklist
 
 1. **Google Business Profile**: service-area business, address hidden. Primary category *Gutter cleaning service*; add the closest available solar panel cleaning category as secondary. Website `https://coastal-cleanouts.com`, phone 805-719-1110, service areas matching `/service-areas`. Weekly photo posts.
-2. **Search Console**: verify the domain, submit the sitemap, request indexing for `/`, `/gutter-cleaning-thousand-oaks`, `/solar-panel-cleaning-thousand-oaks`, `/gutter-cleaning-cost-thousand-oaks`.
+2. **Search Console**: verify the domain, submit the sitemap, request indexing for `/`, `/gutter-cleaning-thousand-oaks`, `/solar-panel-cleaning-thousand-oaks`, `/free-estimate`.
 3. **Bing Webmaster Tools**: import from Search Console, then run `npm run indexnow` after each deploy.
 4. **Omega Indexer**: submit the priority pages above, then citation and backlink URLs as they go live.
 5. **Citations** with the exact same name and phone: Yelp, Angi, Bing Places, Apple Business Connect, Facebook, Nextdoor, BBB, Thumbtack, Houzz, Conejo Valley Chamber.

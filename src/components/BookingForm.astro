@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { site } from '../config/site';
+import { site, showPrices } from '../config/site';
 import { areas } from '../data/areas';
 interface Props { area?: string; service?: 'gutter' | 'solar' | 'both'; id?: string }
 const { area = '', service = 'gutter', id = 'book' } = Astro.props;
@@ -9,6 +9,7 @@ const action = site.formspreeId ? `https://formspree.io/f/${site.formspreeId}` :
 <form
   class="booking"
   data-booking
+  data-kind={showPrices ? "Booking" : "Free proposal"}
   data-sms={site.smsHref}
   method="post"
   action={action || undefined}
@@ -63,7 +64,7 @@ const action = site.formspreeId ? `https://formspree.io/f/${site.formspreeId}` :
       </select>
     </div>
     <div class="field">
-      <label for={`${id}-date`}>Preferred day</label>
+      <label for={`${id}-date`}>{showPrices ? 'Preferred day' : 'Best day for us to come out'}</label>
       <input id={`${id}-date`} name="date" type="date" data-min-today />
     </div>
     <div class="field full">
@@ -80,15 +81,15 @@ const action = site.formspreeId ? `https://formspree.io/f/${site.formspreeId}` :
     </div>
     <input type="hidden" name="estimate" value="" data-estimate-field />
     <div class="form__foot full">
-      <button class="btn btn--sun btn--lg btn--block" type="submit" data-submit><Icon name="calendar" />Send my booking request</button>
+      <button class="btn btn--sun btn--lg btn--block" type="submit" data-submit><Icon name="calendar" />{showPrices ? 'Send my booking request' : 'Request my free proposal'}</button>
       <p class="form__status" role="status" aria-live="polite" data-status></p>
-      <p class="form__small">We text or call to confirm your time, usually the same day. Prefer to talk now? <a href={site.phoneHref} data-track="call" data-where="form">Call {site.phone}</a>.</p>
+      <p class="form__small">{showPrices ? 'We text or call to confirm your time, usually the same day.' : 'We text or call to set up your free on-site visit. Approve the proposal and the work is done the same day or next day.'} Prefer to talk now? <a href={site.phoneHref} data-track="call" data-where="form">Call {site.phone}</a>.</p>
     </div>
   </div>
   <div class="form-done" tabindex="-1" data-done>
     <Icon name="checkCircle" class="done-icon" />
-    <h3>Your booking request is in.</h3>
-    <p>We’ll text you at the number you gave to confirm a day and time. If it’s urgent, call <a href={site.phoneHref} data-track="call" data-where="form-done">{site.phone}</a>.</p>
+    <h3>{showPrices ? 'Your booking request is in.' : 'Your proposal request is in.'}</h3>
+    <p>{showPrices ? 'We’ll text you at the number you gave to confirm a day and time.' : 'We’ll text you at the number you gave to set a time to come out.'} If it’s urgent, call <a href={site.phoneHref} data-track="call" data-where="form-done">{site.phone}</a>.</p>
   </div>
 </form>
 <style>

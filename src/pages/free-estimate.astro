@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import ProposalCard from '../components/ProposalCard.astro';
+import Offer from '../components/Offer.astro';
+import Includes from '../components/Includes.astro';
+import Faq from '../components/Faq.astro';
+import Close from '../components/Close.astro';
+import { site, offer } from '../config/site';
+import Icon from '../components/Icon.astro';
+import { gutterFaqs } from '../data/faqs';
+import { faqSchema, breadcrumbSchema, serviceSchema } from '../data/schema';
+
+const path = '/free-estimate';
+const title = 'Free Gutter Cleaning Estimate, Thousand Oaks | Coastal Cleanouts';
+const description = `Free on-site gutter and solar panel cleaning proposals in Thousand Oaks and the Conejo Valley. Approve it and the work is done the same day or next day, guaranteed. Call ${site.phone}.`;
+const faqs = gutterFaqs('Thousand Oaks').filter((f) => /cost|guarantee|home\?|same visit/i.test(f.q));
+---
+<Base
+  title={title}
+  description={description}
+  path={path}
+  schema={[
+    serviceSchema({ name: 'Free on-site gutter cleaning estimate in Thousand Oaks', path, description, area: 'Thousand Oaks' }),
+    faqSchema(faqs),
+    breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Free proposal', path }]),
+  ]}
+>
+  <section class="hero hero--page" aria-labelledby="hero-title">
+    <div class="hero__media"><Photo name="technician-ladder" alt="Gutter technician on a stabilized ladder against a two-story stucco home" sizes="100vw" eager widths={[640, 960, 1280, 1536]} /></div>
+    <div class="wrap">
+      <div data-enter>
+        <h1 id="hero-title">Free gutter cleaning estimates in Thousand Oaks</h1>
+        <p class="lede">{offer.line}</p>
+        <div class="btn-row" data-hide-callbar>
+          <a class="btn btn--sun btn--lg" href={site.phoneHref} data-track="call" data-where="hero"><Icon name="phone" />Call {site.phone}</a>
+        </div>
+      </div>
+      <ProposalCard id="fe-prop" />
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="covers-title">
+    <div class="wrap split split--top">
+      <div class="stack-m">
+        <h2 id="covers-title">What the free proposal covers</h2>
+        <p class="answer">Coastal Cleanouts gives free, no-obligation, on-site proposals for gutter cleaning and solar panel cleaning across Thousand Oaks and the Conejo Valley. We look at the actual gutters, downspouts, roof and access, write up exactly what we will do, and once you approve it we do the work the same day or the next day.</p>
+        <div class="prose">
+          <p>A price over the phone is a guess. What really sets the job is on the house:</p>
+          <ul>
+            <li><strong>Height and pitch.</strong> One story or three, comp shingle or clay tile.</li>
+            <li><strong>Gutter length.</strong> A sprawling ranch can have more gutter than a compact two-story home.</li>
+            <li><strong>Debris load.</strong> Oaks, sycamores and eucalyptus over the roof mean packed, wet debris and clogged downspouts.</li>
+            <li><strong>Access.</strong> Hillside lots, slopes behind the house, tight side yards and gutter guards.</li>
+            <li><strong>Solar panels.</strong> How many, where they sit and how heavy the dust, pollen or ash is.</li>
+          </ul>
+          <p>So we come and look. The proposal is free, it is in writing, and there is no obligation.</p>
+        </div>
+      </div>
+      <div class="frame frame--tall sticky-col"><Photo name="roof-valley" alt="Gloved hand clearing eucalyptus and oak leaves from a tile roof valley" sizes="(max-width: 900px) 100vw, 45vw" /></div>
+    </div>
+  </section>
+
+  <Offer />
+
+  <section class="sec sec--navy" aria-labelledby="inc-title">
+    <div class="wrap split split--top">
+      <div class="stack-m">
+        <h2 id="inc-title">Every gutter cleaning includes</h2>
+        <p class="lede">Written into your proposal, the same on every home.</p>
+      </div>
+      <Includes />
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-title">
+    <div class="wrap split split--top">
+      <div class="sec-head sticky-col">
+        <h2 id="faq-title">Proposal questions</h2>
+        <p class="lede">Anything else, text {site.phone}.</p>
+      </div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <Close />
+</Base>

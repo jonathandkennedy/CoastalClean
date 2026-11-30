@@ -1,10 +1,12 @@
 ---
 import Icon from './Icon.astro';
-import { site } from '../config/site';
+import { site, showPrices } from '../config/site';
 interface Props { heading?: string; text?: string }
 const {
   heading = 'Gutters cleared before the next storm.',
-  text = 'Call or text for a price today. Most Conejo Valley cleanings are booked within a few days, and we confirm the price before any work starts.',
+  text = showPrices
+    ? 'Call or text for a price today. Most Conejo Valley cleanings are booked within a few days, and we confirm the price before any work starts.'
+    : 'Call or text for a free on-site proposal. Approve it and we do the work the same day or next day, guaranteed.',
 } = Astro.props;
 ---
 <section class="close" aria-labelledby="close-title">
@@ -15,7 +17,7 @@ const {
     </div>
     <div class="btn-row">
       <a class="btn btn--ink btn--lg" href={site.phoneHref} data-track="call" data-where="close"><Icon name="phone" />Call {site.phone}</a>
-      <a class="btn btn--ghost btn--lg" href="/book"><Icon name="calendar" />Book online</a>
+      <a class="btn btn--ghost btn--lg" href="/book"><Icon name="calendar" />{showPrices ? 'Book online' : 'Request a free proposal'}</a>
     </div>
   </div>
 </section>

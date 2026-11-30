@@ -1,12 +1,13 @@
 ---
 import Article from '../layouts/Article.astro';
-import { pricing, range, site } from '../config/site';
+import { pricing, range, site, showPrices } from '../config/site';
 import { areas, gutterPath } from '../data/areas';
 const faqs = [
   { q: 'Is gutter cleaning priced per foot or per house?', a: 'Many companies quote per linear foot, roughly $0.70 to $3.50 a foot depending on height and access. We quote one price for the whole house so you know the total before we start.' },
   { q: 'Are gutter guards worth it under oaks?', a: 'They reduce how often gutters need a full clean-out, but oak tassels, pollen and fine debris still collect on and under many guards. Guarded gutters still need checking and flushing, usually once a year.' },
   { q: 'Does a second cleaning in spring cost the same?', a: 'Usually less, because there is less built-up debris. Ask about a fall-and-spring plan when you book.' },
 ];
+if (!showPrices) return Astro.redirect('/free-estimate');
 ---
 <Article
   title={`Gutter Cleaning Cost in Thousand Oaks (2026–27 Prices) | Coastal Cleanouts`}

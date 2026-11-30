@@ -1,9 +1,19 @@
-import { pricing, range, site } from '../config/site';
+import { pricing, range, site, showPrices, offer } from '../config/site';
+
+const proposalAnswer = (place: string, what: string) =>
+  `It depends on the home: ${what}. Instead of guessing over the phone, we come out and give you a free written proposal on site, with no obligation. Approve it and we do the work the same day or the next day, guaranteed. Call or text ${site.phone} to set up a visit in ${place}.`;
+
+const guaranteeFaq = {
+  q: 'What does the same-day or next-day guarantee mean?',
+  a: 'Once you approve your written proposal, we do the work the same day or the next day. You don’t wait weeks on a schedule while the storms roll in.',
+};
 
 export const gutterFaqs = (place = 'Thousand Oaks', local?: [number, number]) => [
   {
     q: `How much does gutter cleaning cost in ${place}?`,
-    a: `${local ? `Most homes in ${place} pay ${range(local[0], local[1], true)}. Across the Conejo Valley` : `Most homes in ${place} pay ${range(pricing.gutter[1].low, pricing.gutter[1].high)}. Across the Conejo Valley`}, a small single-story home can be ${range(pricing.gutter[0].low, pricing.gutter[0].high)}, a typical home ${range(pricing.gutter[1].low, pricing.gutter[1].high)}, and large, steep or hillside homes ${range(pricing.gutter[2].low, pricing.gutter[2].high, true)}. Height, total gutter length, roof type and how much oak debris is up there set the price. We confirm the exact number before any work starts.`,
+    a: showPrices
+      ? `${local ? `Most homes in ${place} pay ${range(local[0], local[1], true)}. Across the Conejo Valley` : `Most homes in ${place} pay ${range(pricing.gutter[1].low, pricing.gutter[1].high)}. Across the Conejo Valley`}, a small single-story home can be ${range(pricing.gutter[0].low, pricing.gutter[0].high)}, a typical home ${range(pricing.gutter[1].low, pricing.gutter[1].high)}, and large, steep or hillside homes ${range(pricing.gutter[2].low, pricing.gutter[2].high, true)}. Height, total gutter length, roof type and how much oak debris is up there set the price. We confirm the exact number before any work starts.`
+      : proposalAnswer(place, 'its height, total gutter length, roof type and pitch, access, and how much oak and leaf debris is up there'),
   },
   {
     q: 'How often should gutters be cleaned in the Conejo Valley?',
@@ -15,7 +25,9 @@ export const gutterFaqs = (place = 'Thousand Oaks', local?: [number, number]) =>
   },
   {
     q: 'Do I need to be home?',
-    a: 'No. Most customers aren’t. We need access to the outside of the house and any side gates; tell us about pets or gate codes when you book. We text the photos when we finish.',
+    a: showPrices
+      ? 'No. Most customers aren’t. We need access to the outside of the house and any side gates; tell us about pets or gate codes when you book. We text the photos when we finish.'
+      : 'Not for the cleaning. For the free proposal it helps if someone can walk the outside with us for a few minutes; if you can’t, tell us and we’ll text you the written proposal. Let us know about pets or gate codes.',
   },
   {
     q: 'Does clearing gutters help with wildfire safety?',
@@ -23,18 +35,21 @@ export const gutterFaqs = (place = 'Thousand Oaks', local?: [number, number]) =>
   },
   {
     q: 'Can you clean solar panels on the same visit?',
-    a: `Yes. ${pricing.bundleNote} Tell us how many panels you have when you book.`,
+    a: showPrices ? `Yes. ${pricing.bundleNote} Tell us how many panels you have when you book.` : `Yes. ${offer.bundle} Tell us how many panels you have.`,
   },
   {
     q: 'How do I book?',
-    a: `Call or text ${site.phone}, or send the booking form on this site. We reply to confirm a day and time.`,
+    a: showPrices ? `Call or text ${site.phone}, or send the booking form on this site. We reply to confirm a day and time.` : `Call or text ${site.phone}, or send the form on this site. We set a time to come out for your free proposal.`,
   },
+  ...(showPrices ? [] : [guaranteeFaq]),
 ];
 
 export const solarFaqs = (place = 'Thousand Oaks', local?: [number, number]) => [
   {
     q: `How much does solar panel cleaning cost in ${place}?`,
-    a: `Most residential arrays in ${place} cost ${local ? range(local[0], local[1], true) : range(pricing.solar.low, pricing.solar.high, true)} to clean, depending on the number of panels, roof height and pitch, and how heavy the soiling is. Adding gutters to the same visit saves a second trip charge.`,
+    a: showPrices
+      ? `Most residential arrays in ${place} cost ${local ? range(local[0], local[1], true) : range(pricing.solar.low, pricing.solar.high, true)} to clean, depending on the number of panels, roof height and pitch, and how heavy the soiling is. Adding gutters to the same visit saves a second trip charge.`
+      : proposalAnswer(place, 'the number of panels, roof height and pitch, access, and how heavy the dust, pollen or ash is'),
   },
   {
     q: 'How much output do dirty solar panels lose?',
@@ -52,4 +67,5 @@ export const solarFaqs = (place = 'Thousand Oaks', local?: [number, number]) => 
     q: 'Why not just hose them off?',
     a: 'Tap and well water leave mineral spots as they dry, and a hose does not lift the sticky film that ash, pollen and droppings leave. Climbing up with a hose is also the riskiest way to do it.',
   },
+  ...(showPrices ? [] : [guaranteeFaq]),
 ];

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo.png';
 import Icon from './Icon.astro';
-import { site } from '../config/site';
+import { site, showPrices } from '../config/site';
 import { cities, neighborhoods, gutterPath } from '../data/areas';
 const year = new Date().getFullYear();
 ---
@@ -21,7 +21,7 @@ const year = new Date().getFullYear();
         <ul>
           <li><a href="/gutter-cleaning-thousand-oaks">Gutter cleaning</a></li>
           <li><a href="/solar-panel-cleaning-thousand-oaks">Solar panel cleaning</a></li>
-          <li><a href="/gutter-cleaning-cost-thousand-oaks">Gutter cleaning prices</a></li>
+          {showPrices ? <li><a href="/gutter-cleaning-cost-thousand-oaks">Gutter cleaning prices</a></li> : <li><a href="/free-estimate">Free on-site proposal</a></li>}
           <li><a href="/book">Book a cleaning</a></li>
           <li><a href="/guides">Homeowner guides</a></li>
           <li><a href="/about">About us</a></li>

@@ -535,3 +535,5 @@ form[data-sent='true'] .form-done { display: grid; }
 }
 
 .inline-icon { width: 18px; height: 18px; display: inline-block; vertical-align: -3px; margin-right: 4px; }
+
+.est > .form { margin-top: 18px; }

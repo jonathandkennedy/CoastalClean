@@ -1,7 +1,7 @@
 ---
 import '../styles/fonts.css';
 import '../styles/global.css';
-import { site } from '../config/site';
+import { site, showPrices } from '../config/site';
 import { businessSchema, websiteSchema } from '../data/schema';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -74,7 +74,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [businessSchema(), w
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="notice">Storm season is here. <a href="/book">Book your gutter cleaning before the next rain</a></div>
+    <div class="notice">Storm season is here. {showPrices ? <a href="/book">Book your gutter cleaning before the next rain</a> : <><a href="/free-estimate">Free on-site proposal</a>, work done the same day or next day.</>}</div>
     <Header path={path} />
     <main id="main">
       <slot />

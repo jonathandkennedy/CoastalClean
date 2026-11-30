@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Close from '../components/Close.astro';
 import { cities, neighborhoods, gutterPath, solarPath } from '../data/areas';
-import { range } from '../config/site';
+import { range, showPrices } from '../config/site';
 import { breadcrumbSchema } from '../data/schema';
 ---
 <Base title="Service Areas: Gutter & Solar Cleaning, Conejo Valley | Coastal Cleanouts" description="Gutter cleaning and solar panel cleaning in Thousand Oaks, Westlake Village, Newbury Park, Agoura Hills, Oak Park, Simi Valley, Moorpark, Camarillo, Calabasas and 8 neighborhoods." path="/service-areas" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Service areas', path: '/service-areas' }])]}>
@@ -23,8 +23,8 @@ import { breadcrumbSchema } from '../data/schema';
         {cities.map((a) => (
           <div class="area-card" style="gap:10px">
             <b>{a.name}</b><span>{a.county} · ZIP {a.zips.slice(0, 3).join(', ')}{a.zips.length > 3 ? '…' : ''}</span>
-            <a href={gutterPath(a.slug)}>Gutter cleaning {range(a.gutterPrice[0], a.gutterPrice[1], true)}</a>
-            <a href={solarPath(a.slug)}>Solar panel cleaning {range(a.solarPrice[0], a.solarPrice[1], true)}</a>
+            <a href={gutterPath(a.slug)}>Gutter cleaning{showPrices && ` ${range(a.gutterPrice[0], a.gutterPrice[1], true)}`}</a>
+            <a href={solarPath(a.slug)}>Solar panel cleaning{showPrices && ` ${range(a.solarPrice[0], a.solarPrice[1], true)}`}</a>
           </div>
         ))}
       </div>
@@ -33,8 +33,8 @@ import { breadcrumbSchema } from '../data/schema';
         {neighborhoods.map((a) => (
           <div class="area-card" style="gap:10px">
             <b>{a.name}</b><span>{a.label}</span>
-            <a href={gutterPath(a.slug)}>Gutter cleaning {range(a.gutterPrice[0], a.gutterPrice[1], true)}</a>
-            <a href={solarPath(a.slug)}>Solar panel cleaning {range(a.solarPrice[0], a.solarPrice[1], true)}</a>
+            <a href={gutterPath(a.slug)}>Gutter cleaning{showPrices && ` ${range(a.gutterPrice[0], a.gutterPrice[1], true)}`}</a>
+            <a href={solarPath(a.slug)}>Solar panel cleaning{showPrices && ` ${range(a.solarPrice[0], a.solarPrice[1], true)}`}</a>
           </div>
         ))}
       </div>

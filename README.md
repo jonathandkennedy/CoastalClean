@@ -14,11 +14,11 @@ npm run build     # outputs dist/
 
 | Path | What it is |
 |---|---|
-| `src/config/site.ts` | **Name, phone, Instagram and price ranges.** Change a number here and every page, the estimator, the FAQ and the schema update. |
+| `src/config/site.ts` | **Name, phone, Instagram, the offer and price ranges.** `showPrices` is `false`: every page leads with the free on-site proposal and the same-day / next-day guarantee. Set it to `true` to bring back the estimator, price tables, price FAQs and `/gutter-cleaning-cost-thousand-oaks`. |
 | `src/data/areas.json` | Research on 17 cities and neighborhoods (ZIPs, oaks, terrain, housing, fire history, rainfall, sources). Researched 2026-11-30. |
 | `src/data/areas.ts` | Page layer for each area: label, local price range, the hero sentence. |
 | `src/pages/[slug].astro` | Generates `/gutter-cleaning-<area>` and `/solar-panel-cleaning-<area>` (34 pages). |
-| `src/pages/` | Home, cost guide, 4 guides, service areas, book, about, privacy, 404, `robots.txt`, `llms.txt`. |
+| `src/pages/` | Home, free-proposal page, cost guide (hidden while prices are off), 4 guides, service areas, book, about, privacy, 404, `robots.txt`, `llms.txt`. |
 | `src/assets/photos/` | Photographs (AI-generated illustrations; replace with real job photos as you get them, same filenames). |
 | `docs/SEO-PLAN.md` | Keyword data and the launch checklist. |
 

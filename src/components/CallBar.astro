@@ -1,8 +1,8 @@
 ---
 import Icon from './Icon.astro';
-import { site } from '../config/site';
+import { site, showPrices } from '../config/site';
 ---
 <div class="callbar" data-callbar>
   <a class="btn btn--sun" href={site.phoneHref} data-track="call" data-where="callbar"><Icon name="phone" />Call {site.phone}</a>
-  <a class="btn btn--ink" href="/book" data-where="callbar"><Icon name="calendar" />Book online</a>
+  <a class="btn btn--ink" href="/book" data-where="callbar"><Icon name="calendar" />{showPrices ? 'Book online' : 'Free proposal'}</a>
 </div>

@@ -1,0 +1,55 @@
+---
+// Hero action: a short request for a free on-site proposal. Uses the same handler as the full booking form.
+import Icon from './Icon.astro';
+import { site, offer } from '../config/site';
+import { areas } from '../data/areas';
+interface Props { service?: 'gutter' | 'solar'; area?: string; id?: string; headingLevel?: 'h2' | 'h3' }
+const { service = 'gutter', area = '', id = 'prop', headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+const action = site.formspreeId ? `https://formspree.io/f/${site.formspreeId}` : undefined;
+---
+<form class="panel est" data-booking data-kind="Free proposal" data-sms={site.smsHref} method="post" action={action} novalidate aria-labelledby={`${id}-title`}>
+  <H class="est__title" id={`${id}-title`}>Get a free on-site proposal</H>
+  <p class="muted">We come out, look at the job and write it up. Approve it and we do the work the same day or next day.</p>
+  <input type="hidden" name="_subject" value="Free proposal request from coastal-cleanouts.com" />
+  <input type="hidden" name="page" value={Astro.url.pathname} />
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="form">
+    <fieldset class="field full" style="border:0;padding:0;margin:0">
+      <legend>Service</legend>
+      <div class="seg">
+        <label><input type="radio" name="service" value="Gutter cleaning" checked={service === 'gutter'} /><span>Gutters</span></label>
+        <label><input type="radio" name="service" value="Solar panel cleaning" checked={service === 'solar'} /><span>Solar panels</span></label>
+        <label><input type="radio" name="service" value="Gutters + solar" /><span>Both</span></label>
+      </div>
+    </fieldset>
+    <div class="field full">
+      <label for={`${id}-area`}>City or neighborhood</label>
+      <select id={`${id}-area`} name="area" required>
+        <option value="">Choose one</option>
+        {areas.map((a) => <option value={a.label} selected={a.label === area}>{a.label}</option>)}
+        <option value="Other">Somewhere else nearby</option>
+      </select>
+      <p class="err" data-err="area"></p>
+    </div>
+    <div class="field">
+      <label for={`${id}-name`}>Your name</label>
+      <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+      <p class="err" data-err="name"></p>
+    </div>
+    <div class="field">
+      <label for={`${id}-phone`}>Mobile number</label>
+      <input id={`${id}-phone`} name="phone" type="tel" inputmode="tel" autocomplete="tel" required />
+      <p class="err" data-err="phone"></p>
+    </div>
+    <div class="form__foot full">
+      <button class="btn btn--sun btn--lg btn--block" type="submit" data-submit><Icon name="calendar" />Get my free proposal</button>
+      <p class="form__status" role="status" aria-live="polite" data-status></p>
+      <p class="form__small"><Icon name="checkCircle" class="inline-icon" />{offer.guarantee}. No obligation.</p>
+    </div>
+  </div>
+  <div class="form-done" tabindex="-1" data-done>
+    <h3>Your proposal request is in.</h3>
+    <p>We’ll text you to set a time to come out. In a hurry? Call <a href={site.phoneHref} data-track="call" data-where="proposal-done">{site.phone}</a>.</p>
+  </div>
+</form>

@@ -1,0 +1,31 @@
+---
+// Shown in place of the price tables while showPrices is false.
+import Icon from './Icon.astro';
+import { site, offer } from '../config/site';
+interface Props { area?: string; service?: 'gutter' | 'solar'; ground?: 'sand' | 'sand2' | 'paper' }
+const { area = '', service = 'gutter', ground = 'sand2' } = Astro.props;
+const where = area ? ` in ${area}` : '';
+const what = service === 'solar' ? 'panels' : 'gutters';
+---
+<section class={`sec offer${ground === 'sand' ? '' : ground === 'paper' ? ' sec--paper' : ' sec--sand2'}`} id="proposal" aria-labelledby="offer-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <h2 id="offer-title">Free on-site proposal. <span class="offer__hl">Work done the same day or next day.</span></h2>
+      <p class="lede">No guessing over the phone. We look at the actual {what}, roof and access{where}, write up exactly what we’ll do, and you decide. Approve it and the work happens that day or the next, guaranteed.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><h3>Call, text or send the form</h3><p>Tell us where you are and whether you need gutters, solar panels or both.</p></li>
+      <li class="step"><h3>We come out, free</h3><p>We check the {what}, downspouts, roof and access, and answer your questions on site.</p></li>
+      <li class="step"><h3>You get a written proposal</h3><p>Everything we’ll do, in writing, before anyone touches a ladder. No obligation.</p></li>
+      <li class="step"><h3>Same-day or next-day work</h3><p>Approve it and we do the job the same day or the next, with before and after photos.</p></li>
+    </ol>
+    <div class="btn-row mt-l">
+      <a class="btn btn--sun btn--lg" href={site.phoneHref} data-track="call" data-where="offer"><Icon name="phone" />Call {site.phone}</a>
+      <a class="btn btn--ghost btn--lg" href={`/book?service=${service}${area ? `&area=${encodeURIComponent(area)}` : ''}`}><Icon name="calendar" />Request a free proposal</a>
+    </div>
+  </div>
+</section>
+<style>
+  .offer h2 { max-width: 20ch; }
+  .offer__hl { color: var(--teal); }
+</style>

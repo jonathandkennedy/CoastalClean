@@ -1,6 +1,6 @@
 // JSON-LD builders. Every page carries the business + website nodes; pages add Service, FAQPage,
 // BreadcrumbList and Article nodes that point back to the business by @id.
-import { site, pricing } from '../config/site';
+import { site, pricing, showPrices } from '../config/site';
 import { areas } from './areas';
 
 const BIZ = `${site.url}/#business`;
@@ -39,12 +39,12 @@ export function businessSchema() {
         {
           '@type': 'Offer',
           itemOffered: { '@type': 'Service', name: 'Gutter cleaning', url: `${site.url}/gutter-cleaning-thousand-oaks` },
-          priceSpecification: { '@type': 'PriceSpecification', minPrice: pricing.gutter[0].low, maxPrice: pricing.gutter[2].high, priceCurrency: 'USD' },
+          ...(showPrices ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: pricing.gutter[0].low, maxPrice: pricing.gutter[2].high, priceCurrency: 'USD' } } : {}),
         },
         {
           '@type': 'Offer',
           itemOffered: { '@type': 'Service', name: 'Solar panel cleaning', url: `${site.url}/solar-panel-cleaning-thousand-oaks` },
-          priceSpecification: { '@type': 'PriceSpecification', minPrice: pricing.solar.low, maxPrice: pricing.solar.high, priceCurrency: 'USD' },
+          ...(showPrices ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: pricing.solar.low, maxPrice: pricing.solar.high, priceCurrency: 'USD' } } : {}),
         },
       ],
     },
@@ -60,7 +60,7 @@ export function websiteSchema() {
   return { '@type': 'WebSite', '@id': WEB, url: site.url + '/', name: site.name, publisher: { '@id': BIZ }, inLanguage: 'en-US' };
 }
 
-export function serviceSchema(opts: { name: string; path: string; description: string; area: string; low: number; high: number }) {
+export function serviceSchema(opts: { name: string; path: string; description: string; area: string; low?: number; high?: number }) {
   return {
     '@type': 'Service',
     '@id': `${site.url}${opts.path}#service`,
@@ -70,12 +70,9 @@ export function serviceSchema(opts: { name: string; path: string; description: s
     url: site.url + opts.path,
     provider: { '@id': BIZ },
     areaServed: { '@type': 'Place', name: `${opts.area}, CA` },
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'USD',
-      priceSpecification: { '@type': 'PriceSpecification', minPrice: opts.low, maxPrice: opts.high, priceCurrency: 'USD' },
-      availability: 'https://schema.org/InStock',
-    },
+    ...(showPrices && opts.low != null
+      ? { offers: { '@type': 'Offer', priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: opts.low, maxPrice: opts.high, priceCurrency: 'USD' }, availability: 'https://schema.org/InStock' } }
+      : {}),
   };
 }
 

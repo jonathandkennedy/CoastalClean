@@ -9,7 +9,8 @@ export default defineConfig({
   compressHTML: true,
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      // The cost page only exists while prices are shown (src/config/site.ts → showPrices).
+      filter: (page) => !page.includes('/404') && !page.includes('gutter-cleaning-cost'),
       changefreq: 'weekly',
       serialize(item) {
         const u = item.url;
