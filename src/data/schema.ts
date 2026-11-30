@@ -15,8 +15,8 @@ export function businessSchema() {
     telephone: site.phoneE164,
     email: site.email,
     contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: site.phoneE164, email: site.email, areaServed: 'US-CA', availableLanguage: 'English' },
-    image: `${site.url}/icon-512.png`,
-    logo: `${site.url}/icon-512.png`,
+    image: `${site.url}/logo.png`,
+    logo: `${site.url}/logo.png`,
     description:
       'Gutter cleaning, downspout flushing and solar panel cleaning for homes in Thousand Oaks, Westlake Village, Newbury Park, Agoura Hills, Oak Park, Simi Valley, Moorpark, Camarillo and nearby Conejo Valley neighborhoods.',
     priceRange: site.priceRange,

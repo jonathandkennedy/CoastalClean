@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Coastal Cleanouts tab icon: setting sun over a breaking wave, from the logo, simplified for 16–64px -->
+  <defs>
+    <clipPath id="c"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="64" height="64" fill="#0c2233"/>
+    <circle cx="38" cy="30" r="15" fill="#f28c28"/>
+    <path d="M0 40c8-14 22-20 32-14 6 4 4 12-3 12 6 5 17 3 22-5 4-6 9-7 13-6V64H0Z" fill="#57c7d4"/>
+    <path d="M0 50c10-6 20-7 30-3s22 4 34-2V64H0Z" fill="#fffdf8"/>
+  </g>
+</svg>
