@@ -1,0 +1,53 @@
+---
+import Article from '../../layouts/Article.astro';
+const faqs = [
+  { q: 'How do I stop pigeons nesting under my solar panels?', a: 'Bird-proofing mesh clipped around the edge of the array closes the gap between the panels and the roof. It is the most reliable fix; spikes, reflective tape and plastic owls usually only work briefly.' },
+  { q: 'Is it legal to remove pigeon nests?', a: 'Rock pigeons are not protected under the federal Migratory Bird Treaty Act, but most native birds are, including many that nest on roofs. If you are not sure what species is nesting, leave active nests alone and ask a wildlife or pest professional.' },
+  { q: 'Do pigeon droppings damage solar panels?', a: 'Droppings shade cells and cut output, are acidic, and build up into crusts that rain does not wash off. Nests under the array can also damage wiring and trap debris.' },
+];
+---
+<Article
+  title="Pigeons Under Solar Panels: How to Stop Them | Coastal Cleanouts"
+  h1="Pigeons under solar panels: why it happens and how to stop it"
+  description="Pigeons nest under rooftop solar panels for shade and shelter. The damage droppings and nests do, why mesh beats spikes and decoys, and what to know about protected birds."
+  path="/guides/pigeons-under-solar-panels"
+  photo="solar-pigeon-mesh"
+  photoAlt="Bird-proofing mesh installed around the edge of rooftop solar panels"
+  published="2026-12-01"
+  answer="Pigeons nest under solar panels because the gap gives them shade and shelter from predators. Their droppings cut output and crust onto the glass, and nests trap debris and can damage wiring. The reliable fix is to clean out the debris and close the gap with bird-proofing mesh clipped around the array; spikes and decoys rarely last."
+  faqs={faqs}
+  sources={[
+    { label: 'U.S. Fish & Wildlife Service: MBTA protected species', url: 'https://www.fws.gov/law/migratory-bird-treaty-act-1918' },
+  ]}
+>
+  <h2>Why pigeons choose solar panels</h2>
+  <p>The space between panels and the roof is shaded, dry, warm in winter and hidden from hawks. Once a pair nests, they return to the same spot, and more follow.</p>
+
+  <h2>The damage they do</h2>
+  <ul>
+    <li><strong>Lost output.</strong> Droppings shade cells; on string inverters one shaded panel can pull down the whole string.</li>
+    <li><strong>Crusted glass.</strong> Droppings are acidic and bake on in the sun; rain doesn’t remove them.</li>
+    <li><strong>Debris under the array.</strong> Nesting material, feathers and droppings collect under panels and in gutters below.</li>
+    <li><strong>Wiring.</strong> Nests sit among the cables, and birds can disturb or damage them.</li>
+  </ul>
+
+  <h2>What works, and what doesn’t</h2>
+  <table>
+    <thead><tr><th>Method</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Bird-proofing mesh around the array</td><td>The reliable fix. Clips to the panel frame without drilling the panels.</td></tr>
+      <tr><td>Spikes on ridges and edges</td><td>Help on ledges; don’t close the gap under panels.</td></tr>
+      <tr><td>Plastic owls, reflective tape</td><td>Birds get used to them within weeks.</td></tr>
+      <tr><td>Chicken wire stuffed under panels</td><td>Rusts, sags and can scratch frames or trap debris.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Do it in the right order</h2>
+  <ol>
+    <li><strong>Check what’s nesting.</strong> Rock pigeons aren’t federally protected; most native birds are. Leave active nests of other species alone.</li>
+    <li><strong>Clean the panels and the space under them</strong> of droppings, nests and debris.</li>
+    <li><strong>Install mesh</strong> around the whole array so birds can’t move to the next gap.</li>
+    <li><strong>Clean the gutters below,</strong> which collect nest debris and droppings.</li>
+  </ol>
+  <p>We clean droppings and debris off panels and out of the gutters below, and photograph any nesting we find under the array. <a href="/free-estimate">Get a free on-site proposal</a>, and see <a href="/guides/do-solar-panels-need-to-be-cleaned">do solar panels need to be cleaned</a>.</p>
+</Article>

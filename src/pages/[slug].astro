@@ -10,11 +10,12 @@ import BeforeAfter from '../components/BeforeAfter.astro';
 import Includes from '../components/Includes.astro';
 import Faq from '../components/Faq.astro';
 import Close from '../components/Close.astro';
+import Tldr from '../components/Tldr.astro';
 import BookingForm from '../components/BookingForm.astro';
 import { site, pricing, range, showPrices, offer } from '../config/site';
 import { areas, areaBySlug, gutterPath, solarPath, region, neighborhoods, type Area } from '../data/areas';
 import { gutterFaqs, solarFaqs } from '../data/faqs';
-import { faqSchema, serviceSchema, breadcrumbSchema } from '../data/schema';
+import { faqSchema, serviceSchema, breadcrumbSchema, webPageSchema } from '../data/schema';
 
 export function getStaticPaths() {
   return areas.flatMap((area) => [
@@ -72,6 +73,7 @@ const soiling = region.solarSoilingResearch;
     serviceSchema({ name: `${svcName} in ${area.name}`, path, description, area: area.name, ...(showPrices ? { low: lo, high: hi } : {}) }),
     faqSchema(faqs),
     breadcrumbSchema(crumbs),
+    webPageSchema({ name: title, path, description }),
   ]}
 >
   <section class="hero hero--page" aria-labelledby="hero-title">
@@ -96,7 +98,7 @@ const soiling = region.solarSoilingResearch;
     <div class="wrap split split--top">
       <div class="stack-m">
         <h2 id="local-title">{isGutter ? `What fills gutters in ${area.name}` : `What dims solar panels in ${area.name}`}</h2>
-        <p class="answer">{answer}</p>
+        <Tldr text={answer} />
         <div class="prose">
           {isGutter ? (
             <>
@@ -201,6 +203,12 @@ const soiling = region.solarSoilingResearch;
             </>
           )}
         </div>
+        <ul class="more-guides">
+          {(isGutter
+            ? [['/guides/el-nino-2026-prepare-home-southern-california', 'How to prepare your home for El Niño 2026–27'], ['/guides/how-often-should-you-clean-gutters', 'How often to clean gutters here'], ['/guides/downspout-drainage-hillside-homes', 'Downspout drainage for hillside homes']]
+            : [['/guides/do-solar-panels-need-to-be-cleaned', 'Do solar panels need to be cleaned?'], ['/guides/pigeons-under-solar-panels', 'Pigeons under solar panels'], ['/guides/solar-panels-ash-dust-conejo-valley', 'Solar panels, ash and dust']]
+          ).map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+        </ul>
         <a class="link-arrow" href={otherPath}>{isGutter ? `Add solar panel cleaning in ${area.name}` : `Add gutter cleaning in ${area.name}`}<Icon name="arrow" /></a>
       </div>
     </div>

@@ -1,0 +1,51 @@
+---
+import Article from '../../layouts/Article.astro';
+const faqs = [
+  { q: 'Does rain clean solar panels?', a: 'Rain rinses off loose dust, but it leaves a film behind as it dries and does not remove bird droppings, pollen paste or wildfire ash. In Southern California there is also almost no rain from May to October.' },
+  { q: 'How often should solar panels be cleaned in Southern California?', a: 'Once or twice a year for most homes, in late spring and early fall. Panels under trees, near farm fields, near the coast with birds, or after nearby ash fall may need cleaning every three to six months.' },
+  { q: 'How can I tell if my panels need cleaning?', a: 'Compare your monitoring app’s production with the same sunny month last year, and look at the panels from the ground or a window. A visible film, droppings or leaf litter means it’s time.' },
+];
+---
+<Article
+  title="Do Solar Panels Need to Be Cleaned? (Southern California) | Coastal Cleanouts"
+  h1="Do solar panels need to be cleaned?"
+  description="Yes, in Southern California. Rain is rare from May to October and leaves residue when it falls. NREL puts soiling losses at up to 7% a year. How often to clean and how to tell."
+  path="/guides/do-solar-panels-need-to-be-cleaned"
+  photo="solar-dirty"
+  photoAlt="Solar panel half covered in dust and half cleaned"
+  published="2026-12-01"
+  answer="In Southern California, yes. From May to October there is almost no rain to rinse panels, and rain that does fall leaves a film. NREL puts yearly energy losses from dirt at up to about 7% in parts of the U.S., more after ash fall or bird droppings. Most homes here should clean panels once or twice a year."
+  faqs={faqs}
+  sources={[
+    { label: 'NREL soiling feature', url: 'https://www.nlr.gov/news/detail/features/2021/scientists-studying-solar-try-solving-a-dusty-problem' },
+    { label: 'NREL cleaning model', url: 'https://www.nrel.gov/docs/fy17osti/67553.pdf' },
+    { label: 'IEA PVPS soiling', url: 'https://iea-pvps.org/key-topics/soiling-losses-impact-on-the-performance-of-photovoltaic-power-plants/' },
+    { label: 'Aurora Solar on soiling', url: 'https://aurorasolar.com/blog/understanding-pv-system-losses-part-3-soiling-snow-system-degradation/' },
+  ]}
+>
+  <h2>What the research says</h2>
+  <ul>
+    <li>NREL: energy lost to soiling reaches as much as 7% a year in parts of the United States.</li>
+    <li>IEA PVPS: soiling costs an estimated 3–5% of solar production worldwide, the biggest factor after sunlight itself.</li>
+    <li>NREL data summarized by Aurora Solar: central California systems lose about 4–5%, driven by the long rainless season.</li>
+  </ul>
+  <p>Those are yearly averages. A dropping or a leaf can shade individual cells, and on string inverters one shaded panel can drag down the whole string, so a visibly dirty array can lose much more for a while.</p>
+
+  <h2>Why rain isn’t enough here</h2>
+  <p>Thousand Oaks gets about an inch of rain in total from May to October. Panels go half the year without a rinse while Santa Ana dust, oak pollen and farm dust settle on them. When rain does come, it rinses loose dust but leaves mineral spots and a dirt film, and it doesn’t lift bird droppings or the sticky film wet ash leaves.</p>
+
+  <h2>How often to clean</h2>
+  <table>
+    <thead><tr><th>Situation</th><th>How often</th></tr></thead>
+    <tbody>
+      <tr><td>Open sky, few trees</td><td>Once a year, late spring or early fall</td></tr>
+      <tr><td>Trees overhead, farm fields or dirt roads nearby</td><td>Every 3–6 months</td></tr>
+      <tr><td>Birds roosting on the roof</td><td>Every 3–6 months; see <a href="/guides/pigeons-under-solar-panels">pigeons under solar panels</a></td></tr>
+      <tr><td>After nearby wildfire ash fall</td><td>Once the ash settles</td></tr>
+    </tbody>
+  </table>
+
+  <h2>How to clean safely</h2>
+  <p>Use purified, deionized water and soft brushes, with no pressure washers, abrasive pads or harsh soaps, and never walk on panels. Hosing panels from the roof with hard tap or well water leaves spots and is the riskiest way to do it. Check your panel maker’s care instructions.</p>
+  <p>We clean panels with purified water and soft brushes and can do your gutters on the same visit. <a href="/free-estimate">Get a free on-site proposal</a>, or read <a href="/guides/solar-panels-ash-dust-conejo-valley">solar panels, ash and dust</a>.</p>
+</Article>

@@ -9,11 +9,12 @@ import BeforeAfter from '../components/BeforeAfter.astro';
 import Includes from '../components/Includes.astro';
 import Faq from '../components/Faq.astro';
 import Close from '../components/Close.astro';
+import Tldr from '../components/Tldr.astro';
 import BookingForm from '../components/BookingForm.astro';
 import { site, pricing, range, showPrices, offer } from '../config/site';
 import { areas, gutterPath } from '../data/areas';
 import { gutterFaqs } from '../data/faqs';
-import { faqSchema, serviceSchema } from '../data/schema';
+import { faqSchema, serviceSchema, webPageSchema } from '../data/schema';
 
 const faqs = gutterFaqs('Thousand Oaks');
 const title = 'Coastal Cleanouts | Gutter & Solar Cleaning, Thousand Oaks';
@@ -28,6 +29,7 @@ const description = showPrices
   schema={[
     serviceSchema({ name: 'Gutter cleaning in Thousand Oaks and the Conejo Valley', path: '/', description, area: 'Thousand Oaks', ...(showPrices ? { low: pricing.gutter[0].low, high: pricing.gutter[2].high } : {}) }),
     faqSchema(faqs),
+    webPageSchema({ name: title, path: '/', description }),
   ]}
 >
   <section class="hero" aria-labelledby="hero-title">
@@ -49,6 +51,14 @@ const description = showPrices
         </ul>
       </div>
       {showPrices ? <Estimator id="hero-est" /> : <ProposalCard id="hero-prop" />}
+    </div>
+  </section>
+
+  <section class="tldr-band" aria-label="Summary">
+    <div class="wrap">
+      <Tldr text={showPrices
+        ? 'Coastal Cleanouts cleans gutters and solar panels for homes in Thousand Oaks and the Conejo Valley. Every gutter is emptied by hand, downspouts are flushed, debris is hauled away and you get before and after photos.'
+        : 'Coastal Cleanouts cleans gutters and solar panels for homes in Thousand Oaks, Westlake Village, Newbury Park, Agoura Hills, Simi Valley, Moorpark and Camarillo. We give a free on-site proposal, then do the work the same day or next day, guaranteed. Call 805-719-1110.'} />
     </div>
   </section>
 
@@ -89,7 +99,7 @@ const description = showPrices
           </div>
           <div class="reason">
             <h3>A wet winter is forecast</h3>
-            <p>NOAA has an El Niño advisory in effect and puts the odds of above-normal December–February rain in Southern California above 60%. NOAA calls these probabilities; clear gutters cover you either way.</p>
+            <p>NOAA has an El Niño advisory in effect and puts the odds of above-normal December–February rain in Southern California above 60%. NOAA calls these probabilities; clear gutters cover you either way. <a href="/guides/el-nino-2026-prepare-home-southern-california">How to prepare for El Niño</a>.</p>
           </div>
           <div class="reason">
             <h3>Dry leaves catch embers</h3>

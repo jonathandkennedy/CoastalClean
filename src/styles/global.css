@@ -441,7 +441,7 @@ form[data-sent='true'] .form-done { display: grid; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 1rem; }
 .prose th, .prose td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .prose th { color: var(--ink); font-weight: 650; }
-.prose td:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prose td:last-child { font-variant-numeric: tabular-nums; }
 .answer {
   font-size: clamp(1.15rem, 1.5vw, 1.32rem); line-height: 1.55; color: var(--ink);
   background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-m); padding: 22px 24px;
@@ -537,3 +537,19 @@ form[data-sent='true'] .form-done { display: grid; }
 .inline-icon { width: 18px; height: 18px; display: inline-block; vertical-align: -3px; margin-right: 4px; }
 
 .est > .form { margin-top: 18px; }
+
+/* TL;DR box */
+.tldr { display: grid; gap: 8px; }
+.tldr__label {
+  justify-self: start; font: 800 0.8rem/1 var(--f-text); letter-spacing: 0.06em;
+  background: var(--navy); color: #fff; padding: 6px 10px; border-radius: 6px;
+}
+.tldr p { margin: 0; }
+.tldr-band { background: var(--paper); border-bottom: 1px solid var(--line); }
+.tldr-band .wrap { padding-top: 28px; padding-bottom: 28px; }
+.tldr-band .answer { max-width: 900px; border: 0; padding: 0; background: transparent; }
+.more-guides { list-style: none; padding: 0 !important; display: grid; gap: 10px; }
+.more-guides a { font-weight: 650; }
+.prose .tldr__label, .tldr .tldr__label { color: #fff; }
+.prose .tldr { margin-top: 0; }
+@media (max-width: 560px) { .prose table { font-size: 0.92rem; } .prose th, .prose td { padding: 10px 6px; } }

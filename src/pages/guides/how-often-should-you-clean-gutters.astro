@@ -1,0 +1,52 @@
+---
+import Article from '../../layouts/Article.astro';
+const faqs = [
+  { q: 'Is once a year enough for gutter cleaning?', a: 'For homes without trees over the roof, usually yes, in late fall before the rains. Homes under oaks, sycamores, pines or eucalyptus usually need two cleanings a year.' },
+  { q: 'What month is best to clean gutters in Southern California?', a: 'November or early December, before the December-to-March rains. If you clean twice, the second visit is late spring, after oak tassels and leaf drop.' },
+  { q: 'What happens if you don’t clean your gutters?', a: 'Water overflows onto fascia, stucco and the foundation; gutters sag under the weight; downspouts clog solid; and dry debris on the roof edge becomes ember fuel in fire season.' },
+];
+---
+<Article
+  title="How Often Should You Clean Your Gutters? (SoCal Guide) | Coastal Cleanouts"
+  h1="How often should you clean your gutters?"
+  description="Clean gutters at least once a year in Southern California, in November before the rains, and twice a year if oaks, pines or sycamores overhang the roof. When to clean and why."
+  path="/guides/how-often-should-you-clean-gutters"
+  photo="oak-roof"
+  photoAlt="Oak limbs spreading over a home’s roof and gutters"
+  published="2026-12-01"
+  answer="Clean gutters at least once a year, in November or early December before Southern California’s winter rains. If oaks, pines, sycamores or eucalyptus hang over the roof, clean twice: late fall and again in late spring after the leaf and tassel drop. Hillside homes and homes in fire zones may need a check in late summer too."
+  faqs={faqs}
+  sources={[
+    { label: 'Thousand Oaks climate', url: 'https://en.wikipedia.org/wiki/Thousand_Oaks,_California' },
+    { label: 'VCFD Guideline 418', url: 'https://fire.venturacounty.gov/wp-content/uploads/2021/10/418-Defensible_Space.pdf' },
+    { label: 'City of Thousand Oaks, trees', url: 'https://toaks.gov/trees' },
+  ]}
+>
+  <h2>The short schedule</h2>
+  <table>
+    <thead><tr><th>Your home</th><th>How often</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td>No trees over the roof</td><td>Once a year</td><td>November</td></tr>
+      <tr><td>Oaks, sycamores or eucalyptus overhead</td><td>Twice a year</td><td>November and May</td></tr>
+      <tr><td>Pines overhead</td><td>Two or three times</td><td>November, spring, late summer</td></tr>
+      <tr><td>Hillside lot or fire hazard zone</td><td>Twice, plus a fire-season check</td><td>November, spring, September</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Why November matters most here</h2>
+  <p>Thousand Oaks averages about 17 inches of rain a year, and roughly 79% of it falls from December through March. October averages under half an inch and November about 1.6 inches, so the first real storms usually arrive in November. A cleaning just before them clears six dry months of leaves, dust and ash. This winter NOAA also expects El Niño to tilt the odds toward a wet December–February. See <a href="/guides/el-nino-2026-prepare-home-southern-california">how to prepare for El Niño</a>.</p>
+
+  <h2>Why trees change the answer</h2>
+  <p>Thousand Oaks protects every oak over two inches in diameter, so many roofs here stay under mature canopy. Coast live oaks are evergreen but drop a heavy flush of old leaves and stringy tassels in spring, which mat together and block downspouts. That is why homes under oaks need a spring cleaning as well as a fall one. More on that in <a href="/guides/oak-trees-and-gutters-thousand-oaks">why oak trees clog gutters</a>.</p>
+
+  <h2>Fire season counts too</h2>
+  <p>Ventura County Fire Department’s defensible-space guideline asks residents to remove dead or dry leaves and pine needles from roofs and rain gutters. Santa Ana winds blow from September to May, so homes in high fire hazard areas benefit from a late-summer check.</p>
+
+  <h2>Signs you can’t wait for the schedule</h2>
+  <ul>
+    <li>Water spilling over the edge in rain, or a downspout that barely trickles.</li>
+    <li>Plants or grass growing along the roofline.</li>
+    <li>Sagging runs or gutters pulling away from the fascia.</li>
+  </ul>
+  <p>See all <a href="/guides/signs-gutters-need-cleaning">nine signs your gutters need cleaning</a>, or <a href="/free-estimate">get a free on-site proposal</a>; approved work is done the same day or next day.</p>
+</Article>

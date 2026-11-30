@@ -3,6 +3,8 @@ import Base from './Base.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import Close from '../components/Close.astro';
+import Tldr from '../components/Tldr.astro';
+import { moreGuides } from '../data/guides';
 import { site, showPrices } from '../config/site';
 import { articleSchema, breadcrumbSchema, faqSchema } from '../data/schema';
 import { getImage } from 'astro:assets';
@@ -44,7 +46,7 @@ const date = new Date(published).toLocaleDateString('en-US', { month: 'long', da
   <section class="sec">
     <div class="wrap">
       <article class="prose" style="margin:0 auto">
-        <p class="answer">{answer}</p>
+        <Tldr text={answer} />
         <slot />
         {faqs.length > 0 && (
           <>
@@ -56,6 +58,10 @@ const date = new Date(published).toLocaleDateString('en-US', { month: 'long', da
           <p><strong>Want it done this week?</strong> Call or text {site.phone}, or book online. {showPrices ? 'We confirm the price before any work starts.' : 'Free on-site proposal; approve it and we do the work the same day or next day.'}</p>
           <a class="btn btn--sun" href={site.phoneHref} data-track="call" data-where="article"><Icon name="phone" />Call {site.phone}</a>
         </div>
+        <h2>More guides</h2>
+        <ul class="more-guides">
+          {moreGuides(path).map((g) => <li><a href={g.href}>{g.title}</a>: {g.text}</li>)}
+        </ul>
         {sources.length > 0 && (
           <p class="sources">Sources: {sources.map((s, i) => <>{i > 0 && ' · '}<a href={s.url} rel="nofollow noopener" target="_blank">{s.label}</a></>)}</p>
         )}

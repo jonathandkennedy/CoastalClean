@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { site, pricing, range, showPrices, offer } from '../config/site';
 import { areas, gutterPath, solarPath } from '../data/areas';
+import { guides } from '../data/guides';
 // llms.txt: a plain summary for AI assistants and answer engines (https://llmstxt.org).
 export const GET: APIRoute = () => {
   const u = site.url;
@@ -34,10 +35,7 @@ export const GET: APIRoute = () => {
     `- [Book a cleaning](${u}/book)`,
     '',
     '## Guides',
-    `- [Winter gutter checklist for Conejo Valley homes](${u}/guides/winter-gutter-checklist-conejo-valley)`,
-    `- [Why oak trees clog gutters in Thousand Oaks](${u}/guides/oak-trees-and-gutters-thousand-oaks)`,
-    `- [Signs your gutters need cleaning](${u}/guides/signs-gutters-need-cleaning)`,
-    `- [Solar panels, ash and dust in the Conejo Valley](${u}/guides/solar-panels-ash-dust-conejo-valley)`,
+    ...guides.map((g) => `- [${g.title}](${u}${g.href}): ${g.text}`),
     '',
     '## Area pages',
     ...areas.map((a) => showPrices

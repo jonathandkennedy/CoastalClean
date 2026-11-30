@@ -104,6 +104,21 @@ export function articleSchema(opts: { title: string; description: string; path: 
     author: { '@id': BIZ },
     publisher: { '@id': BIZ },
     ...(opts.image ? { image: opts.image } : {}),
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.tldr'] },
+    inLanguage: 'en-US',
+  };
+}
+
+export function webPageSchema(opts: { name: string; path: string; description: string }) {
+  return {
+    '@type': 'WebPage',
+    '@id': `${site.url}${opts.path === '/' ? '/' : opts.path}#webpage`,
+    url: site.url + (opts.path === '/' ? '/' : opts.path),
+    name: opts.name,
+    description: opts.description,
+    isPartOf: { '@id': WEB },
+    about: { '@id': BIZ },
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.tldr'] },
     inLanguage: 'en-US',
   };
 }

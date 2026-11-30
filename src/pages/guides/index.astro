@@ -3,17 +3,9 @@ import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import Close from '../../components/Close.astro';
 import { breadcrumbSchema } from '../../data/schema';
-import { showPrices } from '../../config/site';
-const allGuides = [
-  { href: '/gutter-cleaning-cost-thousand-oaks', title: 'Gutter cleaning cost in Thousand Oaks', text: 'Typical prices by home size and area, and what moves the number.', photo: 'technician-ladder', alt: 'Technician on a ladder against a two-story home' },
-  { href: '/guides/winter-gutter-checklist-conejo-valley', title: 'Winter gutter checklist', text: 'Ten checks before the December-to-March rains, timed to this El Niño winter.', photo: 'storm-overflow', alt: 'Rain overflowing a clogged gutter' },
-  { href: '/guides/oak-trees-and-gutters-thousand-oaks', title: 'Why oak trees clog gutters', text: 'What the city’s oak ordinance means for your roof, and how often to clean under oaks.', photo: 'oak-roof', alt: 'Oak tree over a home’s roof' },
-  { href: '/guides/signs-gutters-need-cleaning', title: 'Signs your gutters need cleaning', text: 'Nine things to look for from the ground before the next storm.', photo: 'gutter-clogged', alt: 'Gutter full of oak leaves' },
-  { href: '/guides/solar-panels-ash-dust-conejo-valley', title: 'Solar panels, ash and dust', text: 'How much output soiling costs, with NREL data, and when to clean.', photo: 'solar-dirty', alt: 'Half-cleaned dusty solar panel' },
-];
-const guides = allGuides.filter((g) => showPrices || !g.href.includes('cost'));
+import { guides } from '../../data/guides';
 ---
-<Base title="Gutter & Solar Guides for Conejo Valley Homes | Coastal Cleanouts" description="Plain guides for Thousand Oaks and Conejo Valley homeowners: gutter cleaning cost, winter prep, oak trees and gutters, and solar panel cleaning after dust and ash." path="/guides" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }])]}>
+<Base title="Gutter & Solar Guides for Conejo Valley Homes | Coastal Cleanouts" description="Guides for Thousand Oaks and Conejo Valley homeowners: El Niño 2026–27 prep, how often to clean gutters, overflowing gutters, downspout drainage, gutter guards, and solar panel cleaning." path="/guides" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }])]}>
   <section class="sec">
     <div class="wrap">
       <div class="sec-head">

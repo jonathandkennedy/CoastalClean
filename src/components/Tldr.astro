@@ -1,0 +1,10 @@
+---
+// TL;DR box: the page's answer in 2–3 sentences, first thing under the hero.
+// Marked as speakable in the page schema so AI assistants and voice search can lift it whole.
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<div class="answer tldr" role="note" aria-label="TL;DR">
+  <strong class="tldr__label">TL;DR</strong>
+  <p>{text}</p>
+</div>

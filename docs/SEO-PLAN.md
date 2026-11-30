@@ -22,6 +22,26 @@ OpenSEO project: "Coastal Cleanouts" (coastal-cleanouts.com).
 
 The site currently publishes no prices. Every page leads with the free on-site proposal and the same-day / next-day guarantee. The trade-off: "gutter cleaning cost" searches (about 9,000 a month nationally) reward pages that show numbers, so the cost questions are still answered, just without figures. Flip `showPrices` in `src/config/site.ts` to publish ranges again.
 
+## Guide content plan (OpenSEO, pulled 2026-12-01)
+
+Written because the keyword has real volume, low difficulty (KD), and a weak first page: old 2015 articles, forums, YouTube and Facebook posts.
+
+| Guide | Target keywords (US monthly searches, KD) |
+|---|---|
+| /guides/el-nino-2026-prepare-home-southern-california | el nino california 18,100 (KD 22); how to prepare for el nino 1,300 (KD 7); el nino 2026 165,000 (KD 45, long shot) |
+| /guides/how-often-should-you-clean-gutters | how often should you clean your gutters 390 (KD 12, $31 CPC); when to clean gutters 390 (KD 0) |
+| /guides/why-gutters-overflow-in-heavy-rain | gutters overflowing 590 (KD 0); gutter overflowing in heavy rain 260 (KD 0) |
+| /guides/how-to-unclog-a-downspout | clogged downspout 390 (KD 0, $15.78 CPC); how to unclog a downspout 260 (KD 0) |
+| /guides/downspout-drainage-hillside-homes | underground downspout drainage 1,000 (KD 0); downspout drainage ideas 880 (KD 0) |
+| /guides/are-gutter-guards-worth-it | are gutter guards worth it 1,000 (KD 0); types of gutter guards 1,000 (KD 9); best gutter guards for pine needles 720 (KD 0); do gutter guards work 590 (KD 1) |
+| /guides/do-solar-panels-need-to-be-cleaned | do solar panels need to be cleaned 720 (KD 16); how often to clean solar panels 320 (KD 14) |
+| /guides/pigeons-under-solar-panels | solar panel bird proofing 1,000 (KD 0, $11.58 CPC); pigeons under solar panels 390 (KD 0, $13.40 CPC) |
+| /guides/how-to-hang-christmas-lights-on-gutters | how to hang christmas lights with gutter guards 720 (KD 0); on gutters 390 (KD 0); seasonal, December |
+
+Every page opens with a **TL;DR** box (marked `speakable` in the schema) so AI assistants and voice search can quote the answer whole.
+
+**Next ideas:** "zone 0 california" (390, KD 14) once the state's ember-resistant zone rules are final; "how to clean gutters from the ground" (1,000, KD 1); a bird-proofing service page if you add mesh installation (CPC $11–13 shows buyers).
+
 ## Built into the site
 
 - `LocalBusiness` + `HomeAndConstructionBusiness` schema on every page (phone, service area, price range, offers, booking action, Instagram `sameAs`), plus `Service`, `FAQPage`, `BreadcrumbList` and `Article` per page.

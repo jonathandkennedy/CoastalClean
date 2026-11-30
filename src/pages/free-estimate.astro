@@ -6,10 +6,11 @@ import Offer from '../components/Offer.astro';
 import Includes from '../components/Includes.astro';
 import Faq from '../components/Faq.astro';
 import Close from '../components/Close.astro';
+import Tldr from '../components/Tldr.astro';
 import { site, offer } from '../config/site';
 import Icon from '../components/Icon.astro';
 import { gutterFaqs } from '../data/faqs';
-import { faqSchema, breadcrumbSchema, serviceSchema } from '../data/schema';
+import { faqSchema, breadcrumbSchema, serviceSchema, webPageSchema } from '../data/schema';
 
 const path = '/free-estimate';
 const title = 'Free Gutter Cleaning Estimate, Thousand Oaks | Coastal Cleanouts';
@@ -24,6 +25,7 @@ const faqs = gutterFaqs('Thousand Oaks').filter((f) => /cost|guarantee|home\?|sa
     serviceSchema({ name: 'Free on-site gutter cleaning estimate in Thousand Oaks', path, description, area: 'Thousand Oaks' }),
     faqSchema(faqs),
     breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Free proposal', path }]),
+    webPageSchema({ name: title, path, description }),
   ]}
 >
   <section class="hero hero--page" aria-labelledby="hero-title">
@@ -44,7 +46,7 @@ const faqs = gutterFaqs('Thousand Oaks').filter((f) => /cost|guarantee|home\?|sa
     <div class="wrap split split--top">
       <div class="stack-m">
         <h2 id="covers-title">What the free proposal covers</h2>
-        <p class="answer">Coastal Cleanouts gives free, no-obligation, on-site proposals for gutter cleaning and solar panel cleaning across Thousand Oaks and the Conejo Valley. We look at the actual gutters, downspouts, roof and access, write up exactly what we will do, and once you approve it we do the work the same day or the next day.</p>
+        <Tldr text="Coastal Cleanouts gives free, no-obligation, on-site proposals for gutter cleaning and solar panel cleaning across Thousand Oaks and the Conejo Valley. We look at the actual gutters, downspouts, roof and access, write up exactly what we will do, and once you approve it we do the work the same day or the next day." />
         <div class="prose">
           <p>A price over the phone is a guess. What really sets the job is on the house:</p>
           <ul>
