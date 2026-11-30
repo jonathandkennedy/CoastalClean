@@ -1,0 +1,45 @@
+---
+import Article from '../../layouts/Article.astro';
+const faqs = [
+  { q: 'Should I hose ash off my solar panels myself?', a: 'Not from the roof. Wet ash can turn caustic and pasty, tap water leaves mineral spots, and climbing a roof with a hose is the riskiest way to do it. Let ash settle, then have panels cleaned with purified water and soft brushes.' },
+  { q: 'How much production does cleaning bring back?', a: 'It depends on how dirty the panels are. Annual soiling losses are typically a few percent, up to about 7% in parts of the U.S. according to NREL, and higher right after ash fall or droppings. Compare your monitoring app before and after.' },
+];
+---
+<Article
+  title="Solar Panel Cleaning After Ash & Dust | Coastal Cleanouts"
+  h1="Solar panels, ash and dust: when to clean in the Conejo Valley"
+  description="How much output dust, pollen and wildfire ash cost Conejo Valley solar panels, when to clean them, and why not to hose them off yourself. With NREL data."
+  path="/guides/solar-panels-ash-dust-conejo-valley"
+  photo="solar-dirty"
+  photoAlt="Solar panel half covered in dust and ash and half cleaned"
+  published="2026-11-30"
+  answer="Most Conejo Valley solar panels should be cleaned once or twice a year: late spring after pollen season and early fall after the dry months. NREL puts annual soiling losses at up to about 7% in parts of the U.S. After nearby wildfire ash fall, clean once the ash settles instead of waiting for rain."
+  faqs={faqs}
+  sources={[
+    { label: 'NREL soiling feature', url: 'https://www.nlr.gov/news/detail/features/2021/scientists-studying-solar-try-solving-a-dusty-problem' },
+    { label: 'NREL cleaning model', url: 'https://www.nrel.gov/docs/fy17osti/67553.pdf' },
+    { label: 'IEA PVPS soiling', url: 'https://iea-pvps.org/key-topics/soiling-losses-impact-on-the-performance-of-photovoltaic-power-plants/' },
+    { label: 'Aurora Solar on soiling', url: 'https://aurorasolar.com/blog/understanding-pv-system-losses-part-3-soiling-snow-system-degradation/' },
+  ]}
+>
+  <h2>Why panels here get dirty</h2>
+  <p>From May through October, Thousand Oaks averages about an inch of rain in total, so panels go roughly six months without a natural rinse. In that time they collect Santa Ana dust (the winds blow from September to May), oak pollen and catkins in spring, bird droppings, and farm dust near Camarillo and Moorpark. After fires like Woolsey and Hill in 2018 or Mountain in 2024, ash settled on roofs across the region.</p>
+
+  <h2>What the research says</h2>
+  <ul>
+    <li>NREL: energy lost to soiling reaches as much as 7% a year in parts of the United States.</li>
+    <li>IEA PVPS: soiling is the most influential factor in PV yield after sunlight itself, costing an estimated 3–5% of production worldwide.</li>
+    <li>NREL data summarized by Aurora Solar: central California systems lose about 4–5%, driven by the long dry season.</li>
+    <li>NREL modeling: at a site where soiling builds to a 1.9% loss over a year, one cleaning holds the average near 1.5%, two near 1.3%.</li>
+  </ul>
+  <p>Those are averages. Droppings, leaf litter and ash shade individual cells, and on string inverters one shaded panel can pull down a whole string, so losses on a visibly dirty array can be much higher than the yearly average.</p>
+
+  <h2>When to clean</h2>
+  <ul>
+    <li><strong>Late spring,</strong> after oak pollen and tassels, ahead of the long sunny months.</li>
+    <li><strong>Early fall,</strong> after summer dust and before Santa Ana season.</li>
+    <li><strong>After ash fall,</strong> once the fire is out and the ash has settled.</li>
+    <li><strong>Every 3–6 months</strong> under trees, near fields, or on well water where rinsing leaves spots.</li>
+  </ul>
+  <p>We clean panels with purified water and soft brushes and can do your gutters on the same visit. <a href="/solar-panel-cleaning-thousand-oaks">See solar panel cleaning</a>.</p>
+</Article>

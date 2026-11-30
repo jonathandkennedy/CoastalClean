@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import Icon from './Icon.astro';
+import { site, nav } from '../config/site';
+const { path } = Astro.props as { path: string };
+---
+<header class="site-header" data-header>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <Image src={logo} alt="" width={116} loading="eager" />
+      <span><b>Coastal Cleanouts</b><small>Gutters &amp; solar · Conejo Valley</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <div class="header-call">
+      <a class="btn btn--sun" href={site.phoneHref} data-track="call" data-where="header">
+        <Icon name="phone" /><span class="hc-full">Call {site.phone}</span><span class="hc-short">Call</span>
+      </a>
+    </div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu>
+      <span class="sr-only">Menu</span><Icon name="menu" />
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-open="false">
+    <a href="/">Home</a>
+    {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    <a href="/book">Book online</a>
+    <a class="btn btn--sun btn--lg" href={site.phoneHref} data-track="call" data-where="menu"><Icon name="phone" />Call {site.phone}</a>
+  </nav>
+</header>

@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Close from '../components/Close.astro';
+import { cities, neighborhoods, gutterPath, solarPath } from '../data/areas';
+import { range } from '../config/site';
+import { breadcrumbSchema } from '../data/schema';
+---
+<Base title="Service Areas: Gutter & Solar Cleaning, Conejo Valley | Coastal Cleanouts" description="Gutter cleaning and solar panel cleaning in Thousand Oaks, Westlake Village, Newbury Park, Agoura Hills, Oak Park, Simi Valley, Moorpark, Camarillo, Calabasas and 8 neighborhoods." path="/service-areas" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Service areas', path: '/service-areas' }])]}>
+  <section class="hero hero--page" aria-labelledby="hero-title">
+    <div class="hero__media"><Photo name="conejo-neighborhood" alt="Thousand Oaks hillside neighborhood under oak canopy with ridgelines behind" sizes="100vw" eager widths={[640, 960, 1280, 1536]} /></div>
+    <div class="wrap" style="grid-template-columns:1fr">
+      <div data-enter>
+        <h1 id="hero-title">Service areas across the Conejo Valley</h1>
+        <p class="lede">Based in Thousand Oaks. Nine cities and communities and eight neighborhoods in eastern Ventura County and the edge of Los Angeles County.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>Cities and communities</h2></div>
+      <div class="area-grid">
+        {cities.map((a) => (
+          <div class="area-card" style="gap:10px">
+            <b>{a.name}</b><span>{a.county} · ZIP {a.zips.slice(0, 3).join(', ')}{a.zips.length > 3 ? '…' : ''}</span>
+            <a href={gutterPath(a.slug)}>Gutter cleaning {range(a.gutterPrice[0], a.gutterPrice[1], true)}</a>
+            <a href={solarPath(a.slug)}>Solar panel cleaning {range(a.solarPrice[0], a.solarPrice[1], true)}</a>
+          </div>
+        ))}
+      </div>
+      <div class="sec-head mt-l"><h2>Neighborhoods</h2></div>
+      <div class="area-grid">
+        {neighborhoods.map((a) => (
+          <div class="area-card" style="gap:10px">
+            <b>{a.name}</b><span>{a.label}</span>
+            <a href={gutterPath(a.slug)}>Gutter cleaning {range(a.gutterPrice[0], a.gutterPrice[1], true)}</a>
+            <a href={solarPath(a.slug)}>Solar panel cleaning {range(a.solarPrice[0], a.solarPrice[1], true)}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Close />
+</Base>

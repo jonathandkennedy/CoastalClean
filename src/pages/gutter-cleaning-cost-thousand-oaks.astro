@@ -1,0 +1,55 @@
+---
+import Article from '../layouts/Article.astro';
+import { pricing, range, site } from '../config/site';
+import { areas, gutterPath } from '../data/areas';
+const faqs = [
+  { q: 'Is gutter cleaning priced per foot or per house?', a: 'Many companies quote per linear foot, roughly $0.70 to $3.50 a foot depending on height and access. We quote one price for the whole house so you know the total before we start.' },
+  { q: 'Are gutter guards worth it under oaks?', a: 'They reduce how often gutters need a full clean-out, but oak tassels, pollen and fine debris still collect on and under many guards. Guarded gutters still need checking and flushing, usually once a year.' },
+  { q: 'Does a second cleaning in spring cost the same?', a: 'Usually less, because there is less built-up debris. Ask about a fall-and-spring plan when you book.' },
+];
+---
+<Article
+  title={`Gutter Cleaning Cost in Thousand Oaks (2026–27 Prices) | Coastal Cleanouts`}
+  h1="Gutter cleaning cost in Thousand Oaks, 2026–27"
+  description={`What gutter cleaning costs in Thousand Oaks and the Conejo Valley: ${range(pricing.gutter[0].low, pricing.gutter[0].high)} small homes, ${range(pricing.gutter[1].low, pricing.gutter[1].high)} typical, ${range(pricing.gutter[2].low, pricing.gutter[2].high, true)} large or steep. What changes the price.`}
+  path="/gutter-cleaning-cost-thousand-oaks"
+  photo="technician-ladder"
+  photoAlt="Gutter technician on a stabilized extension ladder against a two-story stucco home"
+  published="2026-11-30"
+  answer={`Gutter cleaning in Thousand Oaks typically costs ${range(pricing.gutter[1].low, pricing.gutter[1].high)} for a one- or two-story home. Small single-story homes can be ${range(pricing.gutter[0].low, pricing.gutter[0].high)}, and large, steep, tile or hillside homes run ${range(pricing.gutter[2].low, pricing.gutter[2].high, true)}. Height, total gutter length, roof type and oak debris set the price.`}
+  faqs={faqs}
+>
+  <h2>Typical prices by home</h2>
+  <table>
+    <thead><tr><th>Home</th><th>What that usually means</th><th>Typical price</th></tr></thead>
+    <tbody>
+      {pricing.gutter.map((p) => <tr><td>{p.label}</td><td>{p.detail}</td><td>{range(p.low, p.high, p.plus)}</td></tr>)}
+      <tr><td>Solar panels, same visit</td><td>Most 10–30 panel home systems</td><td>{range(pricing.solar.low, pricing.solar.high, true)}</td></tr>
+    </tbody>
+  </table>
+  <p>Every price includes emptying every gutter by hand, clearing roof valleys, flushing each downspout, hauling the debris away and before and after photos.</p>
+
+  <h2>What changes the price</h2>
+  <ul>
+    <li><strong>Height.</strong> Two-story work needs taller ladders, stabilizers and more time. Three stories or a steep pitch moves a home into the top tier.</li>
+    <li><strong>Gutter length.</strong> A sprawling single-story ranch can have more gutter than a compact two-story home.</li>
+    <li><strong>Roof type.</strong> Clay tile has to be walked carefully or worked from ladders, which takes longer than comp shingle.</li>
+    <li><strong>Debris load.</strong> Oaks, sycamores and eucalyptus over the roof mean packed, wet debris. Thousand Oaks protects every oak over two inches across, so this is common here.</li>
+    <li><strong>Access.</strong> Hillside lots, slopes behind the house and tight side yards add time.</li>
+    <li><strong>Gutter guards.</strong> Guards have to be lifted, cleaned under and reset.</li>
+  </ul>
+
+  <h2>Prices by city and neighborhood</h2>
+  <table>
+    <thead><tr><th>Area</th><th>Typical gutter cleaning</th></tr></thead>
+    <tbody>
+      {areas.map((a) => <tr><td><a href={gutterPath(a.slug)}>{a.label}</a></td><td>{range(a.gutterPrice[0], a.gutterPrice[1], true)}</td></tr>)}
+    </tbody>
+  </table>
+
+  <h2>What skipping a cleaning can cost</h2>
+  <p>When gutters overflow, water lands against stucco, fascia boards and the foundation instead of going down the downspouts. Repairs to rotted fascia, stained stucco, eroded slopes or a wet foundation regularly cost far more than years of cleanings. In a winter that NOAA expects to be wetter than normal, the first heavy storm finds every clog.</p>
+
+  <h2>How to get an exact price</h2>
+  <p>Call or text {site.phone} with your address, or <a href="/book">book online</a>. We price from the address and satellite view or a photo you text, and confirm before we start.</p>
+</Article>

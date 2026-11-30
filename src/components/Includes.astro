@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+interface Props { service?: 'gutter' | 'solar' }
+const { service = 'gutter' } = Astro.props;
+const gutter = [
+  ['Every gutter emptied by hand', 'Leaves, acorns, oak tassels, sludge and shingle grit scooped straight into bags.'],
+  ['Roof valleys cleared', 'The debris dams where two roof planes meet are what overflow first in a storm.'],
+  ['Every downspout flushed', 'We run water through each one to the outlet and clear any clog we find.'],
+  ['Hangers, seams and slope checked', 'Loose hangers, leaking seams and sagging runs are noted and shown to you.'],
+  ['Debris bagged and hauled away', 'Driveway, walkways and planters left as clean as we found them.'],
+  ['Before and after photos', 'You see what came out and what we found, whether or not you were home.'],
+];
+const solar = [
+  ['Purified, deionized water', 'Spot-free rinse with no soap or chemicals, so nothing is left on the glass to attract dust.'],
+  ['Soft-bristle brushes only', 'Non-abrasive tools made for panel glass and anti-reflective coatings.'],
+  ['Ash, pollen and droppings removed', 'Including the baked-on film that a garden hose leaves behind.'],
+  ['No walking on panels', 'We work from the roof and from water-fed poles, never on the modules.'],
+  ['Visual check of the array', 'We point out cracked glass, loose wiring or critter nesting if we see it.'],
+  ['Before and after photos', 'So you can compare your production numbers with what was on the glass.'],
+];
+const list = service === 'solar' ? solar : gutter;
+---
+<ul class="checks">
+  {list.map(([b, s]) => <li><Icon name="check" /><div><b>{b}</b><span>{s}</span></div></li>)}
+</ul>

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+---
+<Base title="Page not found | Coastal Cleanouts" description="This page does not exist." path="/404" noindex>
+  <section class="sec">
+    <div class="wrap stack-m" style="max-width:760px">
+      <h1>That page isn’t here.</h1>
+      <p class="lede">The link may be old. Gutter cleaning, solar cleaning and prices are all one tap away.</p>
+      <div class="btn-row">
+        <a class="btn btn--sun btn--lg" href={site.phoneHref} data-track="call" data-where="404"><Icon name="phone" />Call {site.phone}</a>
+        <a class="btn btn--ghost btn--lg" href="/">Go to the home page</a>
+      </div>
+    </div>
+  </section>
+</Base>

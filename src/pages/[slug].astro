@@ -1,0 +1,261 @@
+---
+// Area landing pages: /gutter-cleaning-<area> and /solar-panel-cleaning-<area>
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import Estimator from '../components/Estimator.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Includes from '../components/Includes.astro';
+import Faq from '../components/Faq.astro';
+import Close from '../components/Close.astro';
+import BookingForm from '../components/BookingForm.astro';
+import { site, pricing, range } from '../config/site';
+import { areas, areaBySlug, gutterPath, solarPath, region, neighborhoods, type Area } from '../data/areas';
+import { gutterFaqs, solarFaqs } from '../data/faqs';
+import { faqSchema, serviceSchema, breadcrumbSchema } from '../data/schema';
+
+export function getStaticPaths() {
+  return areas.flatMap((area) => [
+    { params: { slug: `gutter-cleaning-${area.slug}` }, props: { area, service: 'gutter' as const } },
+    { params: { slug: `solar-panel-cleaning-${area.slug}` }, props: { area, service: 'solar' as const } },
+  ]);
+}
+
+const { area, service } = Astro.props as { area: Area; service: 'gutter' | 'solar' };
+const isGutter = service === 'gutter';
+const path = isGutter ? gutterPath(area.slug) : solarPath(area.slug);
+const otherPath = isGutter ? solarPath(area.slug) : gutterPath(area.slug);
+const svcName = isGutter ? 'Gutter cleaning' : 'Solar panel cleaning';
+const [lo, hi] = isGutter ? area.gutterPrice : area.solarPrice;
+const priceText = range(lo, hi, true);
+const place = area.label;
+const isTO = area.slug === 'thousand-oaks';
+const ventura = area.county === 'Ventura County';
+
+const title = `${svcName} ${area.name}, CA | Coastal Cleanouts`;
+const description = isGutter
+  ? `Gutter cleaning in ${place}: gutters emptied by hand, downspouts flushed, debris hauled away, before/after photos. Most homes ${priceText}. Call ${site.phone}.`
+  : `Solar panel cleaning in ${place} with purified water and soft brushes. Removes dust, pollen, droppings and ash. Most homes ${priceText}. Call ${site.phone}.`;
+
+const firstSentence = (t: string) => (t.match(/^.*?[.!?](\s|$)/)?.[0] ?? t).trim();
+const answer = isGutter
+  ? `Gutter cleaning in ${place} costs ${priceText} for most homes. Coastal Cleanouts empties every gutter by hand, clears roof valleys, flushes each downspout, hauls the debris away and texts before and after photos. Book in late fall before the December–March rains, and again in spring if oaks overhang the roof.`
+  : `Solar panel cleaning in ${place} costs ${priceText} for most homes. Coastal Cleanouts washes panels with purified water and soft brushes, with no soap and no walking on the modules, and texts before and after photos. Most arrays here need it once or twice a year: late spring and early fall.`;
+const housing = area.housing ? firstSentence(area.housing) : '';
+const nearby = area.nearby.map((s) => areaBySlug[s]).filter(Boolean);
+const localFaq = {
+  q: `Do you serve all of ${area.name}?`,
+  a: `Yes. We work across ${area.name}${area.zips.length ? ` (ZIP ${area.zips.join(', ')})` : ''}${area.landmarks.length ? `, from around ${area.landmarks.slice(0, 2).join(' to ')}` : ''}${nearby.length ? `, and in nearby ${nearby.map((n) => n.name).join(', ')}` : ''}. Call or text ${site.phone} with your street and we’ll confirm a day.`,
+};
+const faqs = [...(isGutter ? gutterFaqs(area.name, area.gutterPrice) : solarFaqs(area.name, area.solarPrice)), localFaq];
+
+const photo = isGutter ? area.photo : 'solar-cleaning';
+const photoAlt = isGutter
+  ? `Gutter cleaning on a home in ${area.name}, California`
+  : `Technician cleaning rooftop solar panels in ${area.name}, California, with a water-fed soft brush`;
+
+const crumbs = [
+  { name: 'Home', path: '/' },
+  ...(isTO ? [] : [{ name: 'Service areas', path: '/service-areas' }]),
+  { name: `${svcName} ${area.name}`, path },
+];
+const soiling = region.solarSoilingResearch;
+---
+<Base
+  title={title}
+  description={description}
+  path={path}
+  schema={[
+    serviceSchema({ name: `${svcName} in ${area.name}`, path, description, area: area.name, low: lo, high: hi }),
+    faqSchema(faqs),
+    breadcrumbSchema(crumbs),
+  ]}
+>
+  <section class="hero hero--page" aria-labelledby="hero-title">
+    <div class="hero__media"><Photo name={photo} alt={photoAlt} sizes="100vw" eager widths={[640, 960, 1280, 1536]} /></div>
+    <div class="wrap">
+      <div data-enter>
+        <ol class="crumbs" aria-label="Breadcrumb">
+          {crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+        </ol>
+        <h1 id="hero-title">{svcName} in {place}</h1>
+        <p class="lede">{isGutter ? area.angle : area.solarAngle} Most homes pay {priceText}.</p>
+        <div class="btn-row" data-hide-callbar>
+          <a class="btn btn--sun btn--lg" href={site.phoneHref} data-track="call" data-where="hero"><Icon name="phone" />Call {site.phone}</a>
+          <a class="btn btn--light btn--lg" href={`/book?service=${service}&area=${encodeURIComponent(place)}`}><Icon name="calendar" />Book online</a>
+        </div>
+      </div>
+      <Estimator id="hero-est" service={service} area={place} />
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="local-title">
+    <div class="wrap split split--top">
+      <div class="stack-m">
+        <h2 id="local-title">{isGutter ? `What fills gutters in ${area.name}` : `What dims solar panels in ${area.name}`}</h2>
+        <p class="answer">{answer}</p>
+        <div class="prose">
+          {isGutter ? (
+            <>
+              {area.gutterNotes && <p>{area.gutterNotes}</p>}
+              {housing && <p>{housing}</p>}
+              {area.trees && <p>{area.trees}</p>}
+              {area.terrain && <p>{area.terrain}</p>}
+            </>
+          ) : (
+            <>
+              {area.solarNotes && <p>{area.solarNotes}</p>}
+              <p>{region.rainfall.dryStretch.replace(/\s*\(derived[^)]*\)/, '')} That is why a mid-year cleaning matters more here than in wetter climates.</p>
+              {area.terrain && <p>{area.terrain}</p>}
+            </>
+          )}
+        </div>
+        <dl class="facts">
+          {area.zips.length > 0 && <div><dt>ZIP codes</dt><dd>{area.zips.join(', ')}</dd></div>}
+          <div><dt>County</dt><dd>{area.county}</dd></div>
+          <div><dt>Typical {isGutter ? 'gutter' : 'solar'} price</dt><dd>{priceText}</dd></div>
+          {area.landmarks.length > 0 && <div><dt>Near</dt><dd>{area.landmarks.slice(0, 3).join(', ')}</dd></div>}
+        </dl>
+      </div>
+      <div class="sticky-col">
+        {isGutter ? <BeforeAfter tall /> : <div class="frame frame--tall"><Photo name="solar-dirty" alt="Solar panel half covered in dust, pollen and ash and half cleaned" sizes="(max-width: 900px) 100vw, 45vw" /></div>}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--navy" aria-labelledby="inc-title">
+    <div class="wrap split split--top">
+      <div class="stack-m">
+        <h2 id="inc-title">{isGutter ? 'Every gutter cleaning includes' : 'Every solar cleaning includes'}</h2>
+        <p class="lede">{isGutter ? `The same full service on every ${area.name} home, with the price confirmed before we climb.` : `Panel-safe methods, the same on every ${area.name} roof, with the price confirmed before we start.`}</p>
+        <div class="frame frame--wide">
+          <Photo name={isGutter ? 'downspout-flush' : 'solar-cleaning'} alt={isGutter ? 'Downspout being flushed with a hose, water running clear at the outlet' : 'Solar panels being rinsed with purified water and a soft brush'} sizes="(max-width: 900px) 100vw, 45vw" />
+        </div>
+      </div>
+      <Includes service={service} />
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="price-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <h2 id="price-title">{svcName} prices in {area.name}</h2>
+        <p class="lede">
+          Most {area.name} homes pay <strong>{priceText}</strong>.
+          {isGutter
+            ? ' Height, total gutter length, roof pitch and tile, and how much oak and leaf debris is up there move the number.'
+            : ' The number of panels, roof height and pitch, and how heavy the dust, pollen or ash is move the number.'}
+          {' '}<a href="/gutter-cleaning-cost-thousand-oaks">How we price</a>.
+        </p>
+      </div>
+      {isGutter ? (
+        <div class="prices">
+          {pricing.gutter.map((p, i) => (
+            <div class={`price${i === 1 ? ' price--feature' : ''}`}>
+              <h3>{p.label}</h3>
+              <div class="price__num">{range(p.low, p.high, p.plus)}</div>
+              <p>{p.detail}</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="prices">
+          <div class="price"><h3>Up to 15 panels</h3><div class="price__num">$150–$200</div><p>Typical single-story or small array</p></div>
+          <div class="price price--feature"><h3>16–30 panels</h3><div class="price__num">$200–$260</div><p>Most Conejo Valley home systems</p></div>
+          <div class="price"><h3>31 panels or more</h3><div class="price__num">$260–$300+</div><p>Large arrays, steep or multi-level roofs</p></div>
+        </div>
+      )}
+      <ul class="price-notes">
+        <li><Icon name="checkCircle" />Price confirmed before work starts</li>
+        <li><Icon name="truck" />{pricing.bundleNote}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--paper" aria-labelledby="season-title">
+    <div class="wrap split">
+      <div class="frame frame--tall">
+        <Photo name={isGutter ? 'storm-overflow' : 'conejo-neighborhood'} alt={isGutter ? 'Rain overflowing a clogged gutter onto a stucco wall' : 'Hillside Conejo Valley homes with rooftop solar under oak canopy'} sizes="(max-width: 900px) 100vw, 45vw" />
+      </div>
+      <div class="stack-m">
+        <h2 id="season-title">{isGutter ? `Rain and fire season in ${area.name}` : `Dust, ash and output in ${area.name}`}</h2>
+        <div class="prose">
+          {isGutter ? (
+            <>
+              <p>Thousand Oaks averages about 17 inches of rain a year, and roughly 79% of it falls from December through March. For this winter, NOAA’s Climate Prediction Center has an El Niño advisory in effect and puts the chance of above-normal December–February rain in Southern California above 60%. NOAA calls these probabilities; clear gutters cover you either way.</p>
+              {area.fireHistory && <p>{area.fireHistory}</p>}
+              <p>{ventura
+                ? 'Ventura County Fire Department’s defensible-space guideline asks residents to remove dead or dry leaves and pine needles from roofs and rain gutters, and to keep three feet of clear space under any tree that overhangs the roof.'
+                : 'Fire agencies across the Santa Monica Mountains ask residents to keep roofs and rain gutters clear of dry leaves and needles, which can catch wind-blown embers.'}</p>
+            </>
+          ) : (
+            <>
+              <p>NREL researchers put the energy lost to soiling at up to about 7% a year in parts of the U.S., and NREL data summarized by Aurora Solar puts central California systems at about 4–5%, driven by the long rainless season. A single cleaning a year cuts the average loss noticeably, and losses run higher right after ash fall or heavy pollen.</p>
+              {area.fireHistory && <p>{area.fireHistory}</p>}
+              <p>After a nearby fire, have panels cleaned once the ash has settled rather than waiting for rain: wet ash dries into a film that rain alone does not lift.</p>
+            </>
+          )}
+        </div>
+        <a class="link-arrow" href={otherPath}>{isGutter ? `Add solar panel cleaning in ${area.name}` : `Add gutter cleaning in ${area.name}`}<Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  {isTO && (
+    <section class="sec sec--sand2" aria-labelledby="hoods-title">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="hoods-title">Thousand Oaks neighborhoods we serve</h2><p class="lede">Every corner of the city and the communities around it, each with its own page.</p></div>
+        <div class="area-grid">
+          {neighborhoods.map((n) => (
+            <a class="area-card" href={isGutter ? gutterPath(n.slug) : solarPath(n.slug)}>
+              <b>{n.name}</b><span>{n.zips.join(', ')}</span><em>{svcName} {isGutter ? n.gutterPrice.join('–').replace(/(\d+)/g, '$$$1') : n.solarPrice.join('–').replace(/(\d+)/g, '$$$1')}</em>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="sec" aria-labelledby="faq-title">
+    <div class="wrap split split--top">
+      <div class="sec-head sticky-col">
+        <h2 id="faq-title">{svcName} questions from {area.name}</h2>
+        <p class="lede">Answers on price, timing and method. Anything else, text {site.phone}.</p>
+      </div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  {nearby.length > 0 && (
+    <section class="sec sec--tight sec--sand2" aria-labelledby="near-title">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom:28px"><h2 id="near-title" style="font-size:clamp(1.8rem,3vw,2.6rem)">{svcName} near {area.name}</h2></div>
+        <div class="area-grid">
+          {nearby.map((n) => (
+            <a class="area-card" href={isGutter ? gutterPath(n.slug) : solarPath(n.slug)}>
+              <b>{n.name}</b><span>{n.label}</span><em>From ${(isGutter ? n.gutterPrice : n.solarPrice)[0]}</em>
+            </a>
+          ))}
+          <a class="area-card" href="/service-areas"><b>All service areas</b><span>17 cities and neighborhoods</span><em>See the list</em></a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="sec sec--paper" id="book" aria-labelledby="book-title">
+    <div class="wrap book">
+      <div class="book__call">
+        <h2 id="book-title">Book {svcName.toLowerCase()} in {area.name}</h2>
+        <p class="lede">Send the form and we’ll text to confirm a day and time. Or call and book in one conversation.</p>
+        <a class="big-phone" href={site.phoneHref} data-track="call" data-where="book-section">{site.phone}</a>
+        <p class="sources">Sources for local facts on this page: {area.sources.slice(0, 4).map((s, i) => <>{i > 0 && ' · '}<a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a></>)}{isGutter ? <> · <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" rel="nofollow noopener" target="_blank">NOAA CPC</a></> : <> · <a href="https://www.nrel.gov/docs/fy17osti/67553.pdf" rel="nofollow noopener" target="_blank">NREL</a></>}</p>
+      </div>
+      <BookingForm area={place} service={service} />
+    </div>
+  </section>
+
+  <Close
+    heading={isGutter ? `Gutters cleared in ${area.name} before the next storm.` : `Solar panels in ${area.name} cleaned before the dust settles in.`}
+    text={`Call or text ${site.phone} for a price today. We confirm the price before any work starts.`}
+  />
+</Base>

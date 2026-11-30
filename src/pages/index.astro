@@ -1,0 +1,188 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import Estimator from '../components/Estimator.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Includes from '../components/Includes.astro';
+import Faq from '../components/Faq.astro';
+import Close from '../components/Close.astro';
+import BookingForm from '../components/BookingForm.astro';
+import { site, pricing, range } from '../config/site';
+import { areas, gutterPath } from '../data/areas';
+import { gutterFaqs } from '../data/faqs';
+import { faqSchema, serviceSchema } from '../data/schema';
+
+const faqs = gutterFaqs('Thousand Oaks');
+const title = 'Coastal Cleanouts | Gutter & Solar Cleaning, Thousand Oaks';
+const description =
+  'Gutter cleaning and downspout flushing for Thousand Oaks, Westlake Village, Newbury Park, Agoura Hills, Simi Valley and Camarillo homes. Most homes $120–$220. Solar panel cleaning too. Call 805-719-1110.';
+---
+<Base
+  title={title}
+  description={description}
+  path="/"
+  schema={[
+    serviceSchema({ name: 'Gutter cleaning in Thousand Oaks and the Conejo Valley', path: '/', description, area: 'Thousand Oaks', low: pricing.gutter[0].low, high: pricing.gutter[2].high }),
+    faqSchema(faqs),
+  ]}
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__media"><Photo name="hero-gutter" alt="Technician in a safety harness scooping wet oak leaves out of a gutter on a two-story Thousand Oaks home at sunset" sizes="100vw" eager widths={[640, 960, 1280, 1536]} /></div>
+    <div class="wrap">
+      <div data-enter>
+        <h1 id="hero-title">Gutter cleaning in Thousand Oaks and the Conejo Valley</h1>
+        <p class="lede">We empty every gutter by hand, flush each downspout, haul the debris away and text you before and after photos. Most homes pay {range(pricing.gutter[1].low, pricing.gutter[1].high)}.</p>
+        <div class="btn-row" data-hide-callbar>
+          <a class="btn btn--sun btn--lg" href={site.phoneHref} data-track="call" data-where="hero"><Icon name="phone" />Call {site.phone}</a>
+          <a class="btn btn--light btn--lg" href="/book"><Icon name="calendar" />Book online</a>
+        </div>
+        <ul class="hero__facts">
+          <li><Icon name="home" />One-, two- and three-story homes</li>
+          <li><Icon name="solar" />Solar panel cleaning on the same visit</li>
+          <li><Icon name="pin" />Westlake Village to Camarillo</li>
+        </ul>
+      </div>
+      <Estimator id="hero-est" />
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="inc-title">
+    <div class="wrap split split--top">
+      <div class="sticky-col">
+        <BeforeAfter tall />
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:28px">
+          <h2 id="inc-title">What every gutter cleaning includes</h2>
+          <p class="lede">One price for the whole house, confirmed before we start, and photos of the work whether or not you were home.</p>
+        </div>
+        <Includes />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--paper" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <h2 id="why-title">Why Conejo Valley gutters clog faster</h2>
+        <p class="lede">Thousand Oaks protects its oak trees, so canopy stays over the roofs, and the valley gets most of a year’s rain in four months.</p>
+      </div>
+      <div class="split split--top">
+        <div class="photo-pair">
+          <div class="frame frame--zoom"><Photo name="oak-roof" alt="Coast live oak limbs spreading over the roof and gutters of a two-story stucco home" sizes="(max-width: 900px) 60vw, 30vw" /></div>
+          <div class="frame frame--zoom"><Photo name="storm-overflow" alt="Winter rain pouring over a clogged gutter and splashing against a stucco wall and foundation" sizes="(max-width: 900px) 40vw, 20vw" /></div>
+        </div>
+        <div class="reasons" style="grid-template-columns:1fr">
+          <div class="reason">
+            <h3>50,000 or more protected oaks</h3>
+            <p>Thousand Oaks protects every oak over two inches across, so canopy stays over the roof. Coast live oaks drop leaves, acorns and tassels all year, with a heavy flush in spring.</p>
+          </div>
+          <div class="reason">
+            <h3>Most of the rain arrives at once</h3>
+            <p>Thousand Oaks averages about 17 inches a year, and roughly 79% of it falls from December through March. Six dry months of debris meet the first big storm.</p>
+          </div>
+          <div class="reason">
+            <h3>A wet winter is forecast</h3>
+            <p>NOAA has an El Niño advisory in effect and puts the odds of above-normal December–February rain in Southern California above 60%. NOAA calls these probabilities; clear gutters cover you either way.</p>
+          </div>
+          <div class="reason">
+            <h3>Dry leaves catch embers</h3>
+            <p>Ventura County Fire asks residents to keep roofs and rain gutters clear of dry leaves and needles. Santa Ana winds blow from September to May.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="prices" aria-labelledby="price-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <h2 id="price-title">Gutter cleaning prices</h2>
+        <p class="lede">Typical prices for the whole house, downspouts and haul-away included. We confirm your exact price before we start. <a href="/gutter-cleaning-cost-thousand-oaks">See what sets the price</a>.</p>
+      </div>
+      <div class="prices">
+        {pricing.gutter.map((p, i) => (
+          <div class={`price${i === 1 ? ' price--feature' : ''}`}>
+            <h3>{p.label}</h3>
+            <div class="price__num">{range(p.low, p.high, p.plus)}</div>
+            <p>{p.detail}</p>
+          </div>
+        ))}
+      </div>
+      <ul class="price-notes">
+        <li><Icon name="checkCircle" />Price confirmed before work starts</li>
+        <li><Icon name="solar" />Solar panels {range(pricing.solar.low, pricing.solar.high, pricing.solar.plus)}</li>
+        <li><Icon name="truck" />Gutters and solar together: one trip charge</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--navy" aria-labelledby="solar-title">
+    <div class="wrap split split--wide-media">
+      <a class="frame frame--wide" href="/solar-panel-cleaning-thousand-oaks" aria-label="Solar panel cleaning in Thousand Oaks">
+        <Photo name="solar-cleaning" alt="Technician cleaning rooftop solar panels on a tile roof with a water-fed soft brush" sizes="(max-width: 900px) 100vw, 55vw" />
+      </a>
+      <div class="stack-m">
+        <h2 id="solar-title">Solar panel cleaning, same visit</h2>
+        <p class="lede">From May to October the valley gets about an inch of rain in total. Dust, oak pollen, droppings and fire ash bake onto the glass, and NREL puts yearly soiling losses at up to 7% in parts of the U.S.</p>
+        <p class="lede">We wash panels with purified water and soft brushes, never walk on them, and send before and after photos. Most homes pay {range(pricing.solar.low, pricing.solar.high, true)}.</p>
+        <div class="btn-row">
+          <a class="btn btn--sun" href="/book?service=solar"><Icon name="calendar" />Book a solar cleaning</a>
+          <a class="link-arrow" style="color:#fff" href="/solar-panel-cleaning-thousand-oaks">See solar cleaning<Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-title">Booking takes one call</h2>
+        <p class="lede">Most jobs finish in under two hours, and you don’t need to be home.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><h3>Call, text or book online</h3><p>Tell us the city, the home’s height and whether trees hang over the roof.</p></li>
+        <li class="step"><h3>Get a confirmed price</h3><p>From your address and a satellite view, or a photo you text us. No surprises on the day.</p></li>
+        <li class="step"><h3>We clean and flush</h3><p>Gutters, valleys and downspouts done, debris bagged and hauled away.</p></li>
+        <li class="step"><h3>Photos in your texts</h3><p>Before and after pictures of every side, plus anything we noticed that needs a repair.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--sand2" aria-labelledby="areas-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--split">
+        <h2 id="areas-title">Service areas across the Conejo Valley</h2>
+        <p class="lede">Based in Thousand Oaks, working across eastern Ventura County and the edge of Los Angeles County. <a href="/service-areas">See every area we serve</a>.</p>
+      </div>
+      <ul class="areas-type">
+        {areas.map((a) => <li><a href={gutterPath(a.slug)}>{a.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-title">
+    <div class="wrap split split--top">
+      <div class="sec-head" style="position:sticky;top:calc(var(--header-h) + 32px)">
+        <h2 id="faq-title">Gutter cleaning questions</h2>
+        <p class="lede">Straight answers on price, timing and what we do. Something else? Text {site.phone}.</p>
+      </div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <section class="sec sec--paper" id="book" aria-labelledby="book-title">
+    <div class="wrap book">
+      <div class="book__call">
+        <h2 id="book-title">Book a gutter cleaning</h2>
+        <p class="lede">Send the form and we’ll text to confirm a day and time. Or call now and book in one conversation.</p>
+        <a class="big-phone" href={site.phoneHref} data-track="call" data-where="book-section">{site.phone}</a>
+        <div class="frame frame--wide"><Photo name="debris-bag" alt="Bags of oak leaves and roof debris removed from a home's gutters, ready to haul away" sizes="(max-width: 960px) 100vw, 40vw" /></div>
+      </div>
+      <BookingForm />
+    </div>
+  </section>
+
+  <Close />
+</Base>

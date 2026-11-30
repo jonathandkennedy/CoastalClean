@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+import { estimate } from '../data/estimate';
+interface Props { service?: 'gutter' | 'solar'; area?: string; headingLevel?: 'h2' | 'h3'; id?: string }
+const { service = 'gutter', area = '', headingLevel = 'h2', id = 'est' } = Astro.props;
+const H = headingLevel;
+---
+<form class="panel est" data-estimator={JSON.stringify(estimate)} data-area={area} action="/book" method="get" aria-labelledby={`${id}-title`}>
+  <H class="est__title" id={`${id}-title`}>Price your cleaning</H>
+  <p class="muted">Three taps for a typical price{area ? ` in ${area}` : ''}. We confirm the exact number before any work starts.</p>
+  <fieldset>
+    <legend>Service</legend>
+    <div class="seg">
+      <label><input type="radio" name="service" value="gutter" checked={service === 'gutter'} /><span>Gutters</span></label>
+      <label><input type="radio" name="service" value="solar" checked={service === 'solar'} /><span>Solar panels</span></label>
+      <label><input type="radio" name="service" value="both" /><span>Both</span></label>
+    </div>
+  </fieldset>
+  <fieldset data-show="gutter">
+    <legend>Home height</legend>
+    <div class="seg">
+      <label><input type="radio" name="stories" value="1" /><span>1 story</span></label>
+      <label><input type="radio" name="stories" value="2" checked /><span>2 stories</span></label>
+      <label><input type="radio" name="stories" value="3" /><span>3+ or steep</span></label>
+    </div>
+  </fieldset>
+  <fieldset data-show="gutter">
+    <legend>Trees over the roof</legend>
+    <div class="seg seg--2">
+      <label><input type="radio" name="trees" value="light" /><span>A few or none</span></label>
+      <label><input type="radio" name="trees" value="heavy" checked /><span>Oaks overhead</span></label>
+    </div>
+  </fieldset>
+  <fieldset data-show="solar" hidden={service !== 'solar'}>
+    <legend>Number of panels</legend>
+    <div class="seg">
+      <label><input type="radio" name="panels" value="s" /><span>Up to 15</span></label>
+      <label><input type="radio" name="panels" value="m" checked /><span>16–30</span></label>
+      <label><input type="radio" name="panels" value="l" /><span>31+</span></label>
+    </div>
+  </fieldset>
+  <div class="est__out" aria-live="polite">
+    <span class="est__note" data-est-label>Typical price</span>
+    <output class="est__price" data-est-price>$180–$260</output>
+    <span class="est__note" data-est-detail>Gutters cleared, downspouts flushed, debris hauled away.</span>
+  </div>
+  <input type="hidden" name="area" value={area} />
+  <div class="btn-row">
+    <button class="btn btn--sun btn--lg" type="submit"><Icon name="calendar" />Book this cleaning</button>
+    <a class="btn btn--ghost" href={site.phoneHref} data-track="call" data-where="estimator"><Icon name="phone" />Call for an exact price</a>
+  </div>
+</form>

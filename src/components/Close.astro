@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+interface Props { heading?: string; text?: string }
+const {
+  heading = 'Gutters cleared before the next storm.',
+  text = 'Call or text for a price today. Most Conejo Valley cleanings are booked within a few days, and we confirm the price before any work starts.',
+} = Astro.props;
+---
+<section class="close" aria-labelledby="close-title">
+  <div class="wrap">
+    <div>
+      <h2 id="close-title">{heading}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--ink btn--lg" href={site.phoneHref} data-track="call" data-where="close"><Icon name="phone" />Call {site.phone}</a>
+      <a class="btn btn--ghost btn--lg" href="/book"><Icon name="calendar" />Book online</a>
+    </div>
+  </div>
+</section>

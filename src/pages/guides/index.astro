@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Close from '../../components/Close.astro';
+import { breadcrumbSchema } from '../../data/schema';
+const guides = [
+  { href: '/gutter-cleaning-cost-thousand-oaks', title: 'Gutter cleaning cost in Thousand Oaks', text: 'Typical prices by home size and area, and what moves the number.', photo: 'technician-ladder', alt: 'Technician on a ladder against a two-story home' },
+  { href: '/guides/winter-gutter-checklist-conejo-valley', title: 'Winter gutter checklist', text: 'Ten checks before the December-to-March rains, timed to this El Niño winter.', photo: 'storm-overflow', alt: 'Rain overflowing a clogged gutter' },
+  { href: '/guides/oak-trees-and-gutters-thousand-oaks', title: 'Why oak trees clog gutters', text: 'What the city’s oak ordinance means for your roof, and how often to clean under oaks.', photo: 'oak-roof', alt: 'Oak tree over a home’s roof' },
+  { href: '/guides/signs-gutters-need-cleaning', title: 'Signs your gutters need cleaning', text: 'Nine things to look for from the ground before the next storm.', photo: 'gutter-clogged', alt: 'Gutter full of oak leaves' },
+  { href: '/guides/solar-panels-ash-dust-conejo-valley', title: 'Solar panels, ash and dust', text: 'How much output soiling costs, with NREL data, and when to clean.', photo: 'solar-dirty', alt: 'Half-cleaned dusty solar panel' },
+];
+---
+<Base title="Gutter & Solar Guides for Conejo Valley Homes | Coastal Cleanouts" description="Plain guides for Thousand Oaks and Conejo Valley homeowners: gutter cleaning cost, winter prep, oak trees and gutters, and solar panel cleaning after dust and ash." path="/guides" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }])]}>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h1 style="font-size:clamp(2.4rem,5vw,4.4rem)">Guides for Conejo Valley homeowners</h1>
+        <p class="lede">Prices, timing and the local reasons gutters and panels get dirty, with sources.</p>
+      </div>
+      <div class="guide-list">
+        {guides.map((g, i) => (
+          <a class="guide-card" href={g.href}>
+            <div class="frame"><Photo name={g.photo} alt={g.alt} sizes="(max-width: 760px) 100vw, 50vw" eager={i < 2} /></div>
+            <div class="body"><h2 style="font-size:1.5rem">{g.title}</h2><p>{g.text}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Close />
+</Base>

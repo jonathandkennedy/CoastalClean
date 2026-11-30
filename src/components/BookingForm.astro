@@ -1,0 +1,97 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+import { areas } from '../data/areas';
+interface Props { area?: string; service?: 'gutter' | 'solar' | 'both'; id?: string }
+const { area = '', service = 'gutter', id = 'book' } = Astro.props;
+const action = site.formspreeId ? `https://formspree.io/f/${site.formspreeId}` : '';
+---
+<form
+  class="booking"
+  data-booking
+  data-sms={site.smsHref}
+  method="post"
+  action={action || undefined}
+  novalidate
+  aria-labelledby={`${id}-form-title`}
+>
+  <h3 class="sr-only" id={`${id}-form-title`}>Booking request</h3>
+  <input type="hidden" name="_subject" value="New cleaning request from coastal-cleanouts.com" />
+  <input type="hidden" name="page" value={Astro.url.pathname} />
+  <div class="hp" aria-hidden="true">
+    <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <div class="form">
+    <div class="field">
+      <label for={`${id}-name`}>Your name</label>
+      <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+      <p class="err" data-err="name"></p>
+    </div>
+    <div class="field">
+      <label for={`${id}-phone`}>Mobile number <span class="hint">for the confirmation text</span></label>
+      <input id={`${id}-phone`} name="phone" type="tel" inputmode="tel" autocomplete="tel" required />
+      <p class="err" data-err="phone"></p>
+    </div>
+    <div class="field">
+      <label for={`${id}-area`}>City or neighborhood</label>
+      <select id={`${id}-area`} name="area" required>
+        <option value="">Choose one</option>
+        {areas.map((a) => <option value={a.label} selected={a.label === area || a.name === area}>{a.label}</option>)}
+        <option value="Other">Somewhere else nearby</option>
+      </select>
+      <p class="err" data-err="area"></p>
+    </div>
+    <div class="field">
+      <label for={`${id}-street`}>Street address <span class="hint">optional</span></label>
+      <input id={`${id}-street`} name="street" type="text" autocomplete="street-address" />
+    </div>
+    <fieldset class="field full" style="border:0;padding:0;margin:0">
+      <legend>Service</legend>
+      <div class="seg">
+        <label><input type="radio" name="service" value="Gutter cleaning" checked={service === 'gutter'} /><span>Gutter cleaning</span></label>
+        <label><input type="radio" name="service" value="Solar panel cleaning" checked={service === 'solar'} /><span>Solar panels</span></label>
+        <label><input type="radio" name="service" value="Gutters + solar" checked={service === 'both'} /><span>Both</span></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for={`${id}-stories`}>Home height</label>
+      <select id={`${id}-stories`} name="stories">
+        <option value="1 story">1 story</option>
+        <option value="2 stories" selected>2 stories</option>
+        <option value="3+ stories or steep roof">3+ stories or steep roof</option>
+        <option value="Not sure">Not sure</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for={`${id}-date`}>Preferred day</label>
+      <input id={`${id}-date`} name="date" type="date" data-min-today />
+    </div>
+    <div class="field full">
+      <label for={`${id}-time`}>Preferred time</label>
+      <select id={`${id}-time`} name="time">
+        <option value="Morning (8–12)">Morning, 8–12</option>
+        <option value="Afternoon (12–4)">Afternoon, 12–4</option>
+        <option value="Any time">Any time works</option>
+      </select>
+    </div>
+    <div class="field full">
+      <label for={`${id}-notes`}>Anything we should know <span class="hint">optional: gate code, dog, tile roof, gutter guards</span></label>
+      <textarea id={`${id}-notes`} name="notes" rows="3"></textarea>
+    </div>
+    <input type="hidden" name="estimate" value="" data-estimate-field />
+    <div class="form__foot full">
+      <button class="btn btn--sun btn--lg btn--block" type="submit" data-submit><Icon name="calendar" />Send my booking request</button>
+      <p class="form__status" role="status" aria-live="polite" data-status></p>
+      <p class="form__small">We text or call to confirm your time, usually the same day. Prefer to talk now? <a href={site.phoneHref} data-track="call" data-where="form">Call {site.phone}</a>.</p>
+    </div>
+  </div>
+  <div class="form-done" tabindex="-1" data-done>
+    <Icon name="checkCircle" class="done-icon" />
+    <h3>Your booking request is in.</h3>
+    <p>We’ll text you at the number you gave to confirm a day and time. If it’s urgent, call <a href={site.phoneHref} data-track="call" data-where="form-done">{site.phone}</a>.</p>
+  </div>
+</form>
+<style>
+  .booking { position: relative; }
+  .done-icon { width: 48px; height: 48px; color: var(--ok); }
+</style>

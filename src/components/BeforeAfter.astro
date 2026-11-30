@@ -1,0 +1,20 @@
+---
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import before from '../assets/photos/gutter-clogged.jpg';
+import after from '../assets/photos/gutter-after.jpg';
+const { tall = false } = Astro.props as { tall?: boolean };
+const sizes = [640, 1000, 1400];
+const opts = (src: ImageMetadata) => Promise.all(sizes.map((w) => getImage({ src, width: w, format: 'webp', quality: 72 })));
+const [b, a] = await Promise.all([opts(before), opts(after)]);
+const srcset = (imgs: { src: string }[]) => imgs.map((im, i) => `${im.src} ${sizes[i]}w`).join(', ');
+const sz = '(max-width: 900px) 100vw, 50vw';
+---
+<div class={`ba${tall ? ' ba--tall' : ''}`} data-ba>
+  <img src={b[1].src} srcset={srcset(b)} sizes={sz} alt="Gutter packed with wet oak leaves, twigs and sludge before cleaning" loading="lazy" decoding="async" width="1536" height="1024" />
+  <img class="ba__after" src={a[1].src} srcset={srcset(a)} sizes={sz} alt="The same gutter after cleaning, empty and draining" loading="lazy" decoding="async" width="1536" height="1024" />
+  <span class="ba__tag ba__tag--l">Before</span>
+  <span class="ba__tag ba__tag--r">After</span>
+  <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the gutter before and after cleaning" />
+  <div class="ba__handle"><span class="ba__knob"><Icon name="slide" /></span></div>
+</div>

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import BookingForm from '../components/BookingForm.astro';
+import Estimator from '../components/Estimator.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+import { breadcrumbSchema } from '../data/schema';
+---
+<Base title={`Book Gutter or Solar Panel Cleaning | Coastal Cleanouts | ${site.phone}`} description={`Book gutter cleaning or solar panel cleaning in Thousand Oaks and the Conejo Valley. Send the form and we text to confirm, or call ${site.phone}.`} path="/book" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Book', path: '/book' }])]}>
+  <section class="sec sec--paper">
+    <div class="wrap book">
+      <div class="book__call">
+        <h1 style="font-size:clamp(2.4rem,5vw,4.2rem)">Book a gutter or solar cleaning</h1>
+        <p class="lede">Send the form and we’ll text to confirm a day, a time and your price. Fastest of all: call.</p>
+        <a class="big-phone" href={site.phoneHref} data-track="call" data-where="book-page">{site.phone}</a>
+        <ul class="checks">
+          <li><Icon name="checkCircle" /><div><b>Price confirmed first</b><span>From your address, a satellite view or a photo you text us.</span></div></li>
+          <li><Icon name="clock" /><div><b>Morning or afternoon windows</b><span>We text when we’re on the way.</span></div></li>
+          <li><Icon name="camera" /><div><b>Photos when we finish</b><span>You don’t need to be home.</span></div></li>
+        </ul>
+      </div>
+      <div class="panel"><BookingForm id="bookpage" /></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap" style="max-width:640px">
+      <Estimator id="book-est" />
+    </div>
+  </section>
+</Base>

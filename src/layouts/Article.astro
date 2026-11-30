@@ -1,0 +1,66 @@
+---
+import Base from './Base.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import Close from '../components/Close.astro';
+import { site } from '../config/site';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../data/schema';
+import { getImage } from 'astro:assets';
+interface Props {
+  title: string; h1: string; description: string; path: string; photo: string; photoAlt: string;
+  answer: string; published: string; faqs?: { q: string; a: string }[]; sources?: { label: string; url: string }[];
+}
+const { title, h1, description, path, photo, photoAlt, answer, published, faqs = [], sources = [] } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
+const img = all[`../assets/photos/${photo}.jpg`].default;
+const og = await getImage({ src: img, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }, { name: h1, path }];
+const date = new Date(published).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+<Base
+  title={title}
+  description={description}
+  path={path}
+  ogImage={img}
+  type="article"
+  schema={[
+    articleSchema({ title: h1, description, path, published, image: new URL(og.src, site.url).href }),
+    breadcrumbSchema(crumbs),
+    ...(faqs.length ? [faqSchema(faqs)] : []),
+  ]}
+>
+  <section class="hero hero--page" aria-labelledby="hero-title">
+    <div class="hero__media"><Photo name={photo} alt={photoAlt} sizes="100vw" eager widths={[640, 960, 1280, 1536]} /></div>
+    <div class="wrap" style="grid-template-columns:1fr">
+      <div data-enter>
+        <ol class="crumbs" aria-label="Breadcrumb">
+          {crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.path}>{c.name}</a> : <span aria-current="page">Guide</span>}</li>)}
+        </ol>
+        <h1 id="hero-title">{h1}</h1>
+        <p class="lede">Updated {date} · Coastal Cleanouts, Thousand Oaks</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <article class="prose" style="margin:0 auto">
+        <p class="answer">{answer}</p>
+        <slot />
+        {faqs.length > 0 && (
+          <>
+            <h2>Common questions</h2>
+            {faqs.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+          </>
+        )}
+        <div class="inline-cta">
+          <p><strong>Want it done this week?</strong> Call or text {site.phone}, or book online. We confirm the price before any work starts.</p>
+          <a class="btn btn--sun" href={site.phoneHref} data-track="call" data-where="article"><Icon name="phone" />Call {site.phone}</a>
+        </div>
+        {sources.length > 0 && (
+          <p class="sources">Sources: {sources.map((s, i) => <>{i > 0 && ' · '}<a href={s.url} rel="nofollow noopener" target="_blank">{s.label}</a></>)}</p>
+        )}
+      </article>
+    </div>
+  </section>
+  <Close />
+</Base>

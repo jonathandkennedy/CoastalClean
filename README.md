@@ -1,0 +1,46 @@
+# coastal-cleanouts.com
+
+Website for **Coastal Cleanouts**, gutter cleaning (winter priority) and solar panel cleaning in Thousand Oaks and the Conejo Valley. Phone: **805-719-1110**.
+
+Static site built with [Astro](https://astro.build). 46 pages, no server needed.
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # outputs dist/
+```
+
+## What's here
+
+| Path | What it is |
+|---|---|
+| `src/config/site.ts` | **Name, phone, Instagram and price ranges.** Change a number here and every page, the estimator, the FAQ and the schema update. |
+| `src/data/areas.json` | Research on 17 cities and neighborhoods (ZIPs, oaks, terrain, housing, fire history, rainfall, sources). Researched 2026-11-30. |
+| `src/data/areas.ts` | Page layer for each area: label, local price range, the hero sentence. |
+| `src/pages/[slug].astro` | Generates `/gutter-cleaning-<area>` and `/solar-panel-cleaning-<area>` (34 pages). |
+| `src/pages/` | Home, cost guide, 4 guides, service areas, book, about, privacy, 404, `robots.txt`, `llms.txt`. |
+| `src/assets/photos/` | Photographs (AI-generated illustrations; replace with real job photos as you get them, same filenames). |
+| `docs/SEO-PLAN.md` | Keyword data and the launch checklist. |
+
+## Booking form (Formspree, free)
+
+1. Create a free form at <https://formspree.io> (50 submissions/month on the free plan) and copy its ID, the part after `/f/`.
+2. Set `PUBLIC_FORMSPREE_ID=<id>` in your host's environment variables (or a local `.env`), then rebuild.
+
+Until it is set, the form still works: it opens the visitor's text-message app with the booking request already written out to 805-719-1110.
+
+## Tracking calls
+
+Set `PUBLIC_GA_ID=G-XXXXXXX` to load Google Analytics 4. Every tap on the phone number sends a `phone_call_click` event, text taps send `sms_click`, and booking forms send `generate_lead`. Mark `phone_call_click` and `generate_lead` as key events in GA4.
+
+## Deploying
+
+Works on Netlify, Cloudflare Pages or Vercel (configs included). Build command `npm run build`, output folder `dist`. URLs have no trailing slash and no `.html`, matching the canonical tags.
+
+## After each deploy: indexing
+
+```bash
+npm run build && npm run indexnow
+```
+
+Submits every URL in the sitemap to IndexNow (Bing, Yandex, Seznam, Naver). The key file is `public/9a0c0df3e0aed719b7c1108a6b6a2d50.txt`. For Google, submit `https://coastal-cleanouts.com/sitemap-index.xml` in Search Console.

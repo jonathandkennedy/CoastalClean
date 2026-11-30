@@ -1,0 +1,41 @@
+---
+import Article from '../../layouts/Article.astro';
+const faqs = [
+  { q: 'Can I trim an oak that hangs over my roof in Thousand Oaks?', a: 'Removing dead wood is allowed, but other work inside an oak’s protected zone, five feet beyond the canopy or 15 feet from the trunk, whichever is greater, needs a permit from the city. Check with the city before cutting live limbs.' },
+  { q: 'Do coast live oaks lose their leaves?', a: 'They are evergreen, but they shed a heavy flush of old leaves in spring as new growth comes in, plus acorns in fall and catkins (tassels) in spring.' },
+];
+---
+<Article
+  title="Oak Trees and Gutters in Thousand Oaks: Why They Clog | Coastal Cleanouts"
+  h1="Why oak trees clog gutters in Thousand Oaks"
+  description="Thousand Oaks protects every oak over two inches across. Here is what that means for your gutters, when oaks drop the most debris, and how often to clean under them."
+  path="/guides/oak-trees-and-gutters-thousand-oaks"
+  photo="oak-roof"
+  photoAlt="Coast live oak branches spreading over a two-story home's roof and gutters"
+  published="2026-11-30"
+  answer="Thousand Oaks protects all oaks over two inches in diameter, so mature canopy often stays over roofs. Coast live and valley oaks drop leaves, acorns and tassels through the year, with a heavy leaf flush in spring. Homes under oaks usually need gutters cleaned twice a year: late fall before the rains and again in late spring."
+  faqs={faqs}
+  sources={[
+    { label: 'City of Thousand Oaks, trees', url: 'https://toaks.gov/trees' },
+    { label: 'Thousand Oaks, Wikipedia', url: 'https://en.wikipedia.org/wiki/Thousand_Oaks,_California' },
+    { label: 'VCFD Guideline 418', url: 'https://fire.venturacounty.gov/wp-content/uploads/2021/10/418-Defensible_Space.pdf' },
+  ]}
+>
+  <h2>A city built around its oaks</h2>
+  <p>Thousand Oaks has an estimated 50,000 to 60,000 native oaks: valley, coast live, scrub and Palmer’s oak. The city’s Oak Tree Preservation and Protection ordinance protects every oak over two inches in diameter. Its protected zone runs five feet beyond the canopy or 15 feet from the trunk, whichever is greater, and work there other than removing dead wood needs a permit. Agoura Hills and Calabasas have their own oak protections.</p>
+  <p>The result is a valley of mature canopy over rooftops, which is a big part of why the city looks the way it does, and why gutters here fill faster than in newer, treeless suburbs.</p>
+
+  <h2>What oaks drop, and when</h2>
+  <ul>
+    <li><strong>Spring:</strong> catkins (the stringy tassels) and a heavy flush of old coast live oak leaves as new growth pushes out. Tassels mat together and block downspouts.</li>
+    <li><strong>Summer:</strong> a steady trickle of leaves and twigs, plus dust that turns to sludge with the first rain.</li>
+    <li><strong>Fall:</strong> acorns and caps, which roll into downspout openings, and valley oak leaf drop.</li>
+    <li><strong>Winter:</strong> storm-broken twigs and whatever was left from fall, now wet and heavy.</li>
+  </ul>
+
+  <h2>How often to clean under oaks</h2>
+  <p>Twice a year for most homes with oaks overhead: late fall, before the December-to-March rains, and late spring after the tassel and leaf drop. Homes with heavy canopy on hillside lots sometimes need a third visit. Without oaks, once a year in fall is usually enough.</p>
+
+  <h2>Oaks, embers and fire season</h2>
+  <p>Dry oak leaves in gutters are also ember fuel. Ventura County Fire Department’s defensible-space guideline asks residents to remove dead or dry leaves from roofs and rain gutters and to keep three feet of clear space under trees overhanging the roof.</p>
+</Article>

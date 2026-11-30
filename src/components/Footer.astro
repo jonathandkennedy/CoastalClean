@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+import { cities, neighborhoods, gutterPath } from '../data/areas';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <Image src={logo} alt="Coastal Cleanouts logo" width={240} loading="lazy" />
+        <p>Gutter cleaning and solar panel cleaning for homes across Thousand Oaks and the Conejo Valley, {site.county}.</p>
+        <a class="foot-phone" href={site.phoneHref} data-track="call" data-where="footer">{site.phone}</a>
+        <p><a href={site.smsHref} data-track="sms" data-where="footer">Text us a photo of your roof</a></p>
+        <p><a href={site.instagram} rel="me noopener" target="_blank"><Icon name="instagram" class="inline-icon" /> Instagram @coastal__cleanouts</a></p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="/gutter-cleaning-thousand-oaks">Gutter cleaning</a></li>
+          <li><a href="/solar-panel-cleaning-thousand-oaks">Solar panel cleaning</a></li>
+          <li><a href="/gutter-cleaning-cost-thousand-oaks">Gutter cleaning prices</a></li>
+          <li><a href="/book">Book a cleaning</a></li>
+          <li><a href="/guides">Homeowner guides</a></li>
+          <li><a href="/about">About us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Cities</h2>
+        <ul>{cities.map((a) => <li><a href={gutterPath(a.slug)}>{a.name}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Neighborhoods</h2>
+        <ul>{neighborhoods.map((a) => <li><a href={gutterPath(a.slug)}>{a.name}</a></li>)}</ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© {year} {site.name} · Thousand Oaks, CA · <a href={site.phoneHref}>{site.phone}</a></span>
+      <span>Some photographs are illustrations · <a href="/privacy">Privacy</a> · <a href="/service-areas">Service areas</a> · <a href="/sitemap-index.xml">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
