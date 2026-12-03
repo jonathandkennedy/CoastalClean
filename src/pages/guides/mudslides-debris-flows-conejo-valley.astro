@@ -1,0 +1,84 @@
+---
+import Article from '../../layouts/Article.astro';
+const faqs = [
+  { q: 'What is the difference between a mudslide and a debris flow?', a: 'People use “mudslide” for any fast-moving mass of mud. A debris flow is the fast, water-saturated kind that carries rocks, trees and mud down slopes and channels, often during intense rain and especially below burned hillsides. Slower landslides, called earthflows, move the ground gradually and damage property over days or weeks.' },
+  { q: 'What are the warning signs of a mudslide?', a: 'Ready.gov lists rushing water, mud or unusual sounds such as trees cracking or boulders knocking together; a faint rumbling that grows louder; a creek that suddenly rises, drops or turns from clear to muddy; and, for slow-moving slides, new cracks in walls, foundations or the ground, sticking doors and windows, and tilting fences, walls, poles or trees.' },
+  { q: 'Can I stop a debris flow from hitting my house?', a: 'Not reliably. Ready.gov says you can’t stop or change the path of a debris flow, though sandbags, retaining walls, K-rails and deflection walls may help with floodwater and mud. Get advice from a geotechnical professional and follow your city or county’s guidance.' },
+  { q: 'Does insurance cover mudslides?', a: 'Standard homeowners policies generally exclude earth movement. Ready.gov notes that debris flow may be covered by National Flood Insurance Program flood policies; talk to your insurance agent.' },
+];
+---
+<Article
+  title="Mudslides & Debris Flows: Warning Signs and How to Prepare (Conejo Valley) | Coastal Cleanouts"
+  h1="Mudslides and debris flows: warning signs and how to prepare"
+  description="A safety guide for Conejo Valley hillside homes: what debris flows are, the warning signs to watch for, what to do before, during and after, and why burn areas raise the risk. From Ready.gov and Ventura County guidance."
+  path="/guides/mudslides-debris-flows-conejo-valley"
+  photo="conejo-neighborhood"
+  photoAlt="Hillside homes in the Conejo Valley below oak-covered slopes and ridgelines"
+  published="2026-12-03"
+  answer="Debris flows are fast-moving rivers of mud, rock and trees that can hit hillside neighborhoods with little warning during intense rain, especially below burned slopes. Sign up for VC Alert, leave when officials tell you to or when you feel unsafe, stay awake during heavy storms, and watch for rumbling sounds, muddy or suddenly changing creeks, and new cracks or tilting walls. If a flow is coming, move uphill, never across its path."
+  faqs={faqs}
+  sources={[
+    { label: 'Ready.gov (FEMA): Landslides & Debris Flow', url: 'https://www.ready.gov/landslides-debris-flow' },
+    { label: 'USGS: Landslide preparedness', url: 'https://www.usgs.gov/programs/landslide-hazards/landslide-preparedness' },
+    { label: 'Ventura County: homeowner’s guide to flood, debris and erosion control', url: 'https://floodinfo.venturacounty.gov/homeowners-guide-for-flood-debris-erosion-control/' },
+    { label: 'VC Alert', url: 'https://vcalert.org/' },
+    { label: 'Los Angeles Times live coverage, Dec. 1–2, 2026', url: 'https://www.latimes.com/california/live/southern-california-flash-flooding-2026' },
+  ]}
+>
+  <p><strong>In an emergency, call 911.</strong> This guide summarizes official guidance; always follow instructions from local emergency managers.</p>
+
+  <h2>Why this matters here</h2>
+  <p>On Dec. 1, 2026, a storm stalled over Ventura County and Thousand Oaks recorded more than 10 inches of rain in two days. A debris flow buried and closed Potrero Road between Newbury Park and Westlake Village, and in Lake Sherwood a debris flow struck a home and its resident was reported missing. Our thoughts are with that family. The Conejo Valley’s hillsides, canyons and open-space edges are beautiful places to live, and they are also where debris flows run.</p>
+  <p>Burned slopes raise the risk. Ready.gov notes that a wildfire increases the chance of landslides on a slope for several years. Recent fires near the Conejo Valley include the 2018 Woolsey and Hill fires, the 2024 Mountain Fire near Somis, Camarillo Heights and Moorpark, and the 2025 Kenneth Fire near Agoura Hills and Oak Park.</p>
+
+  <h2>Debris flows vs. slow landslides</h2>
+  <ul>
+    <li><strong>Debris flows</strong> are fast, water-soaked flows of mud, rock and vegetation that race down slopes and channels during intense rain. By the time you’re sure one is coming, Ready.gov warns, it may be too late to get away.</li>
+    <li><strong>Slow-moving landslides (earthflows)</strong> move the ground over days or weeks and mainly threaten property: cracking foundations, tilting walls and breaking pipes.</li>
+  </ul>
+
+  <h2>Warning signs</h2>
+  <h3>During a storm</h3>
+  <ul>
+    <li>Rushing water, mud, or unusual sounds such as trees cracking or boulders knocking together.</li>
+    <li>A faint rumbling that grows louder.</li>
+    <li>A creek or channel that suddenly rises or drops, or turns from clear to muddy.</li>
+  </ul>
+  <h3>Around your home, any time</h3>
+  <ul>
+    <li>Doors or windows that stick or jam for the first time.</li>
+    <li>New cracks in plaster, tile, brick, foundations, driveways or the ground, especially ones that widen.</li>
+    <li>Walls, walkways or stairs pulling away from the house.</li>
+    <li>Fences, retaining walls, utility poles or trees that tilt or move.</li>
+    <li>Bulging ground at the base of a slope, or water breaking through the ground in new places.</li>
+    <li>Changes in how storm water drains across a slope, especially where runoff converges.</li>
+  </ul>
+
+  <h2>Before the next storm</h2>
+  <ol>
+    <li><strong>Sign up for alerts</strong> through <a href="https://vcalert.org/" rel="nofollow noopener" target="_blank">VC Alert</a> (Los Angeles County residents: your county’s system) and watch forecasts for nearby burn areas.</li>
+    <li><strong>Make a plan</strong> for your household and pets: where you’ll go and how, with more than one route out.</li>
+    <li><strong>Build an emergency kit</strong> and keep a battery-powered radio.</li>
+    <li><strong>Control your own water.</strong> Clear gutters and roof valleys, flush downspouts, and pipe roof water away from slopes and retaining walls instead of onto them. See <a href="/guides/downspout-drainage-hillside-homes">downspout drainage for hillside homes</a>.</li>
+    <li><strong>Get professional advice</strong> from a geotechnical engineer if your home is on or below a steep slope, and follow city or county guidance on protection measures. Ready.gov notes you can’t stop or redirect a debris flow, though sandbags, retaining walls and K-rails may help with floodwater and mud. See <a href="/guides/sandbags-conejo-valley">where to get sandbags</a>.</li>
+    <li><strong>Talk to your insurance agent.</strong> Debris flow may be covered by NFIP flood policies, which usually take 30 days to start.</li>
+  </ol>
+
+  <h2>During a storm</h2>
+  <ul>
+    <li><strong>Leave</strong> if you are told to evacuate, or if you feel it is unsafe to stay.</li>
+    <li><strong>Stay awake and alert.</strong> Ready.gov notes many landslide deaths happen while people are asleep.</li>
+    <li><strong>Never cross</strong> a road with water or mud flowing, or a bridge when a flow is approaching.</li>
+    <li><strong>Move uphill</strong> as quickly as possible if you are caught in a flow’s path, and avoid river valleys and low-lying areas.</li>
+  </ul>
+
+  <h2>After a slide</h2>
+  <ul>
+    <li>Stay away from the slide area; more slides and flooding can follow.</li>
+    <li>Check for injured or trapped people from a safe distance and direct rescuers to them.</li>
+    <li>Report broken utility lines and damaged roads.</li>
+    <li>Have trained professionals check the foundation, chimney and surrounding land before you rely on them.</li>
+    <li>Replant bare ground as soon as you can; erosion from lost ground cover can lead to more flooding and slides.</li>
+  </ul>
+  <p>Ventura County’s <a href="https://floodinfo.venturacounty.gov/homeowners-guide-for-flood-debris-erosion-control/" rel="nofollow noopener" target="_blank">homeowner’s guide to flood, debris and erosion control</a> covers protection measures in more detail.</p>
+</Article>

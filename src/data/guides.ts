@@ -4,6 +4,7 @@ import { showPrices } from '../config/site';
 export interface Guide { href: string; title: string; text: string; photo: string; alt: string }
 
 const all: (Guide & { prices?: boolean })[] = [
+  { href: '/guides/mudslides-debris-flows-conejo-valley', title: 'Mudslides and debris flows: warning signs and how to prepare', text: 'A safety guide for hillside homes, from Ready.gov and Ventura County guidance: warning signs and what to do before, during and after.', photo: 'conejo-neighborhood', alt: 'Hillside Conejo Valley homes below oak-covered slopes' },
   { href: '/guides/check-gutters-after-storm', title: 'After a big storm: check your gutters, roof and drainage', text: 'A post-storm checklist: silt in gutters, packed downspouts, sagging runs, stains and erosion, and what to fix before the next rain.', photo: 'post-storm-gutter', alt: 'Gutter full of silt and debris after a storm' },
   { href: '/guides/sandbags-conejo-valley', title: 'Where to get free sandbags in the Conejo Valley', text: 'City of Thousand Oaks and Ventura County Fire locations, and how to place sandbags so they redirect water.', photo: 'sandbags-garage', alt: 'Sandbags placed across a driveway' },
   { href: '/guides/roof-leaking-in-heavy-rain', title: 'Roof leaking in heavy rain? Check these first', text: 'Clogged gutters backing up, valley debris and flashing gaps: how to find the cause before calling a roofer.', photo: 'roof-valley', alt: 'Clearing leaves from a tile roof valley' },
