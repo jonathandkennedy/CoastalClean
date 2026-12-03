@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Close from '../../components/Close.astro';
+import { breadcrumbSchema } from '../../data/schema';
+import { posts } from '../../data/posts';
+const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+<Base title="Blog: Conejo Valley Storms, Gutters & Solar | Coastal Cleanouts" description="Storm updates and timely advice for Thousand Oaks and Conejo Valley homeowners: flooding, gutters, downspouts and solar panels." path="/blog" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }])]}>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h1 style="font-size:clamp(2.4rem,5vw,4.4rem)">Storm updates for Conejo Valley homes</h1>
+        <p class="lede">What local weather means for your roof, gutters and panels, with sources. For evergreen how-tos, see the <a href="/guides">guides</a>.</p>
+      </div>
+      <div class="guide-list">
+        {posts.map((p, i) => (
+          <a class="guide-card" href={p.href}>
+            <div class="frame"><Photo name={p.photo} alt={p.alt} sizes="(max-width: 760px) 100vw, 50vw" eager={i < 2} /></div>
+            <div class="body"><p class="muted">{fmt(p.date)}</p><h2 style="font-size:1.5rem">{p.title}</h2><p>{p.text}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Close />
+</Base>

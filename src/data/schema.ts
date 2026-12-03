@@ -92,15 +92,15 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
   };
 }
 
-export function articleSchema(opts: { title: string; description: string; path: string; published: string; image?: string }) {
+export function articleSchema(opts: { title: string; description: string; path: string; published: string; modified?: string; image?: string; type?: 'Article' | 'BlogPosting' }) {
   return {
-    '@type': 'Article',
+    '@type': opts.type ?? 'Article',
     headline: opts.title,
     description: opts.description,
     url: site.url + opts.path,
     mainEntityOfPage: site.url + opts.path,
     datePublished: opts.published,
-    dateModified: opts.published,
+    dateModified: opts.modified ?? opts.published,
     author: { '@id': BIZ },
     publisher: { '@id': BIZ },
     ...(opts.image ? { image: opts.image } : {}),

@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { site, pricing, range, showPrices, offer } from '../config/site';
 import { areas, gutterPath, solarPath } from '../data/areas';
 import { guides } from '../data/guides';
+import { posts } from '../data/posts';
 // llms.txt: a plain summary for AI assistants and answer engines (https://llmstxt.org).
 export const GET: APIRoute = () => {
   const u = site.url;
@@ -36,6 +37,9 @@ export const GET: APIRoute = () => {
     '',
     '## Guides',
     ...guides.map((g) => `- [${g.title}](${u}${g.href}): ${g.text}`),
+    '',
+    '## Blog (storm updates)',
+    ...posts.map((p) => `- [${p.title}](${u}${p.href}) (${p.date}): ${p.text}`),
     '',
     '## Area pages',
     ...areas.map((a) => showPrices

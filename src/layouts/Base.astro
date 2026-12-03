@@ -76,7 +76,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [businessSchema(), w
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="notice">Storm season is here. {showPrices ? <a href="/book">Book your gutter cleaning before the next rain</a> : <><a href="/free-estimate">Free on-site proposal</a>, work done the same day or next day.</>}</div>
+    <div class="notice">{showPrices ? 'Storm season is here. ' : ''}{showPrices ? <a href="/book">Book your gutter cleaning before the next rain</a> : <>After the Dec. 1 flood: <a href="/blog/thousand-oaks-flood-december-2026-gutters">get gutters cleared in this dry spell</a>.</>}</div>
     <Header path={path} />
     <main id="main">
       <slot />
