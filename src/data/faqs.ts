@@ -24,6 +24,26 @@ export const gutterFaqs = (place = 'Thousand Oaks', local?: [number, number]) =>
     a: 'Every gutter emptied by hand, roof valleys cleared, every downspout flushed to the outlet, a check of hangers, seams and slope, all debris bagged and hauled away, and before and after photos sent to you.',
   },
   {
+    q: 'What month is best to clean gutters?',
+    a: 'In the Conejo Valley, November or early December, just before the December-to-March rains. If oaks hang over the roof, add a second cleaning in late spring (May), after coast live oaks drop their old leaves and catkins.',
+  },
+  {
+    q: 'Is it better to clean gutters before or after rain?',
+    a: 'Before. Clean gutters let the first storm drain properly, and dry leaves come out much more easily than wet, packed sludge. After a big storm, a second check is worth it, because heavy rain washes shingle grit and leaves off the roof into the gutters.',
+  },
+  {
+    q: 'Does gutter cleaning include downspouts?',
+    a: 'It should. Ours includes flushing every downspout with water to the outlet and clearing any clog, because a clean gutter with a packed downspout still overflows. Ask any company you hire whether downspout flushing is included.',
+  },
+  {
+    q: 'How long does gutter cleaning take?',
+    a: 'Most homes take under two hours. Large, two-story, tile or hillside homes, heavy oak debris and gutter guards that need lifting take longer.',
+  },
+  {
+    q: 'Can a handyman clean gutters?',
+    a: 'Many do. Whoever you hire, check that they carry insurance, use a ladder stabilizer, clear roof valleys, flush every downspout, haul the debris away and show you before and after photos.',
+  },
+  {
     q: 'Do I need to be home?',
     a: showPrices
       ? 'No. Most customers aren’t. We need access to the outside of the house and any side gates; tell us about pets or gate codes when you book. We text the photos when we finish.'
