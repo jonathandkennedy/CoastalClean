@@ -16,6 +16,7 @@ import { site, pricing, range, showPrices, offer } from '../config/site';
 import { areas, areaBySlug, gutterPath, solarPath, region, neighborhoods, type Area } from '../data/areas';
 import { gutterFaqs, solarFaqs } from '../data/faqs';
 import { faqSchema, serviceSchema, breadcrumbSchema, webPageSchema } from '../data/schema';
+import { parentOf, childrenOf, stormNote } from '../data/local';
 
 export function getStaticPaths() {
   return areas.flatMap((area) => [
@@ -35,7 +36,12 @@ const place = area.label;
 const isTO = area.slug === 'thousand-oaks';
 const ventura = area.county === 'Ventura County';
 
-const title = `${svcName} ${area.name}, CA | Coastal Cleanouts`;
+const titlePlace = area.kind === 'neighborhood' && area.label.includes(',') ? area.label : `${area.name}, CA`;
+const title = isGutter
+  ? (area.kind === 'neighborhood' ? `Gutter Cleaning ${titlePlace} | Coastal Cleanouts` : `Gutter Cleaning ${titlePlace} – Free Estimate | Coastal Cleanouts`)
+  : `Solar Panel Cleaning ${titlePlace} | Coastal Cleanouts`;
+const parent = parentOf[area.slug] ? areaBySlug[parentOf[area.slug]] : undefined;
+const childAreas = area.slug === 'thousand-oaks' ? neighborhoods : childrenOf(area.slug);
 const priceOrOffer = showPrices ? `Most homes ${priceText}.` : 'Free on-site proposal, same-day or next-day work guaranteed.';
 const description = isGutter
   ? `Gutter cleaning in ${place}: gutters emptied by hand, downspouts flushed, debris hauled away, before/after photos. ${priceOrOffer} Call ${site.phone}.`
@@ -61,6 +67,7 @@ const photoAlt = isGutter
 const crumbs = [
   { name: 'Home', path: '/' },
   ...(isTO ? [] : [{ name: 'Service areas', path: '/service-areas' }]),
+  ...(parent ? [{ name: parent.name, path: isGutter ? gutterPath(parent.slug) : solarPath(parent.slug) }] : []),
   { name: `${svcName} ${area.name}`, path },
 ];
 const soiling = region.solarSoilingResearch;
@@ -99,6 +106,7 @@ const soiling = region.solarSoilingResearch;
       <div class="stack-m">
         <h2 id="local-title">{isGutter ? `What fills gutters in ${area.name}` : `What dims solar panels in ${area.name}`}</h2>
         <Tldr text={answer} />
+        {parent && <p class="muted">Part of our <a href={isGutter ? gutterPath(parent.slug) : solarPath(parent.slug)}>{svcName.toLowerCase()} in {parent.name}</a> service area.</p>}
         <div class="prose">
           {isGutter ? (
             <>
@@ -189,6 +197,7 @@ const soiling = region.solarSoilingResearch;
         <div class="prose">
           {isGutter ? (
             <>
+              <p><strong>Dec. 1, 2026:</strong> {stormNote(area.slug)} <a href="/blog/thousand-oaks-flood-december-2026-gutters">What the storm means for your gutters</a>.</p>
               <p>Thousand Oaks averages about 17 inches of rain a year, and roughly 79% of it falls from December through March. For this winter, NOAA’s Climate Prediction Center has an El Niño advisory in effect and puts the chance of above-normal December–February rain in Southern California above 60%. NOAA calls these probabilities; clear gutters cover you either way.</p>
               {area.fireHistory && <p>{area.fireHistory}</p>}
               <p>{ventura
@@ -214,14 +223,14 @@ const soiling = region.solarSoilingResearch;
     </div>
   </section>
 
-  {isTO && (
+  {childAreas.length > 0 && (
     <section class="sec sec--sand2" aria-labelledby="hoods-title">
       <div class="wrap">
-        <div class="sec-head"><h2 id="hoods-title">Thousand Oaks neighborhoods we serve</h2><p class="lede">Every corner of the city and the communities around it, each with its own page.</p></div>
+        <div class="sec-head"><h2 id="hoods-title">{area.name} neighborhoods we serve</h2><p class="lede">{isTO ? 'Every corner of the city and the communities around it, each with its own page.' : `Neighborhoods in and around ${area.name}, each with its own page.`}</p></div>
         <div class="area-grid">
           {neighborhoods.map((n) => (
             <a class="area-card" href={isGutter ? gutterPath(n.slug) : solarPath(n.slug)}>
-              <b>{n.name}</b><span>{n.zips.join(', ')}</span><em>{showPrices ? `${svcName} ${range((isGutter ? n.gutterPrice : n.solarPrice)[0], (isGutter ? n.gutterPrice : n.solarPrice)[1], true)}` : `${svcName} in ${n.name}`}</em>
+              <b>{n.name}</b><span>{n.label}</span><em>{showPrices ? `${svcName} ${range((isGutter ? n.gutterPrice : n.solarPrice)[0], (isGutter ? n.gutterPrice : n.solarPrice)[1], true)}` : `${svcName} in ${n.name}`}</em>
             </a>
           ))}
         </div>

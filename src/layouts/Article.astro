@@ -5,6 +5,7 @@ import Icon from '../components/Icon.astro';
 import Close from '../components/Close.astro';
 import Tldr from '../components/Tldr.astro';
 import { moreGuides } from '../data/guides';
+import { cities, gutterPath } from '../data/areas';
 import { site, showPrices } from '../config/site';
 import { articleSchema, breadcrumbSchema, faqSchema } from '../data/schema';
 import { getImage } from 'astro:assets';
@@ -61,6 +62,8 @@ const date = fmtDate(modified ?? published);
           <p><strong>Want it done this week?</strong> Call or text {site.phone}, or book online. {showPrices ? 'We confirm the price before any work starts.' : 'Free on-site proposal; approve it and we do the work the same day or next day.'}</p>
           <a class="btn btn--sun" href={site.phoneHref} data-track="call" data-where="article"><Icon name="phone" />Call {site.phone}</a>
         </div>
+        <h2>Gutter cleaning near you</h2>
+        <p>{cities.map((c, i) => <>{i > 0 && ' · '}<a href={gutterPath(c.slug)}>Gutter cleaning in {c.name}</a></>)}</p>
         <h2>More guides</h2>
         <ul class="more-guides">
           {moreGuides(path).map((g) => <li><a href={g.href}>{g.title}</a>: {g.text}</li>)}
