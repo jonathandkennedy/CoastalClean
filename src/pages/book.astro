@@ -5,6 +5,7 @@ import Estimator from '../components/Estimator.astro';
 import Icon from '../components/Icon.astro';
 import { site, showPrices } from '../config/site';
 import { breadcrumbSchema } from '../data/schema';
+import Tldr from '../components/Tldr.astro';
 ---
 <Base title={`Book Gutter or Solar Panel Cleaning | Coastal Cleanouts | ${site.phone}`} description={`Book gutter cleaning or solar panel cleaning in Thousand Oaks and the Conejo Valley. Send the form and we text to confirm, or call ${site.phone}.`} path="/book" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Book', path: '/book' }])]}>
   <section class="sec sec--paper">
@@ -12,6 +13,7 @@ import { breadcrumbSchema } from '../data/schema';
       <div class="book__call">
         <h1 style="font-size:clamp(2.4rem,5vw,4.2rem)">{showPrices ? 'Book a gutter or solar cleaning' : 'Request a free on-site proposal'}</h1>
         <p class="lede">{showPrices ? 'Send the form and we’ll text to confirm a day, a time and your price. Fastest of all: call.' : 'Send the form and we’ll text to set a time to come out. Fastest of all: call.'}</p>
+<Tldr text="To book, call or text 805-719-1110, email letstalk@coastal-cleanouts.com, or send the form. We come out for a free on-site proposal, and once you approve it we do the gutter or solar cleaning the same day or next day." />
         <a class="big-phone" href={site.phoneHref} data-track="call" data-where="book-page">{site.phone}</a>
         <p class="lede">Or email <a href={site.emailHref} data-track="email" data-where="book-page">{site.email}</a></p>
         <ul class="checks">

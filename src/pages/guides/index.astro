@@ -4,6 +4,7 @@ import Photo from '../../components/Photo.astro';
 import Close from '../../components/Close.astro';
 import { breadcrumbSchema } from '../../data/schema';
 import { guides } from '../../data/guides';
+import Tldr from '../../components/Tldr.astro';
 ---
 <Base title="Gutter & Solar Guides for Conejo Valley Homes | Coastal Cleanouts" description="Guides for Thousand Oaks and Conejo Valley homeowners: El Niño 2026–27 prep, how often to clean gutters, overflowing gutters, downspout drainage, gutter guards, and solar panel cleaning." path="/guides" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }])]}>
   <section class="sec">
@@ -12,6 +13,7 @@ import { guides } from '../../data/guides';
         <h1 style="font-size:clamp(2.4rem,5vw,4.4rem)">Guides for Conejo Valley homeowners</h1>
         <p class="lede">Timing, warning signs and the local reasons gutters and panels get dirty, with sources. Latest storm update: <a href="/blog/thousand-oaks-flood-december-2026-gutters">the Dec. 1 Thousand Oaks flood</a>.</p>
       </div>
+<Tldr text="Plain, sourced guides for Conejo Valley homeowners on gutter cleaning, downspouts, drainage, storms, wildfire safety and solar panel cleaning, written by Coastal Cleanouts in Thousand Oaks. Every guide opens with a short answer like this one." />
       <div class="guide-list">
         {guides.map((g, i) => (
           <a class="guide-card" href={g.href}>

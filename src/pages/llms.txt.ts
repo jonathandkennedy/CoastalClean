@@ -11,6 +11,8 @@ export const GET: APIRoute = () => {
     '',
     `> ${site.name} is a gutter cleaning and solar panel cleaning company based in Thousand Oaks, California, serving the Conejo Valley and eastern Ventura County. Phone: ${site.phone}. Email: ${site.email}. Website: ${u}`,
     '',
+    `Full text of every page: ${u}/llms-full.txt`,
+    '',
     '## Key facts',
     `- Services: gutter cleaning (every gutter emptied by hand, roof valleys cleared, downspouts flushed, debris hauled away, before/after photos); solar panel cleaning (purified water, soft brushes, no walking on panels).`,
     ...(showPrices

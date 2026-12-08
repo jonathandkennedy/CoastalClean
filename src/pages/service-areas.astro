@@ -5,6 +5,7 @@ import Close from '../components/Close.astro';
 import { cities, neighborhoods, gutterPath, solarPath } from '../data/areas';
 import { range, showPrices } from '../config/site';
 import { breadcrumbSchema } from '../data/schema';
+import Tldr from '../components/Tldr.astro';
 ---
 <Base title="Service Areas: Gutter & Solar Cleaning, Conejo Valley | Coastal Cleanouts" description="Gutter cleaning and solar panel cleaning in Thousand Oaks, Westlake Village, Newbury Park, Agoura Hills, Oak Park, Simi Valley, Moorpark, Camarillo, Calabasas and 8 neighborhoods." path="/service-areas" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Service areas', path: '/service-areas' }])]}>
   <section class="hero hero--page" aria-labelledby="hero-title">
@@ -18,6 +19,7 @@ import { breadcrumbSchema } from '../data/schema';
   </section>
   <section class="sec">
     <div class="wrap">
+<Tldr text="Coastal Cleanouts cleans gutters and solar panels in Thousand Oaks, Westlake Village, Newbury Park, Agoura Hills, Oak Park, Simi Valley, Moorpark, Camarillo and Calabasas, plus the Lang Ranch, Dos Vientos, North Ranch, Wildwood, Lake Sherwood, Lynn Ranch, Sunset Hills and Hidden Valley neighborhoods. Each area has its own page below." />
       <div class="sec-head"><h2>Cities and communities</h2></div>
       <div class="area-grid">
         {cities.map((a) => (

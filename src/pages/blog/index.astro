@@ -5,6 +5,7 @@ import Close from '../../components/Close.astro';
 import { breadcrumbSchema } from '../../data/schema';
 import { posts } from '../../data/posts';
 const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+import Tldr from '../../components/Tldr.astro';
 ---
 <Base title="Blog: Conejo Valley Storms, Gutters & Solar | Coastal Cleanouts" description="Storm updates and timely advice for Thousand Oaks and Conejo Valley homeowners: flooding, gutters, downspouts and solar panels." path="/blog" schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }])]}>
   <section class="sec">
@@ -13,6 +14,7 @@ const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US',
         <h1 style="font-size:clamp(2.4rem,5vw,4.4rem)">Storm updates for Conejo Valley homes</h1>
         <p class="lede">What local weather means for your roof, gutters and panels, with sources. For evergreen how-tos, see the <a href="/guides">guides</a>.</p>
       </div>
+<Tldr text="Storm and weather updates for Thousand Oaks and the Conejo Valley, and what each one means for roofs, gutters and solar panels, from Coastal Cleanouts. The latest covers the Dec. 1, 2026 flood." />
       <div class="guide-list">
         {posts.map((p, i) => (
           <a class="guide-card" href={p.href}>
