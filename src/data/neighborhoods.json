@@ -1,1 +1,936 @@
-{ "cities": {}, "existing": {} }
+{
+ "cities": {
+  "thousand-oaks": [
+   {
+    "name": "Conejo Oaks",
+    "where": "Central-east Thousand Oaks, mostly north of Hillcrest Drive and west of Erbes Road, on streets such as La Granada Drive, El Monte Drive and Rosario Drive. Colina Middle School sits at its edge.",
+    "homes": "Custom and ranch homes on large lots (often about half an acre); the original houses are mostly late-1950s and 1960s single-story ranches, many since added onto or rebuilt. No mandatory HOA.",
+    "setting": "Rolling ground with curving streets and tall, mature trees lining the streets; higher lots have valley views, and Old Meadows Park and the 48-acre Old Meadows Open Space are just north.",
+    "notable": "Residents can join the optional, membership-based Conejo Family Country Club on La Peresa Drive, with a pool, tennis, basketball and barbecue areas.",
+    "gutterAngle": "Tall, mature trees over mostly single-story roofs drop leaves into gutters through the year, and the bigger lots usually mean longer gutter runs per home.",
+    "sources": [
+     "https://garyjacobs.net/conejo-oaks-thousand-oaks/",
+     "https://blog.davisbartels.com/conejo-oaks-one-of-thousand-oaks-best-kept-secrets/",
+     "https://www.conejovalleyguy.com/conejooaks",
+     "https://www.conejofamilycountryclub.com/"
+    ]
+   },
+   {
+    "name": "Kevington",
+    "where": "East Thousand Oaks, east of Erbes Road, on winding hillside streets such as Lamont Avenue, Wilder Street, Sapra Street and Grissom Street. Sapwi Trails Community Park is nearby.",
+    "homes": "About 260 houses built 1967 to 1973, mostly single-story ranch homes on lots of roughly a third of an acre; many owners have added pools or rooms. Most sales show no HOA dues.",
+    "setting": "Hillside lots bordering open space and a locals' favorite hiking trail, with mountain and valley views from many homes.",
+    "notable": "",
+    "gutterAngle": "Hillside homes next to open space catch wind-blown brush and dust, in the gutters and on any rooftop solar panels.",
+    "sources": [
+     "https://garyjacobs.net/kevington-thousand-oaks/",
+     "https://www.conejovalleyguy.com/kevington",
+     "https://emilyberdon.com/11-most-desirable-neighborhoods-in-thousand-oaks/"
+    ]
+   },
+   {
+    "name": "Waverly Heights",
+    "where": "Central Thousand Oaks, east of Moorpark Road and north of Janss Road, on college-named streets such as Rutgers Drive, Colgate Drive and Wellesley Drive. Waverly Park and the Conejo Creek Equestrian Park are next door.",
+    "homes": "About 200 houses built 1957 to 1961, mostly single-story, on lots of about 13,000 square feet up to half an acre on Montgomery Road and Waverly Heights Drive. No HOA.",
+    "setting": "One of central Thousand Oaks' older neighborhoods, with mature trees, generous setbacks and wide, open ranch-style yards.",
+    "notable": "The yards were laid out big enough for a horse or two, keeping some of the Conejo Valley's old ranching feel (per local real-estate guide).",
+    "gutterAngle": "Mature trees over 60-plus-year-old single-story rooflines drop steady leaf litter, so gutters here clog faster than on newer tracts.",
+    "sources": [
+     "https://garyjacobs.net/waverly-heights-thousand-oaks/",
+     "https://www.conejovalleyguy.com/waverlyheights"
+    ]
+   },
+   {
+    "name": "Shadow Oaks",
+    "where": "Central Thousand Oaks between Lynn Road and Moorpark Road around Janss Road and Gainsborough Road, on Hendrix, Dover and Norman Avenues. Redwood Middle School and Aspen Elementary are within about half a mile.",
+    "homes": "About 670 houses built in 1962, nearly all single-story and drawn from four main floor plans. No HOA.",
+    "setting": "Borders Conejo Community Park, about 38 acres of oak hillside, and the Conejo Valley Botanic Garden. Tarantula Hill open space is reached from Gainsborough Road.",
+    "notable": "Several homes back directly onto Conejo Community Park or the Botanic Garden, where summer concerts are held.",
+    "gutterAngle": "Homes backing onto the park’s oak hillside collect oak leaves in their gutters, and any rooftop solar panels dust up between rains.",
+    "sources": [
+     "https://garyjacobs.net/shadow-oaks-thousand-oaks/",
+     "https://www.conejovalleyguy.com/shadowoaksto"
+    ]
+   },
+   {
+    "name": "Thousand Oaks Eichler tract",
+    "where": "Just east of Lynn Road near Redwood Middle School, on Fordham, Stoddard and Campbell Avenues, Camino Manzanas and Ellsworth Circle.",
+    "homes": "A small tract of single-story, post-and-beam mid-century modern homes built 1964 to 1966 by Joseph Eichler's company (sources count roughly 70 to 100 homes), with flat, low-slope and gabled rooflines. No HOA.",
+    "setting": "Flat, established streets within about half a mile of Conejo Community Park's oak hillside and the Conejo Valley Botanic Garden.",
+    "notable": "One of the few Eichler neighborhoods in Southern California; buyers seek them out for the post-and-beam framing and walls of glass.",
+    "gutterAngle": "Flat and low-slope Eichler roofs shed debris slowly, so leaves tend to sit at the roof edge; keeping gutters and drains clear matters more here than on a steep roof.",
+    "sources": [
+     "https://garyjacobs.net/eichler-thousand-oaks/",
+     "https://www.conejovalleyguy.com/eichler",
+     "https://www.eichlernetwork.com/article/thousand-oaks-eichler-neighborhood",
+     "https://emilyberdon.com/11-most-desirable-neighborhoods-in-thousand-oaks/"
+    ]
+   },
+   {
+    "name": "Oakbrook",
+    "where": "East Thousand Oaks around Shady Brook Drive, Erbes Road and East Avenida de las Flores, near Oakbrook Plaza and the 23 freeway. Oakbrook Neighborhood Park is on Erbes Road.",
+    "homes": "A group of mostly early-1970s neighborhoods: single-family sections (Oakbrook Terrace, Oakbrook Highlands) plus patio homes and townhomes, many in small associations.",
+    "setting": "Cul-de-sacs, mature trees and greenbelts, with the hills of Oakbrook Regional Park (436 acres of oak woodland and chaparral along Lang Creek) rising to the north.",
+    "notable": "Oakbrook Regional Park is home to the Chumash Interpretive Center.",
+    "gutterAngle": "Greenbelts and mature trees between closely spaced homes mean shared leaf fall, so gutters fill from neighbors’ trees as well as your own.",
+    "sources": [
+     "https://garyjacobs.net/oakbrook-thousand-oaks/",
+     "https://www.conejovalleyguy.com/oakbrook"
+    ]
+   },
+   {
+    "name": "Los Robles Hills",
+    "where": "Off Moorpark Road in Thousand Oaks, on Pinecrest Drive, Inverness Road, Sherwood Court and Oak Creek Drive, next to Carriage Square Estates; the 18-hole Los Robles Greens course is nearby on South Moorpark Road.",
+    "homes": "A small gated enclave of about 25 custom and semi-custom homes, mostly built 1972 to 1977, on lots of roughly three-quarters of an acre to an acre and a quarter. HOA.",
+    "setting": "Hillside lots with views, a short drive from the Los Robles Open Space trailhead at the south end of Moorpark Road (358 acres of open space).",
+    "notable": "",
+    "gutterAngle": "Large hillside lots with trees and nearby open space put more debris on the roof, and the longer gutter runs on these bigger homes take more to keep clear.",
+    "sources": [
+     "https://garyjacobs.net/los-robles-hills-thousand-oaks/"
+    ]
+   }
+  ],
+  "westlake-village": [
+   {
+    "name": "First Neighborhood",
+    "where": "South of the 101 between Lindero Canyon Road and the lake, centered on Village School Road, in the City of Westlake Village (Los Angeles County). White Oak Elementary is inside the neighborhood.",
+    "homes": "About 660 homes built 1966 to 1968, the first residential tract in Westlake Village; four of the six original plans are single-story. HOA maintains the greenbelts, pool and parks.",
+    "setting": "Flat, lakeside terrain with short cul-de-sacs backed by landscaped greenbelt paths. Westlake Village Community Park and the Wishbone Trail are close by.",
+    "notable": "Development of the lakeside community started here in 1966, after the American-Hawaiian Steamship Company bought the roughly 12,000-acre ranch in 1963.",
+    "gutterAngle": "Homes that back onto the greenbelt's mature trees tend to fill their rear gutters with leaves first.",
+    "sources": [
+     "https://garyjacobs.net/first-neighborhood-westlake-village/",
+     "https://www.conejovalleyguy.com/first",
+     "https://en.wikipedia.org/wiki/Westlake_Village,_California"
+    ]
+   },
+   {
+    "name": "Westlake Island",
+    "where": "The man-made island in the middle of Westlake Lake, reached by a single guard-gated bridge on La Venta Drive.",
+    "homes": "About 330 waterfront lots, nearly all with private docks; homes mostly date from 1967 to 1981, and many have been remodeled or rebuilt. HOA and lake association.",
+    "setting": "Lakefront living on the private 125-acre Westlake Lake, finished in 1969 as the centerpiece of Westlake Village.",
+    "notable": "The Los Angeles-Ventura county line runs across the island, so about half the homes are in the City of Westlake Village and half in Thousand Oaks.",
+    "gutterAngle": "Waterfront roofs see plenty of birds and lakeside moisture, so gutters and any solar panels collect grime and benefit from regular rinsing.",
+    "sources": [
+     "https://garyjacobs.net/westlake-island-westlake-village/",
+     "https://www.conejovalleyguy.com/island"
+    ]
+   },
+   {
+    "name": "Westlake Hills",
+    "where": "North of the 101 between Thousand Oaks Boulevard and Westlake Boulevard, south of Hillcrest Drive. Sierra Drive loops around Westlake Hills Elementary and Russell Park. It is in the City of Thousand Oaks with Westlake Village 91362 addresses.",
+    "homes": "About 635 single-family homes built 1970 to 1978, mostly on cul-de-sacs.",
+    "setting": "Tree-lined streets laid out in a ring around the school and park, a short walk or drive from the Westlake Promenade.",
+    "notable": "The courts are named for American mountain ranges and rivers, such as Appalachian, Wasatch, Blue Ridge and Salmon River.",
+    "gutterAngle": "Tree-lined streets over 1970s rooflines mean steady leaf fall into gutters, especially in autumn.",
+    "sources": [
+     "https://garyjacobs.net/westlake-hills-westlake-village/",
+     "https://www.conejovalleyguy.com/westlakehills",
+     "https://emilyberdon.com/11-most-desirable-neighborhoods-in-thousand-oaks/"
+    ]
+   },
+   {
+    "name": "Westlake Trails",
+    "where": "South of Agoura Road and east of Lindero Canyon Road, up Foxfield Drive just south of First Neighborhood, in the City of Westlake Village. Foxfield Park sits at its edge.",
+    "homes": "About 190 homes, mostly custom houses built from the late 1960s through the 1980s plus a 1989 to 1995 production section, on lots from about a third of an acre to nearly an acre. Association, no gate.",
+    "setting": "Tree-lined streets climbing toward open hillside; many lots back onto hillside open space.",
+    "notable": "Street names such as Saddletree, Hunt Club and Rustic Oak echo the equestrian theme the neighborhood was first marketed with.",
+    "gutterAngle": "Large custom homes that back onto hillside open space pick up brush and leaf debris, so their gutters usually need more than a once-a-year cleaning.",
+    "sources": [
+     "https://garyjacobs.net/westlake-trails-westlake-village/",
+     "https://www.conejovalleyguy.com/trails"
+    ]
+   },
+   {
+    "name": "Three Springs",
+    "where": "In the hills south of Westlake Lake above Triunfo Canyon Road. Three Springs Drive loops through the neighborhood, with Three Springs Park in the middle. Los Angeles County side of Westlake Village.",
+    "homes": "480 houses built 1987 to 1991, mostly two-story four- and five-bedroom plans on lots averaging about a third of an acre. Low HOA dues.",
+    "setting": "Hillside setting; the best lots back onto open hillside and look north over the lake, with the Pentachaeta Trail in Triunfo Creek Park a short drive away.",
+    "notable": "The neighborhood is known for its big annual Halloween party.",
+    "gutterAngle": "Two-story homes backing onto open hillside collect wind-blown brush in high gutters that are hard to reach safely.",
+    "sources": [
+     "https://garyjacobs.net/three-springs-westlake-village/",
+     "https://www.conejovalleyguy.com/threesprings",
+     "https://emilyberdon.com/11-most-desirable-neighborhoods-in-thousand-oaks/"
+    ]
+   }
+  ],
+  "newbury-park": [
+   {
+    "name": "Casa Conejo",
+    "where": "North of Borchard Road and south of the 101, from Reino Road east past Wendy Drive. Walnut Elementary sits on Dena Drive inside the neighborhood and Borchard Community Park is on Reino Road.",
+    "homes": "About 1,000 single-story homes built 1960 to 1966 by Louis Lesser Enterprises, mostly 1,240 to 1,630 square feet. No HOA.",
+    "setting": "Flat tract bordered by Borchard Community Park and the Knoll Open Space trail.",
+    "notable": "Newbury Park's first planned community (opened 1960) and an unincorporated Ventura County island surrounded by Thousand Oaks; many streets carry family first names like Jenny, Wendy and Michael.",
+    "gutterAngle": "These single-story homes are now more than 60 years old, so gutters and downspouts are worth checking for clogs and sagging before the rainy season.",
+    "sources": [
+     "https://garyjacobs.net/casa-conejo-newbury-park/",
+     "https://en.wikipedia.org/wiki/Thousand_Oaks,_California"
+    ]
+   },
+   {
+    "name": "Rancho Conejo",
+    "where": "North of the 101 around Rancho Conejo Boulevard, beside the Rancho Conejo business park. Rancho Conejo Playfields on North Ventu Park Road sits at its edge.",
+    "homes": "About 970 homes in eight gated neighborhoods built from the early 1990s through the 2000s, mostly two-story. One master HOA (Rancho Conejo Village) with community pools.",
+    "setting": "Canyons of the Arroyo Conejo and Conejo Canyons open space run along its edges, with steep canyons, oak woodland and a year-round creek.",
+    "notable": "Rancho Conejo Playfields is the trail access point for the roughly 300-acre Arroyo Conejo Open Space.",
+    "gutterAngle": "Two-story homes bordering oak canyons collect leaves and brush in upper gutters that are hard to reach safely with a household ladder.",
+    "sources": [
+     "https://garyjacobs.net/rancho-conejo-thousand-oaks/",
+     "https://www.conejovalleyguy.com/ranchoconejo"
+    ]
+   },
+   {
+    "name": "Deer Ridge",
+    "where": "The southern edge of Newbury Park, between Lynn Road and Potrero Road east of Wendy Drive. Banyan Park and Banyan Elementary are at the tract's edge.",
+    "homes": "About 150 homes built 1988 and 1989, a mix of single- and two-story ranch-style plans, on large lots of mostly 20,000 to 35,000 square feet. No HOA.",
+    "setting": "Meets the 188-acre Deer Ridge Open Space and national recreation area land beyond, with the Los Robles Trail running along it and views toward the mountains.",
+    "notable": "The neighborhood sits beneath Boney Peak (Old Boney), and some properties have their own small vineyards (per local real-estate guide).",
+    "gutterAngle": "Big lots that back onto open space get brush, leaves and dust blown onto the roof, so gutters fill faster than in interior tracts.",
+    "sources": [
+     "https://garyjacobs.net/deer-ridge-newbury-park/",
+     "https://www.conejovalleyguy.com/deerridge",
+     "https://emilyberdon.com/11-most-desirable-neighborhoods-in-thousand-oaks/"
+    ]
+   },
+   {
+    "name": "Lynn Oaks",
+    "where": "Near Lynn Road and Greenmeadow Drive, on Hickory Grove Drive, Birch Hill Street and Capitan Street. Lynn Oaks Park is at Capitan Street and Poplar Crest Avenue.",
+    "homes": "About 330 homes built mostly in 1976 and 1977, on lots that often run past 8,000 square feet. No HOA.",
+    "setting": "Mature street trees and hills at the southern edge. Lynn Oaks Park connects through a stand of oaks to the Los Robles Trail and open space.",
+    "notable": "The trail leads into the 360-acre Hope Nature Preserve, a gift from Bob Hope.",
+    "gutterAngle": "Mature oaks along the streets and at the open-space edge drop leaves into gutters, especially on lots that back onto the hillside.",
+    "sources": [
+     "https://garyjacobs.net/lynn-oaks-thousand-oaks/",
+     "https://www.conejovalleyguy.com/lynnoaks"
+    ]
+   },
+   {
+    "name": "Equestrian Trails",
+    "where": "Off West Hillcrest Drive just north of the 101, on Paseo Grande, Paseo Vista and Citation Way; the Walnut Grove Equestrian Center on Ronel Court sits at its edge.",
+    "homes": "About 35 homes, a mix of single- and two-story, on lots of about half an acre to more than an acre. No HOA.",
+    "setting": "Large lots bordered by the southern reach of the Arroyo Conejo Open Space.",
+    "notable": "The Walnut Grove Equestrian Center is a 13-acre parks district facility run by Ride On Therapeutic Horsemanship.",
+    "gutterAngle": "Big lots against open space pick up brush and dust, so gutters here benefit from a cleaning after the windy season.",
+    "sources": [
+     "https://garyjacobs.net/equestrian-trails-newbury-park/"
+    ]
+   }
+  ],
+  "agoura-hills": [
+   {
+    "name": "Old Agoura",
+    "where": "North of the 101 at the east end of Agoura Hills, along Chesebro Road, Fairview Place, Colodny Drive and Lewis Road. Old Agoura Park sits at Chesebro Road and Driver Avenue.",
+    "homes": "Built one house at a time over about a century, so 1940s cottages sit beside newer custom estates; lots are large and much of the area is zoned for horses. No mandatory HOA.",
+    "setting": "Semi-rural ranch country with barns and paddocks, climbing toward the Cheeseboro and Palo Comado Canyon trailheads of the Santa Monica Mountains National Recreation Area.",
+    "notable": "Old Agoura Park has city-run equestrian arenas that can be reserved by the hour.",
+    "gutterAngle": "Big lots that border open canyon land collect brush and dust on roofs and in gutters, especially after windy spells.",
+    "sources": [
+     "https://garyjacobs.net/old-agoura-agoura-hills/",
+     "https://www.conejovalleyguy.com/oldagoura"
+    ]
+   },
+   {
+    "name": "Morrison Ranch",
+    "where": "North of Thousand Oaks Boulevard between Reyes Adobe Road and Kanan Road. Willow Elementary sits on Laro Drive inside the development.",
+    "homes": "About 1,200 houses built 1979 to 1988 in four sections (East Meadows, North Meadows, the Highlands and Morrison Ranch South); one HOA, Morrison Ranch Estates.",
+    "setting": "Greenbelts between many streets, mature trees and rolling hills. North Meadows backs to open hills.",
+    "notable": "Built over about ten years by Morrison Associates, with Willow Elementary planned inside the neighborhood.",
+    "gutterAngle": "Mature greenbelt trees and hillside edges drop leaves onto roofs, and homes backing to open hills also catch wind-blown brush in their gutters.",
+    "sources": [
+     "https://garyjacobs.net/morrison-ranch-agoura-hills/",
+     "https://www.conejovalleyguy.com/morrisonranch"
+    ]
+   },
+   {
+    "name": "Liberty Canyon",
+    "where": "The east end of Agoura Hills, south of the 101 and Agoura Road on both sides of Liberty Canyon Road, on streets like Patrick Henry Place, United Road and Jim Bowie Road.",
+    "homes": "About 225 houses built 1965 to 1973 on lots of roughly a quarter acre. No HOA dues.",
+    "setting": "Lower slopes of the Santa Monica Mountains; many backyards look up at chaparral hillsides, and Liberty Canyon Road dead-ends at a fire road into Malibu Creek State Park.",
+    "notable": "The Wallis Annenberg Wildlife Crossing spans the 101 just west of Liberty Canyon Road; the bridge itself was completed in June 2025.",
+    "gutterAngle": "Homes backing onto chaparral slopes catch dry brush and leaves in their gutters, which is worth clearing ahead of fire season.",
+    "sources": [
+     "https://garyjacobs.net/liberty-canyon-agoura-hills/"
+    ]
+   },
+   {
+    "name": "Lake Lindero",
+    "where": "The west end of Agoura Hills, north of the 101 near Lindero Canyon Road and Reyes Adobe Road, on streets such as Lake Lindero Drive, Mainmast Drive and Sandtrap Drive. Yerba Buena Elementary and Lindero Canyon Middle School are inside the neighborhood.",
+    "homes": "About 890 houses built 1965 to 1977 in about a dozen tracts, a mix of single-story and two-story plans on lots mostly around 7,000 square feet. HOA owns the lake, golf course and club.",
+    "setting": "Laid out around a private lake and a nine-hole golf course, with many homes looking onto the course.",
+    "notable": "Lindero Ranch once belonged to Lockheed Skunk Works engineer Clarence \"Kelly\" Johnson; the Reyes Adobe Historical Site, a ranch house from about 1850, is on Rainbow Crest Drive.",
+    "gutterAngle": "Homes along the golf course and lake see more blowing grass clippings, leaves and bird activity, so gutters and solar panels here gather grime quickly.",
+    "sources": [
+     "https://garyjacobs.net/lake-lindero-agoura-hills/",
+     "https://www.conejovalleyguy.com/lakelindero"
+    ]
+   },
+   {
+    "name": "Fountainwood",
+    "where": "The middle of Agoura Hills, north of Thousand Oaks Boulevard near Kanan Road, with Timberlane Street running through it. Sumac Elementary and Sumac Park are both on Calmfield Avenue.",
+    "homes": "About 700 houses built 1973 to 1980, known for roomy single-story plans; voluntary HOA.",
+    "setting": "Quiet cul-de-sacs with views of the surrounding hills; some edge lots include slope.",
+    "notable": "Several streets are named for signs of the zodiac, such as Pisces, Aquarius and Aries, and the voluntary homeowners association dates to 1976, before Agoura Hills became a city.",
+    "gutterAngle": "Older single-story roofs with nearby hillsides and yard trees collect leaves steadily, and any solar panels benefit from cleaning too.",
+    "sources": [
+     "https://garyjacobs.net/fountainwood-agoura-hills/",
+     "https://www.conejovalleyguy.com/fountainwood"
+    ]
+   },
+   {
+    "name": "Hillrise",
+    "where": "North of the 101 and west of Kanan Road, below Thousand Oaks Boulevard, on Hillrise Drive, Trailway Lane, Quail Run Drive and Softwind Way. Forest Cove and Morrison parks are just west.",
+    "homes": "About 430 houses built 1968 to 1972 in three tracts, many on cul-de-sacs. Small yearly HOA fee.",
+    "setting": "Hillside streets with views of the surrounding hills; some homes back to association-kept open space.",
+    "notable": "Some homes look out toward Ladyface Mountain.",
+    "gutterAngle": "Homes that back to open-space slopes collect brush and leaves in rear gutters that owners often can't see from the yard.",
+    "sources": [
+     "https://garyjacobs.net/hillrise-agoura-hills/",
+     "https://www.conejovalleyguy.com/hillrise"
+    ]
+   }
+  ],
+  "oak-park": [
+   {
+    "name": "Chaparral Estates",
+    "where": "On both sides of Kanan Road, on streets such as Smoke Tree Avenue, Medea Creek Lane, Bayberry Street and Pinion Street. Chaparral Park and Mae Boyar Park are inside or beside it.",
+    "homes": "About 900 houses built 1968 to 1979, a mix of single-story and two-story plans on lots of roughly 6,500 to 10,500 square feet. No HOA.",
+    "setting": "Creekside parks and the oak-lined Medea Creek Trail run through the neighborhood, and the Sunrise Meadow Ridge Trail climbs toward Palo Comado Canyon.",
+    "notable": "Oak Park began here: developers started in 1967 on the former ranch of Jim and Marian Jordan, the radio stars behind Fibber McGee and Molly.",
+    "gutterAngle": "Homes near the oak-lined creek corridor get a steady drop of oak leaves into their gutters, especially late in the year.",
+    "sources": [
+     "https://garyjacobs.net/chaparral-estates-oak-park/",
+     "https://www.conejovalleyguy.com/chaparralestates"
+    ]
+   },
+   {
+    "name": "Morrison Estates and Sutton Valley",
+    "where": "The north end of Oak Park on both sides of Lindero Canyon Road, on Bromely Drive, Lafitte Drive, Pathfinder Avenue and Hidden Springs Avenue. Eagle View Park is on Hidden Springs Avenue.",
+    "homes": "About 360 houses built 1986 to 1989, single- and two-story plans of about 2,500 to 3,600 square feet on lots mostly 10,000 to 20,000 square feet. HOA.",
+    "setting": "Hillside lots near open space; the China Flat Trail starts at King James Court and Lindero Canyon Road and climbs into national park land.",
+    "notable": "",
+    "gutterAngle": "Larger two-story homes that back onto open space collect brush and leaves in high gutters, which are safest cleaned from a proper ladder setup.",
+    "sources": [
+     "https://garyjacobs.net/morrison-estates-sutton-valley-oak-park/",
+     "https://www.conejovalleyguy.com/morrisonsutton"
+    ]
+   },
+   {
+    "name": "Rolling Hills Estates",
+    "where": "Just west of Kanan Road along Medea Creek Lane, Southridge Drive, Tranquil Lane and Rockedge Drive. Chaparral Park is also on Medea Creek Lane.",
+    "homes": "About 137 houses built 1988 and 1989, mostly large two-story four-bedroom homes plus a single-story plan.",
+    "setting": "The Medea Creek Trail runs nearby under valley and coast live oaks.",
+    "notable": "",
+    "gutterAngle": "Valley and coast live oaks along the creek drop leaves year-round, so two-story gutters near the creek fill steadily.",
+    "sources": [
+     "https://garyjacobs.net/rolling-hills-estates-oak-park/",
+     "https://www.conejovalleyguy.com/rollinghills"
+    ]
+   },
+   {
+    "name": "Bent Tree",
+    "where": "Between Lindero Canyon Road and Kanan Road on Evanwood Avenue, Blackpool Avenue and English-named streets and courts. Red Oak Elementary and Indian Springs Park sit side by side on Rockfield Street.",
+    "homes": "About 160 houses built 1987 and 1988, mostly two-story four- and five-bedroom homes on lots of about 5,000 to 7,400 square feet. No HOA.",
+    "setting": "Tree-lined streets with rolling hills around them; the Wistful Vista Trail starts at Indian Springs Park and climbs to the ridgelines.",
+    "notable": "",
+    "gutterAngle": "Two-story homes on compact lots with street trees make gutters hard to reach, and debris builds up out of sight.",
+    "sources": [
+     "https://garyjacobs.net/bent-tree-oak-park/",
+     "https://www.conejovalleyguy.com/benttree"
+    ]
+   },
+   {
+    "name": "Sterling Oaks Ranch",
+    "where": "Off Lindero Canyon Road between Hillcrest Estates and Morrison Estates, on Sterling Oaks Court, Golden Nugget Way, Admiral Way and nearby courts.",
+    "homes": "About 80 houses built 1989 and 1990, large four- and five-bedroom plans on lots of roughly 7,500 to 16,000 square feet. HOA.",
+    "setting": "A tucked-away pocket at the back of Oak Park; the Rock Ridge Trail starts on Golden Nugget Way and climbs to a ridgetop.",
+    "notable": "One of the more secluded pockets of Oak Park (per local real-estate guide).",
+    "gutterAngle": "Homes near the open ridges catch wind-blown brush, so gutters benefit from a cleaning before the rainy season.",
+    "sources": [
+     "https://garyjacobs.net/sterling-oaks-ranch-oak-park/",
+     "https://www.conejovalleyguy.com/sterlingoaks"
+    ]
+   }
+  ],
+  "simi-valley": [
+   {
+    "name": "Wood Ranch",
+    "where": "Southwest Simi Valley, south of the 118 and west of Madera Road, along Wood Ranch Parkway, Country Club Drive and Long Canyon Road. Wood Ranch Elementary and the Ronald Reagan Presidential Library are nearby.",
+    "homes": "About 2,900 homes in 23 neighborhoods built from the mid-1980s into the 2000s, from townhomes and patio homes to guard-gated estates; most homes pay HOA dues.",
+    "setting": "Hillside master-planned community built around the Wood Ranch Golf Club, with lakes and creeks on the course and parks and trails nearby.",
+    "notable": "The golf course weaves through many neighborhoods, so a lot of homes look onto fairways from the backyard.",
+    "gutterAngle": "Hillside and golf-course homes catch wind-blown debris, and the many two-story plans have gutters that are hard to reach safely.",
+    "sources": [
+     "https://garyjacobs.net/wood-ranch/",
+     "https://www.conejovalleyguy.com/area/woodranch",
+     "https://blog.davisbartels.com/wood-ranch-simi-valley-everything-you-need-to-know-before-moving-here/"
+    ]
+   },
+   {
+    "name": "Big Sky",
+    "where": "The hillsides of north Simi Valley, along Erringer Road and Lost Canyons Drive. Atherwood Elementary is the neighborhood school and Big Sky Park is just north.",
+    "homes": "Nearly 800 single-family homes across nine tracts built from about 2005 by Shea Homes, D.R. Horton and Standard Pacific. HOAs.",
+    "setting": "Rolling hillside terrain with trail access out the front door; the 4.6-mile Big Sky Trail winds through the subdivision and the open hills beyond.",
+    "notable": "The land was once a movie ranch (per local real-estate guide). Big Sky Ranch in the Tapo Canyon hills north of Simi Valley hosted the sets of Little House on the Prairie.",
+    "gutterAngle": "Hillside homes next to open hills get dust and brush blown onto roofs, and any solar panels lose output as that dust builds up.",
+    "sources": [
+     "https://blog.davisbartels.com/big-sky-simi-valley-a-complete-guide-to-this-master-planned-community/",
+     "https://en.wikipedia.org/wiki/Simi_Valley,_California",
+     "https://garyjacobs.net/explore-areas/simi-valley/"
+    ]
+   },
+   {
+    "name": "Bridle Path",
+    "where": "West Simi Valley on Rambling Road, Mellow Lane, Nonchalant Drive and Meander Drive. Challenger Park on First Street sits at its edge.",
+    "homes": "About 640 homes built from the late 1970s to the mid-1980s, nearly all single-story, on lots of about half an acre; horse-zoned with an HOA.",
+    "setting": "Bridle trails run behind many lots, with community riding arenas and an association-owned open space known as Mountain Park.",
+    "notable": "One of the few Simi Valley neighborhoods zoned for horses.",
+    "gutterAngle": "Half-acre lots near trails and open space collect dust and brush on single-story roofs, so gutters fill faster than in tighter tracts.",
+    "sources": [
+     "https://garyjacobs.net/bridle-path-simi-valley/",
+     "https://garyjacobs.net/explore-areas/simi-valley/"
+    ]
+   },
+   {
+    "name": "Indian Hills Estates",
+    "where": "Northeast Simi Valley along Seneca Place, Sioux Court and Pawnee Court, next to the Simi Hills Golf Course and near Chumash Park and Big Springs Elementary.",
+    "homes": "About 100 homes built in 1987, mostly two-story four-bedroom plans on lots of about 8,000 to 16,600 square feet. No HOA.",
+    "setting": "Small hillside neighborhood with valley and hill views; the Chumash Trail climbs toward Rocky Peak past sandstone formations and caves.",
+    "notable": "Simi Hills Neighborhood Park at the golf course entrance has a duck lagoon.",
+    "gutterAngle": "Two-story hillside homes beside a golf course and open space pick up blowing debris, and their high gutters are best cleaned with proper equipment.",
+    "sources": [
+     "https://garyjacobs.net/indian-hills-estates-simi-valley/"
+    ]
+   },
+   {
+    "name": "Rancho Madera",
+    "where": "Off Madera Road near Wood Ranch Parkway, on Roosevelt Court, Eisenhower Way and Lincoln Court, less than half a mile from the Ronald Reagan Presidential Library. Rancho Madera Community Park is nearby.",
+    "homes": "Larger homes built around 2000 and 2001, many on cul-de-sacs. HOA.",
+    "setting": "Foothill setting with views of the hills toward Wood Ranch; hillside lots can include owner-maintained slopes.",
+    "notable": "The 2019 Easy Fire burned near the Reagan Library, less than half a mile away, and led to evacuations.",
+    "gutterAngle": "Foothill homes near the library's open hills collect ash, dust and brush on roofs and solar panels after fire and wind events.",
+    "sources": [
+     "https://garyjacobs.net/rancho-madera-simi-valley/",
+     "https://blog.davisbartels.com/madera-in-simi-valley-why-families-are-flocking-to-this-community/",
+     "https://garyjacobs.net/explore-areas/simi-valley/"
+    ]
+   },
+   {
+    "name": "Santa Susana Knolls",
+    "where": "The hilly, rustic area at the southeast end of Simi Valley near the Santa Susana Pass, mostly unincorporated Ventura County. Knolls Park sits on Katherine Road.",
+    "homes": "Laid out in the 1920s as small cabin and vacation-home lots on steep ground, so homes vary widely and often sit on combined lots.",
+    "setting": "Rugged, rocky hillsides close to Rocky Peak, Corriganville Park and Santa Susana Pass State Historic Park.",
+    "notable": "The area began as Mortimer Park in the early 1920s; in 1944 the local Garden Club petitioned the county to rename it the Susana Knolls.",
+    "gutterAngle": "Homes tucked into rocky, brushy hillsides collect leaves and dry debris, so gutters are worth clearing before fire season and the first rains.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Simi_Valley,_California",
+     "https://en.wikipedia.org/wiki/Santa_Susana,_California"
+    ]
+   }
+  ],
+  "moorpark": [
+   {
+    "name": "Peach Hill",
+    "where": "South Moorpark, south of the Arroyo Simi, around Peach Hill Road; the Peach Hill tract sits on Woodglen Drive, Brookdale Lane and Amberwick Lane, with Peach Hill Park and Peach Hill Academy nearby.",
+    "homes": "The core Peach Hill tract is about 204 small single-story homes from the mid-1970s, with an HOA pool, greenbelts and park; the wider Peach Hill area holds much of the city's post-1980 housing.",
+    "setting": "Greenbelts run through the tract, and Monte Vista Nature Park on Spring Road is close by.",
+    "notable": "Moorpark High School and Arroyo Vista Community Park, the city's largest park, are in the Peach Hill and Mountain Meadows part of town.",
+    "gutterAngle": "Single-story homes backing onto greenbelt trees collect leaves in rear gutters, and the roughly 50-year-old homes here are worth a pre-season gutter check.",
+    "sources": [
+     "https://garyjacobs.net/peach-hill-moorpark/",
+     "https://en.wikipedia.org/wiki/Moorpark,_California"
+    ]
+   },
+   {
+    "name": "Mountain Meadows",
+    "where": "South of the Arroyo Simi in south Moorpark, around Hillside Drive, Spring Creek Road and Crystal Ranch Road. Mountain Meadows Park is at its center.",
+    "homes": "Mid-1980s and later tracts; the Buttercreek section has about 220 two-story-heavy homes of 2,250 to 3,750 square feet built 1984 to 1986, with an HOA pool.",
+    "setting": "Curving streets and cul-de-sacs near Mountain Meadows, Tierra Rejada and Arroyo Vista parks.",
+    "notable": "Over 75 percent of Moorpark's homes were built after 1980, much of it here and in Peach Hill.",
+    "gutterAngle": "Larger two-story homes from the 1980s have high gutters that are hard to reach, and debris from street and park trees collects out of sight.",
+    "sources": [
+     "https://garyjacobs.net/buttercreek-at-mountain-meadows-moorpark/",
+     "https://en.wikipedia.org/wiki/Moorpark,_California"
+    ]
+   },
+   {
+    "name": "Campus Park",
+    "where": "North-central Moorpark just south of Moorpark College, on Stanford, Harvard, Duke and Amherst streets; the city's Campus Park is on Harvard Street.",
+    "homes": "Mostly 1970s single-story homes of about 1,000 to 1,800 square feet on lots of about 6,500 to 7,000 square feet. No HOA in Campus Park East.",
+    "setting": "A tidy grid of streets named for universities. Campus Canyon Park and America's Teaching Zoo at Moorpark College are under a mile away.",
+    "notable": "",
+    "gutterAngle": "Single-story 1970s roofs are easy to reach but often have aging gutters and downspouts that are worth checking before storms.",
+    "sources": [
+     "https://garyjacobs.net/campus-park-east-moorpark/",
+     "https://en.wikipedia.org/wiki/Moorpark,_California"
+    ]
+   },
+   {
+    "name": "Varsity Park Estates",
+    "where": "North Moorpark near Moorpark College, on Clemson, Hastings and Lafayette streets. Old Town Moorpark is about a mile away.",
+    "homes": "About 93 homes built 1989 and 1990 on lots averaging close to 12,000 square feet. HOA with pool and spa.",
+    "setting": "The view section of the Varsity Park area; many homes look out over the valley, and some lots are sloped. Happy Camp Canyon Regional Park is a short drive.",
+    "notable": "",
+    "gutterAngle": "Sloped view lots catch wind-blown dust and brush, in the gutters and on any rooftop solar panels.",
+    "sources": [
+     "https://garyjacobs.net/varsity-park-estates-moorpark/"
+    ]
+   },
+   {
+    "name": "Moorpark Country Club Estates",
+    "where": "Around the Moorpark Country Club golf course in north Moorpark, on golfer-named streets such as Palmer Drive, Nelson Road, Trevino Drive and Hogan Street. Mammoth Highlands Park is nearby.",
+    "homes": "About 265 large gated homes built 2003 to 2015, mostly 4,000 to 5,800 square feet on lots near half an acre. HOA.",
+    "setting": "Hillside lots backing onto fairways or looking over the hills; the main entrance to the roughly 3,000-acre Happy Camp Canyon Regional Park is under a mile away.",
+    "notable": "",
+    "gutterAngle": "Large two-story homes on hillside lots have long, high gutter runs, and any solar arrays collect dust from the surrounding hills.",
+    "sources": [
+     "https://garyjacobs.net/country-club-estates-moorpark/",
+     "https://en.wikipedia.org/wiki/Moorpark,_California"
+    ]
+   },
+   {
+    "name": "Old Town Moorpark",
+    "where": "Central Moorpark around High Street and Walnut Canyon Road, on Charles Street, Everett Street and Dorothy and Cornett avenues, near the Moorpark Metrolink station.",
+    "homes": "Roughly 258 homes ranging from 1920s cottages to 1990s and 2000s infill, mostly small single-story houses. No HOA.",
+    "setting": "Flat, older blocks near small neighborhood parks such as Magnolia Park and Walnut Acres Park.",
+    "notable": "The pepper trees that line High Street were planted by Robert Poindexter, who plotted and mapped the town.",
+    "gutterAngle": "Older homes near mature street trees collect small leaves and debris that clog gutters and downspouts.",
+    "sources": [
+     "https://garyjacobs.net/old-town-moorpark-moorpark/",
+     "https://en.wikipedia.org/wiki/Moorpark,_California"
+    ]
+   }
+  ],
+  "camarillo": [
+   {
+    "name": "Spanish Hills",
+    "where": "North Camarillo on Via Aracena, Corte Corrida, Crestview Avenue and Avenida De Aprisa, around the Spanish Hills Country Club. Springville Park on Via Zamora is at its edge.",
+    "homes": "About 140 large homes on acre-sized lots, built from the late 1990s on, mostly 3,850 to 7,100 square feet; some sections gated.",
+    "setting": "Winding hillside streets with golf course and valley views.",
+    "notable": "Camarillo's best-known estate area, where new custom homes are still being built.",
+    "gutterAngle": "Large hillside estates have long gutter runs and multiple roof levels exposed to wind-blown hillside debris.",
+    "sources": [
+     "https://garyjacobs.net/spanish-hills-camarillo/"
+    ]
+   },
+   {
+    "name": "Las Posas Estates",
+    "where": "The hills north of Camarillo above Las Posas Road, on Avocado Place, Valley Vista Drive, Camino Concordia and Calle Aurora. Las Posas Equestrian Park is next to it.",
+    "homes": "About 490 homes recorded in units starting in 1950, on half-acre to roughly two-acre lots; mostly unincorporated Ventura County.",
+    "setting": "Hillside lots with valley views and, from higher lots, views to the ocean and islands; the Las Posas Country Club course runs through the same hills.",
+    "notable": "Nancy Bush Park nearby is known for its mature pepper trees.",
+    "gutterAngle": "Big hillside lots with mature trees and open slopes put a lot of leaves and brush on roofs, so gutters here usually need more frequent attention.",
+    "sources": [
+     "https://garyjacobs.net/las-posas-estates-camarillo/"
+    ]
+   },
+   {
+    "name": "Camarillo Heights",
+    "where": "The north side of Camarillo in the foothills. Charter Oak Park, known for its giant sycamores, is near the West Loop Drive section.",
+    "homes": "A mix of older ranch homes, custom homes and hillside properties, from semi-rural lower sections to upper hillside lots; lot sizes vary widely (per local real-estate guide).",
+    "setting": "Foothill terrain with panoramic valley views from upper lots; some narrow roads and wildfire considerations.",
+    "notable": "",
+    "gutterAngle": "Foothill homes near sycamores and brush collect large leaves and debris, and gutters should be cleared before fire season and the winter rains.",
+    "sources": [
+     "https://garyjacobs.net/camarillo-heights-camarillo/",
+     "https://living-inventuracounty.com/camarillo-neighborhoods/"
+    ]
+   },
+   {
+    "name": "Mission Oaks",
+    "where": "East Camarillo north of the 101, between Las Posas Road and the Camarillo Springs area, around Mission Oaks Boulevard, Upland Road and Santa Rosa Road. Adolfo Camarillo High School is here.",
+    "homes": "About 4,000 homes in 26 neighborhoods built from the early 1970s to the mid-2000s, from older single-story tracts to newer two-story homes, townhomes and estate homes at The Pinnacle.",
+    "setting": "Hills and open space along its northern and eastern edges. Mission Oaks Park (20.2 acres) is the anchor park.",
+    "notable": "",
+    "gutterAngle": "Homes along the open-space edge collect dust and brush on roofs, in gutters and on any solar panels, so the two cleanings pair naturally.",
+    "sources": [
+     "https://garyjacobs.net/mission-oaks/",
+     "https://en.wikipedia.org/wiki/Camarillo,_California"
+    ]
+   },
+   {
+    "name": "Leisure Village",
+    "where": "East Camarillo off Upland Road and Las Posas Road, next to the Mission Oaks area; homes are grouped into numbered villages.",
+    "homes": "A 55-and-over community of about 2,140 mostly single-level, two-bedroom attached homes built from the mid-1970s to the early 1980s. HOA.",
+    "setting": "Greenbelts and an 18-hole par-3 golf course run between the villages. Encanto Park borders the community.",
+    "notable": "Addresses read like \"Village 42\" because homes are grouped by village number.",
+    "gutterAngle": "Single-level homes next to greenbelts and the golf course collect leaves and grass clippings, and even single-story gutters still mean a ladder.",
+    "sources": [
+     "https://garyjacobs.net/leisure-village-camarillo/"
+    ]
+   },
+   {
+    "name": "Camarillo Springs",
+    "where": "The far east end of Camarillo at the base of the Conejo Grade, off the 101 at Camarillo Springs Road. Camarillo Grove Park is just outside.",
+    "homes": "About 720 homes in five gated neighborhoods around the Camarillo Springs golf course, mixing condos, townhomes and single-story houses, including the 55-plus neighborhood The Springs.",
+    "setting": "Homes back up to the foothills with the golf course running between them.",
+    "notable": "The 2013 Springs Fire burned the hills above the neighborhood, and in December 2014 a mud and debris flow damaged homes here.",
+    "gutterAngle": "Homes against the brushy foothills see dust and debris on roofs, and clear gutters and downspouts matter when heavy rain comes off the slope.",
+    "sources": [
+     "https://garyjacobs.net/camarillo-springs/",
+     "https://en.wikipedia.org/wiki/Camarillo,_California",
+     "https://abc7.com/post/camarillo-springs-homes-damaged-by-mud-debris-flow/433225/"
+    ]
+   },
+   {
+    "name": "Village at the Park",
+    "where": "East Camarillo on streets like Shadetree Way, Rockhampton Drive and Canopy Drive, next to Pleasant Valley Fields park.",
+    "homes": "About 535 homes built about 2005 to 2015 in smaller neighborhoods (Camden, Hampton Roads, Brookshire, Addison Lane, Easton Crossing, Kensington Court); detached homes, townhomes and condos, mostly two-story. HOA.",
+    "setting": "Flat master-planned community joined by parks and walking paths.",
+    "notable": "Pleasant Valley Fields, next door, is a 55-acre park that the parks district calls its newest.",
+    "gutterAngle": "Mostly two-story homes have high gutters that are hard to reach, and the open, flat setting lets dust settle on solar panels.",
+    "sources": [
+     "https://garyjacobs.net/village-at-the-park-camarillo/"
+    ]
+   }
+  ],
+  "calabasas": [
+   {
+    "name": "Calabasas Park",
+    "where": "Near the middle of Calabasas, roughly half a mile to a mile from The Commons, on Park Belmonte, Park Mirasol, Park Alisal and Park Hacienda. Calabasas Lake is nearby.",
+    "homes": "About 370 houses built 1969 to 1978, many of them zero-lot-line homes. HOA community.",
+    "setting": "Open, non-gated streets and quiet cul-de-sacs, some above the lake with water views.",
+    "notable": "Calabasas Park Golf Club sits where the Warner Bros. Ranch once stood; films shot there include High Noon and Calamity Jane.",
+    "gutterAngle": "Lakeside and hillside homes among mature landscaping collect leaves and bird debris, and much of Calabasas is in a very high fire hazard zone where clear gutters matter.",
+    "sources": [
+     "https://garyjacobs.net/calabasas-park-calabasas/",
+     "https://en.wikipedia.org/wiki/Calabasas,_California"
+    ]
+   },
+   {
+    "name": "Mulwood",
+    "where": "Eastern Calabasas off Valley Circle Boulevard and Mulholland Highway, on Paul Revere Drive, Liberty Bell Road and De Kalb Drive, near Calabasas High School, Chaparral Elementary and A.C. Stelle Middle School.",
+    "homes": "About 930 single-family homes built mostly 1964 to 1978, single- and two-story, on lots of about 9,100 to 16,100 square feet; most homes have no HOA dues.",
+    "setting": "Curving streets and cul-de-sacs with views of the surrounding mountains.",
+    "notable": "Many street names nod to the American Revolution, such as Paul Revere Drive, Liberty Bell Road and Town Crier Road.",
+    "gutterAngle": "Older homes with mountain views and mature yards collect leaves and brush, and any solar panels need periodic cleaning.",
+    "sources": [
+     "https://garyjacobs.net/mulwood-calabasas/",
+     "https://en.wikipedia.org/wiki/Calabasas,_California"
+    ]
+   },
+   {
+    "name": "The Oaks",
+    "where": "Off Parkway Calabasas, on Prado Del Trigo, Prado De Oro, Prado De Azul and Prado De La Puma, next to Calabasas Park Estates and Calabasas Hills Estates.",
+    "homes": "About 560 guard-gated homes built 2001 to 2006, about 3,790 to 6,750 square feet, mostly four and five bedrooms. HOA with its own recreation center.",
+    "setting": "Guard-gated community with grassy park areas inside the gate, a short drive from Malibu Creek State Park and Las Virgenes View Park.",
+    "notable": "",
+    "gutterAngle": "Large two-story homes have long, high gutter runs, and with much of Calabasas rated a very high fire hazard zone, keeping them clear of dry debris is worthwhile.",
+    "sources": [
+     "https://garyjacobs.net/the-oaks-calabasas/",
+     "https://en.wikipedia.org/wiki/Calabasas,_California"
+    ]
+   },
+   {
+    "name": "Calabasas Hills",
+    "where": "Off Parkway Calabasas near the Calabasas Country Club, on Calle Largo, Calle Serranona, Calle Conejo and Vista Cerritos. Bay Laurel Elementary is about 0.3 mile away.",
+    "homes": "About 390 guard-gated homes built 1988 to 1993 on small lots with shared slopes. HOA with two pools and a park.",
+    "setting": "Short loops and cul-de-sacs on the slopes near the golf course.",
+    "notable": "",
+    "gutterAngle": "Homes on small lots with shared slopes collect hillside debris, and clogged gutters can send runoff toward drainage and retaining walls.",
+    "sources": [
+     "https://garyjacobs.net/calabasas-hills-calabasas/",
+     "https://en.wikipedia.org/wiki/Calabasas,_California"
+    ]
+   },
+   {
+    "name": "Mont Calabasas",
+    "where": "On Las Virgenes Road, on French-named streets such as Mont Calabasas Drive, Alsace Drive, Provence Drive and Normandy Drive. Lupin Hill Elementary and Gates Canyon Park are nearby.",
+    "homes": "About 110 guard-gated homes built 2001 to 2005, large five- and six-bedroom plans, many with pools. HOA.",
+    "setting": "Homes near the top of the community have the widest views over rolling hills, and several sit at the end of cul-de-sacs.",
+    "notable": "Mont Calabasas was annexed into the City of Calabasas in 2011; before that it was unincorporated Los Angeles County.",
+    "gutterAngle": "Large hillside homes facing open hills catch wind-blown brush and dust, so high gutters and any solar panels need regular attention.",
+    "sources": [
+     "https://garyjacobs.net/mont-calabasas-calabasas/",
+     "https://en.wikipedia.org/wiki/Calabasas,_California"
+    ]
+   }
+  ]
+ },
+ "existing": {
+  "lang-ranch": {
+   "subareas": [
+    {
+     "name": "Summit at Lang Ranch",
+     "detail": "About 110 two-story homes built 1996-1997 north of Lang Ranch Parkway on Crossland Street, Indian Ridge Circle and Autumn Ridge Drive; no HOA dues and trailheads into the Lang Ranch Open Space nearby."
+    },
+    {
+     "name": "Eagleridge (Eagle Ridge)",
+     "detail": "Gated community of about 420 homes built 1994-2001 (the newer phase is often listed as Bellagio), west of Westlake Boulevard and north of Avenida de los Arboles."
+    },
+    {
+     "name": "Verdigris",
+     "detail": "Gated tract of about 340 two-story homes built 1995-1997 along Capella Way and Avenida de los Arboles, near the Lang Ranch open space."
+    },
+    {
+     "name": "Cobblestone and Brock Collection",
+     "detail": "Two of the area's single-family tracts: gated Cobblestone (built around 2000) and the Brock Collection (late 1980s)."
+    },
+    {
+     "name": "Lang Ranch Open Space",
+     "detail": "About 915 acres of hills with trailheads at the east ends of Westlake Boulevard and Lang Ranch Parkway; it borders Oakbrook Regional Park and its Chumash Interpretive Center."
+    },
+    {
+     "name": "Sapwi Trails Community Park",
+     "detail": "On North Westlake Boulevard, with a bike park, pump track, disc golf and multi-use trails. Lang Ranch Elementary is also in the area."
+    }
+   ],
+   "sources": [
+    "https://garyjacobs.net/summit-at-lang-ranch-thousand-oaks/",
+    "https://garyjacobs.net/eagleridge-thousand-oaks/",
+    "https://garyjacobs.net/verdigris-thousand-oaks/",
+    "https://www.conejovalleyguy.com/langranch",
+    "https://garyjacobs.net/oakbrook-thousand-oaks/",
+    "https://garyjacobs.net/sunset-hills-braemar-thousand-oaks/",
+    "https://emilyberdon.com/11-most-desirable-neighborhoods-in-thousand-oaks/"
+   ]
+  },
+  "dos-vientos": {
+   "subareas": [
+    {
+     "name": "Sedona at Dos Vientos",
+     "detail": "The last neighborhood built (finished 2014); gated, with many of the larger homes and lots."
+    },
+    {
+     "name": "Aldea townhomes",
+     "detail": "About 171 townhomes (built around 2005) with two community pools, walking distance to the Dos Vientos shopping center and the local school."
+    },
+    {
+     "name": "Dos Vientos Community Park",
+     "detail": "28 acres at Borchard Road and Rancho Dos Vientos Drive with lighted fields, tennis courts, a gym and a 14,000-square-foot community center."
+    },
+    {
+     "name": "Sycamore Canyon School",
+     "detail": "TK-8 campus in the middle of Dos Vientos and the neighborhood's school of residence."
+    },
+    {
+     "name": "Dos Vientos Open Space",
+     "detail": "About 1,203 acres bordering many of the neighborhoods, with trail access toward Rancho Sierra Vista and Point Mugu State Park; views of Boney Mountain."
+    },
+    {
+     "name": "Dos Vientos Ranch barns (history)",
+     "detail": "Two 1930s ranch barns here were Ventura County Historical Landmark No. 99; they were dismantled in the 1990s during construction, and some lumber went to a blacksmith shop at the Stagecoach Inn Museum."
+    }
+   ],
+   "sources": [
+    "https://garyjacobs.net/dos-vientos-newbury-park/",
+    "https://www.conejovalleyguy.com/area/dos-vientos",
+    "https://en.wikipedia.org/wiki/Dos_Vientos,_Thousand_Oaks,_California",
+    "https://emilyberdon.com/11-most-desirable-neighborhoods-in-thousand-oaks/",
+    "https://www.conejovalleyguy.com/newburypark"
+   ]
+  },
+  "north-ranch": {
+   "subareas": [
+    {
+     "name": "Club View",
+     "detail": "Townhome community of about 80 homes built in 1981, with country club views and surrounded by larger estates."
+    },
+    {
+     "name": "Fairgreen",
+     "detail": "Intimate townhome community of about 30 homes built in 1983, with golf course views and a true single-story floor plan."
+    },
+    {
+     "name": "The Masters Series",
+     "detail": "About 75 single-family homes built in 1988 with golf course views and tree-lined streets."
+    },
+    {
+     "name": "Whitehawk",
+     "detail": "100-plus custom homes from the late 1980s and 1990s, about 3,000 to 7,000 square feet."
+    },
+    {
+     "name": "North Pointe",
+     "detail": "Gated community of about 80 homes built 1999-2000 at the top of Westlake Boulevard."
+    },
+    {
+     "name": "Signature Collection",
+     "detail": "Gated community of about 100 homes built in the early 2000s, roughly 3,500 to 6,000 square feet."
+    },
+    {
+     "name": "North Ranch Custom Homes and the country club",
+     "detail": "300-plus custom homes built from the late 1970s into the 2000s; the 27-hole North Ranch Country Club course winds through several neighborhoods (membership is separate from homeownership)."
+    }
+   ],
+   "sources": [
+    "https://www.conejovalleyguy.com/clubview",
+    "https://www.conejovalleyguy.com/fairgreen",
+    "https://www.conejovalleyguy.com/masters",
+    "https://www.conejovalleyguy.com/whitehawk",
+    "https://www.conejovalleyguy.com/northpointe",
+    "https://www.conejovalleyguy.com/signature",
+    "https://www.conejovalleyguy.com/northranchcustom",
+    "https://www.conejovalleyguy.com/area/living-in-north-ranch"
+   ]
+  },
+  "wildwood": {
+   "subareas": [
+    {
+     "name": "Wildwood (original tract)",
+     "detail": "About 412 houses built 1968-1972 west of Lynn Road around Wildwood Elementary, on streets like Velarde Drive and parts of Avenida de las Flores; no HOA."
+    },
+    {
+     "name": "Wildwood Indian Ridge",
+     "detail": "Single 1977 tract of about 78 mostly two-story homes on Hill Canyon Avenue, Hidden Creek Avenue and Chief Circle."
+    },
+    {
+     "name": "Wildwood Mesa",
+     "detail": "1989 tract of about 50 larger homes on Bright Star Street, Shadow Mesa Circle and Shadow Hill Circle, above the older streets."
+    },
+    {
+     "name": "Wildwood Park (neighborhood)",
+     "detail": "Homes built in 1975 (Indian Mesa Drive, Big Sky Drive) and 1985-1986 (Hidden Creek Avenue and nearby circles) close to the regional park's trails."
+    },
+    {
+     "name": "Wildflower, Parkhills and Cresta Montanosa",
+     "detail": "Other named pockets in the Wildwood section; one guide now groups Cresta Montanosa with Kendall Ridge."
+    },
+    {
+     "name": "Wildwood Regional Park and Wildflower Playfield",
+     "detail": "The 1,731-acre park at the west end of Avenida de los Arboles has about 17 miles of trails, including the hike to Paradise Falls. Wildflower Playfield on the same road has lighted courts and fields."
+    }
+   ],
+   "sources": [
+    "https://garyjacobs.net/wildwood-thousand-oaks/",
+    "https://garyjacobs.net/wildwood-indian-ridge-thousand-oaks/",
+    "https://garyjacobs.net/wildwood-mesa-thousand-oaks/",
+    "https://garyjacobs.net/wildwood-park-thousand-oaks/",
+    "https://garyjacobs.net/cresta-montanosa-thousand-oaks/",
+    "https://www.conejovalleyguy.com/wildwood"
+   ]
+  },
+  "lake-sherwood": {
+   "subareas": [
+    {
+     "name": "Lakeside homes",
+     "detail": "About 70 houses on Lake Sherwood Drive, David Lane and Trentham Road along the shore; many original small lake homes have been replaced with larger houses."
+    },
+    {
+     "name": "Sherwood Country Club",
+     "detail": "Guard-gated community around the Jack Nicklaus course that opened in 1989, from townhomes (Trentwood) to estates on acreage; club membership is separate."
+    },
+    {
+     "name": "Sherwood North Shore",
+     "detail": "About 78 gated homes built 1993-2008 on Ravensbury Street and Cricketfield Court on the lake's north shore."
+    },
+    {
+     "name": "Meadows at Sherwood",
+     "detail": "About 106 gated homes built 1996-2000 on English-named streets off Potrero Road at the entrance to Lake Sherwood."
+    },
+    {
+     "name": "The Glen",
+     "detail": "About 27 gated homes built 2000-2001 near the entrance."
+    },
+    {
+     "name": "Thistleberry, Upson and Carlisle Road",
+     "detail": "Older individually built homes at the west end of the lake, and rural acreage on Carlisle Road in the hills to the south, with no neighborhood association."
+    }
+   ],
+   "sources": [
+    "https://garyjacobs.net/lake-sherwood-westlake-village/",
+    "https://garyjacobs.net/lake-sherwood-lakeside-westlake-village/",
+    "https://www.conejovalleyguy.com/lakesherwood"
+   ]
+  },
+  "lynn-ranch": {
+   "subareas": [
+    {
+     "name": "Lynn Ranch (main county section)",
+     "detail": "About 675 houses, mostly 1962-1977, on large lots west of Lynn Road around Calle Yucca, Calle Pecos, Camino Dos Rios and West Hillcrest Drive; unincorporated Ventura County with Thousand Oaks addresses."
+    },
+    {
+     "name": "1990s custom section",
+     "detail": "About 30 larger homes on Puesta del Sol, Camino Flores and Paseo del Robledo, built in 1995 and 1996."
+    },
+    {
+     "name": "Lynn Ranch North",
+     "detail": "About 125 homes built 1976-1977 west of Lynn Road and south of Janss Road (Marian Avenue, Lynwood Street, Lautrec Court); inside the City of Thousand Oaks."
+    },
+    {
+     "name": "Bridle trails",
+     "detail": "The Lynn Ranch Property Owners Association keeps about six miles of bridle trails, which connect toward Wildwood Park."
+    },
+    {
+     "name": "Neighborhood sections",
+     "detail": "Lynn Ranch is divided into eight sections, some with voluntary and some with mandatory HOAs (per local real-estate guide)."
+    },
+    {
+     "name": "Madrona Elementary",
+     "detail": "Neighborhood elementary school listed for Lynn Ranch homes."
+    }
+   ],
+   "sources": [
+    "https://garyjacobs.net/lynn-ranch-thousand-oaks/",
+    "https://garyjacobs.net/lynn-ranch-north-thousand-oaks/",
+    "https://www.conejovalleyguy.com/lynnranch",
+    "https://emilyberdon.com/11-most-desirable-neighborhoods-in-thousand-oaks/"
+   ]
+  },
+  "sunset-hills": {
+   "subareas": [
+    {
+     "name": "Sunset Hills (Calle streets)",
+     "detail": "374 houses built 1966-1974 on both sides of Sunset Hills Boulevard, mostly west of Erbes Road, on streets like Calle Artigas, Calle Zocalo and Calle Contento; split-level and single-story plans."
+    },
+    {
+     "name": "Sunset Hills Braemar",
+     "detail": "About 152 homes built 1986-1987 east of Erbes Road on Rikkard Drive and Brookfield Drive, near Lang Ranch Elementary and Los Cerritos Middle School."
+    },
+    {
+     "name": "Sunset Hills Brock Homes",
+     "detail": "About 119 mostly single-story homes built 1980-1983 south of Olsen Road on Birdsong Avenue and Robin Hill Street, near Weathersfield Elementary."
+    },
+    {
+     "name": "Sunset Hills Country Club",
+     "detail": "Private club on Erbes Road North with an 18-hole Ted Robinson course; membership is separate from owning a home."
+    },
+    {
+     "name": "Sunset Hills Open Space",
+     "detail": "About 410 acres with a trailhead on Erbes Road and views of Bard Reservoir. Sunset Hills Park on Monte Carlo Drive has a playground."
+    },
+    {
+     "name": "West Hill and East Hill",
+     "detail": "Neighboring hillside tracts in the same tucked-away part of town, sharing the same schools."
+    }
+   ],
+   "sources": [
+    "https://garyjacobs.net/sunset-hills-thousand-oaks/",
+    "https://garyjacobs.net/sunset-hills-braemar-thousand-oaks/",
+    "https://garyjacobs.net/sunset-hills-brock-homes-thousand-oaks/",
+    "https://www.conejovalleyguy.com/sunsethills"
+   ]
+  },
+  "hidden-valley": {
+   "subareas": [
+    {
+     "name": "Potrero Road corridor",
+     "detail": "The main road through the valley, linking Westlake Village and Lake Sherwood to Newbury Park."
+    },
+    {
+     "name": "Equestrian ranch estates",
+     "detail": "The unincorporated community is a horse-ranch area of single-family homes on parcels of 20 acres or more; residents rely on wells because the Hidden Valley Municipal Water District does not supply drinking water."
+    },
+    {
+     "name": "White Stallion Estates",
+     "detail": "A named estate enclave within Hidden Valley."
+    },
+    {
+     "name": "Borders and views",
+     "detail": "Lake Sherwood lies to the east, Newbury Park to the west and north, and the Santa Monica Mountains National Recreation Area to the south; the valley can be seen from Angel Vista in Newbury Park."
+    },
+    {
+     "name": "Lake Sherwood/Hidden Valley Area Plan",
+     "detail": "Ventura County's area plan guides what can be built here, since the valley is unincorporated."
+    },
+    {
+     "name": "Hidden Valley Estates (not the same place)",
+     "detail": "A separate gated enclave of about 28 custom homes on roughly two-acre lots, built 2005-2006 off Bridgegate Street north of Foxmoor in Westlake Village."
+    }
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Hidden_Valley,_Ventura_County,_California",
+    "https://garyjacobs.net/lake-sherwood-westlake-village/",
+    "https://garyjacobs.net/hidden-valley-estates-westlake-village/"
+   ]
+  }
+ }
+}
