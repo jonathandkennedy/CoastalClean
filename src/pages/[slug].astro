@@ -11,6 +11,8 @@ import Includes from '../components/Includes.astro';
 import Faq from '../components/Faq.astro';
 import Close from '../components/Close.astro';
 import Tldr from '../components/Tldr.astro';
+import Neighborhoods from '../components/Neighborhoods.astro';
+import { hoodNames, hoodSources } from '../data/hoods';
 import BookingForm from '../components/BookingForm.astro';
 import { site, pricing, range, showPrices, offer } from '../config/site';
 import { areas, areaBySlug, gutterPath, solarPath, region, neighborhoods, type Area } from '../data/areas';
@@ -53,9 +55,10 @@ const answer = isGutter
   : `${showPrices ? `Solar panel cleaning in ${place} costs ${priceText} for most homes.` : `Coastal Cleanouts cleans solar panels in ${place} after a free on-site proposal, and does the work the same day or next day once you approve it.`} We wash panels with purified water and soft brushes, with no soap and no walking on the modules, and texts before and after photos. Most arrays here need it once or twice a year: late spring and early fall.`;
 const housing = area.housing ? firstSentence(area.housing) : '';
 const nearby = area.nearby.map((s) => areaBySlug[s]).filter(Boolean);
+const localNames = hoodNames(area.slug);
 const localFaq = {
   q: `Do you serve all of ${area.name}?`,
-  a: `Yes. We work across ${area.name}${area.zips.length ? ` (ZIP ${area.zips.join(', ')})` : ''}${area.landmarks.length ? `, from around ${area.landmarks.slice(0, 2).join(' to ')}` : ''}${nearby.length ? `, and in nearby ${nearby.map((n) => n.name).join(', ')}` : ''}. Call or text ${site.phone} with your street and we’ll confirm a day.`,
+  a: `Yes. We work across ${area.name}${localNames.length ? `, including ${localNames.slice(0, 6).join(', ')}` : ''}${area.zips.length ? ` (ZIP ${area.zips.join(', ')})` : ''}${area.landmarks.length ? `, from around ${area.landmarks.slice(0, 2).join(' to ')}` : ''}${nearby.length ? `, and in nearby ${nearby.map((n) => n.name).join(', ')}` : ''}. Call or text ${site.phone} with your street and we’ll confirm a day.`,
 };
 const faqs = [...(isGutter ? gutterFaqs(area.name, area.gutterPrice) : solarFaqs(area.name, area.solarPrice)), localFaq];
 
@@ -135,6 +138,8 @@ const soiling = region.solarSoilingResearch;
       </div>
     </div>
   </section>
+
+  <Neighborhoods area={area} service={service} />
 
   <section class="sec sec--navy" aria-labelledby="inc-title">
     <div class="wrap split split--top">
@@ -270,7 +275,7 @@ const soiling = region.solarSoilingResearch;
         <h2 id="book-title">{showPrices ? `Book ${svcName.toLowerCase()} in ${area.name}` : `Free ${isGutter ? 'gutter' : 'solar'} proposal in ${area.name}`}</h2>
         <p class="lede">{showPrices ? 'Send the form and we’ll text to confirm a day and time. Or call and book in one conversation.' : 'Send the form and we’ll text to set a time to come out. Approve the proposal and the work happens the same day or next day.'}</p>
         <a class="big-phone" href={site.phoneHref} data-track="call" data-where="book-section">{site.phone}</a>
-        <p class="sources">Sources for local facts on this page: {area.sources.slice(0, 4).map((s, i) => <>{i > 0 && ' · '}<a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a></>)}{isGutter ? <> · <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" rel="nofollow noopener" target="_blank">NOAA CPC</a></> : <> · <a href="https://www.nrel.gov/docs/fy17osti/67553.pdf" rel="nofollow noopener" target="_blank">NREL</a></>}</p>
+        <p class="sources">Sources for local facts on this page: {[...new Set([...area.sources.slice(0, 4), ...hoodSources(area.slug).slice(0, 4)])].map((s, i) => <>{i > 0 && ' · '}<a href={s} rel="nofollow noopener" target="_blank">{new URL(s).hostname.replace('www.', '')}</a></>)}{isGutter ? <> · <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" rel="nofollow noopener" target="_blank">NOAA CPC</a></> : <> · <a href="https://www.nrel.gov/docs/fy17osti/67553.pdf" rel="nofollow noopener" target="_blank">NREL</a></>}</p>
       </div>
       <BookingForm area={place} service={service} />
     </div>

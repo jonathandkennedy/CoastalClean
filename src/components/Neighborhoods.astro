@@ -1,0 +1,60 @@
+---
+// "Neighborhoods we serve" for city pages (full paragraphs on gutter pages, a compact list on solar pages)
+// and "Streets and pockets" for existing neighborhood pages. Data: src/data/hoods.ts (sourced research).
+import { cityHoods, subareasOf } from '../data/hoods';
+import type { Area } from '../data/areas';
+interface Props { area: Area; service: 'gutter' | 'solar' }
+const { area, service } = Astro.props;
+const hoods = cityHoods(area.slug);
+const sub = subareasOf(area.slug);
+const isGutter = service === 'gutter';
+const id = `hoods-local-${area.slug}`;
+---
+{hoods.length > 0 && (
+  <section class="sec sec--paper" aria-labelledby={id}>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id={id}>{isGutter ? `Gutter cleaning in ${area.name} neighborhoods` : `Solar panel cleaning across ${area.name}`}</h2>
+        <p class="lede">
+          {isGutter
+            ? `Every part of ${area.name} fills its gutters a little differently. Here is what we see neighborhood by neighborhood.`
+            : `We clean panels in every part of ${area.name}, including ${hoods.slice(0, -1).map((h) => h.name).join(', ')} and ${hoods[hoods.length - 1].name}.`}
+        </p>
+      </div>
+      {isGutter ? (
+        <div class="reasons">
+          {hoods.map((h) => (
+            <div class="reason">
+              <h3>{h.name}</h3>
+              <p>{h.body}</p>
+              {h.angle && <p><strong>For your gutters:</strong> {h.angle}</p>}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <ul class="hood-list">
+          {hoods.map((h) => <li><b>{h.name}</b>{h.where && <span>{h.where}</span>}</li>)}
+        </ul>
+      )}
+    </div>
+  </section>
+)}
+{sub.length > 0 && (
+  <section class="sec sec--paper" aria-labelledby={id}>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id={id}>{`Streets and pockets we serve in ${area.name}`}</h2>
+        <p class="lede">{`From one end of ${area.name} to the other, including:`}</p>
+      </div>
+      <ul class="hood-list">
+        {sub.map((s) => <li><b>{s.name}</b>{s.detail && <span>{s.detail}</span>}</li>)}
+      </ul>
+    </div>
+  </section>
+)}
+<style>
+  .hood-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 40px; }
+  .hood-list li { padding: 16px 0; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+  .hood-list b { font-weight: 650; font-size: 1.05rem; }
+  .hood-list span { color: var(--ink-2); font-size: 0.97rem; }
+</style>
